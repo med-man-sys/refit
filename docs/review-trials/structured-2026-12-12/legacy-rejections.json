@@ -1,0 +1,14 @@
+[
+  {
+    "recording": "refit-native-handoff-20261212",
+    "rejected": true,
+    "old_output_removed": true,
+    "error_type": "JSONDecodeError"
+  },
+  {
+    "recording": "refit-native-handoff-retry-20261212",
+    "rejected": true,
+    "old_output_removed": true,
+    "error_type": "JSONDecodeError"
+  }
+]

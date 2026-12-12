@@ -1,0 +1,88 @@
+# Structured report contract, version 1
+
+Use this format for a native `refit:evidence-verifier` result that will be exported
+by `scripts/verified_report.py` after the session completes. Return one JSON object,
+without a Markdown fence, preamble or trailing narrative. The parent passes the
+reference path, draft claims, input scope and artifact manifest to the fresh reviewer.
+The reviewer must check the source and expected states; the draft is not an answer key.
+
+The exporter reads the JSON directly from the completed agent tool result, not a
+replacement file or the parent's final answer. It derives totals and provenance.
+It does not prove semantic correctness, authenticate a recording, or certify a UI.
+
+## Exact fields
+
+Every object below accepts only the named fields. No `summary`, total, model identity,
+blindness/independence claim, execution claim or other provenance belongs in this JSON.
+
+- `schema_version`: integer `1`.
+- `artifacts`: object keyed by a short artifact ID. Each value has `path` (relative
+  to the evidence root, no traversal) and `sha256` (the file's SHA-256). Use the
+  supplied artifact manifest, if available; never invent hashes. The exporter
+  recomputes them. Include every referenced capture, source and contract.
+- `cases`: nonempty list of objects with `id`, `input`, `observed`, `expected`.
+  IDs must be unique across all implementations. `input` and `observed` each have
+  `artifact` (ID from artifacts) and `pointer` (RFC 6901 JSON pointer into that
+  artifact). `expected` is the complete contract-expected state object. Its keys
+  must equal the captured observed state's keys; retain critical, count, value,
+  cache, freshness and all-clear fields present in that contract. The exporter
+  reads the actual input and observed state directly from the bound artifact.
+- `findings`: list of objects with `id`, `claim`, `disposition`, `case_ids`, `source`,
+  `contract`, `counterexamples`, `acceptance`. Use scoped, corrected claim wording.
+  `disposition` is `supported`, `narrow`, `reject` or `unverified`. `case_ids` and
+  `counterexamples` are lists of known case IDs. `source` and `contract` each have
+  `artifact` and `line` (existing, one-based source line). `acceptance` is a list of
+  objects with `case_id` and `expected` (the entire expected state of that case).
+  A supported/narrowed defect needs at least one mismatching case and one
+  counterexample/control; acceptance checks must cover **every** affected case and
+  control. Include a valid critical control when relevant. Rejected/unverified
+  claims stay separate and do not contribute to confirmed totals.
+- `unassessed`: nonempty list of scope limitations. State what the supplied evidence
+  cannot establish. No invented monitoring history or universal trust claims.
+
+Example case (artifact `capture` contains this input and captured state):
+
+```json
+{
+  "id": "panel.unread",
+  "input": {"artifact": "capture", "pointer": "/cases/panel/inputs/unread"},
+  "observed": {"artifact": "capture", "pointer": "/cases/panel/views/unread"},
+  "expected": {"state": "unknown", "total": 2, "checked": 1, "clear": false}
+}
+```
+
+Expected states and claim wording still require source review. The exporter can
+reject a missing acceptance check or an acceptance result that differs from the
+reviewed expected state; it cannot discover that the expected state itself violates
+an arbitrary prose contract. Unsupported input shapes belong in `unassessed` rather
+than fabricated JSON evidence. This version supports structured captured states;
+it is not a screenshot-only report format.
+
+## Export after the recorded session finishes
+
+A trusted local runner saves Claude's `stream-json` output with `--verbose` and
+`--forward-subagent-text`. Keep that raw recording private: it may contain owner
+inputs and private model content. The exporter ignores thinking and parent narrative,
+reads only public tool events and the selected returned JSON, and writes a local
+HTML report. Do not postprocess or rewrite the JSON returned by the reviewer.
+
+```sh
+python scripts/verified_report.py \
+  --stream /private/completed-stream.jsonl \
+  --call-id ACTUAL_AGENT_TOOL_CALL_ID \
+  --root /absolute/evidence-root \
+  --output /absolute/report-output/review.html
+```
+
+Run from this skill directory. The output must be outside the evidence root and
+must not replace the recording. Exit 2 means no valid new report; a previous output
+at that path is removed before validation. Return the generated file/link as the
+final deliverable, with only its validation outcome and scope limits. Do not append
+a newly invented narrative summary. If there is no completed recording or authorized
+local exporter, say the structured result has not been mechanically validated.
+
+Successful Read paths and the reviewer identifier come from matched runtime events.
+The report says the reviewer received the parent's prompt and makes no blind-review
+claim. A recording is trusted input from the caller, not tamper-proof proof of origin.
+Constructed regression recordings must use `--recording-kind fixture`; they receive
+an explicit synthetic-example label and are never evidence of a model run.

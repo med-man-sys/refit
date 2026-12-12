@@ -49,12 +49,15 @@ and exactly which checks each role executed. Reading a screenshot or captured JS
 is not rerunning the page or performing a pixel comparison. Do not invent a reviewer
 identifier or infer a successful check from an instruction to perform it.
 
-Use the verifier's corrected evidence ledger as the final findings, preserving its
-case IDs, expected results and acceptance checks. Append the runtime provenance and
-scope limits instead of rewriting the verified findings into a looser summary. If
-you report a failing-case total, derive it from distinct failing case IDs; a defect
-theme can affect several cases. Keep trust conclusions scoped to the checked inputs.
-Do not drop acceptance checks from the final report or call an unreviewed test verified.
+For a recorded native workflow, give the reviewer the
+[structured report contract](structured-report.md) and supplied artifact manifest.
+Require its result as the contract's single JSON object. After the session completes,
+a trusted local runner must export that exact tool result with
+`scripts/verified_report.py`; return the generated report without a fresh narrative
+rewrite. The exporter derives distinct case counts, retains required acceptance
+fields and binds reviewer metadata to runtime events. A missing or invalid ledger
+must not fall back to a supposedly verified free-form report. This is structural
+validation; source-based judgment still determines whether the claims are correct.
 
 If a separate reviewer is unavailable, perform the same source/counterexample check
 yourself and state that verification was not independent. If the available tools

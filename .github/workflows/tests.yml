@@ -41,3 +41,4 @@ jobs:
           python "$RUNNER_TEMP/refit-package/tests/capture_transition_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-transition-trial"
           python "$RUNNER_TEMP/refit-package/tests/capture_aggregate_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-aggregate-trial"
           python "$RUNNER_TEMP/refit-package/tests/capture_membership_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-membership-trial"
+          python "$RUNNER_TEMP/refit-package/tests/browser_verified_report.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-verified-report"

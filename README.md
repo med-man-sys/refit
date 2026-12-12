@@ -212,6 +212,7 @@ python3 tests/capture_transition_trial.py --out /tmp/refit-transition-trial
 python3 tests/capture_aggregate_trial.py --out /tmp/refit-aggregate-trial
 node tests/membership_state.cjs
 python3 tests/capture_membership_trial.py --out /tmp/refit-membership-trial
+python3 tests/browser_verified_report.py --out /tmp/refit-verified-report
 ```
 
 CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
@@ -232,3 +233,8 @@ includes that verification pass. A subsequent [native handoff trial](docs/native
 confirms Claude can launch a fresh read-only verifier itself, but final summaries still omit acceptance
 checks and can misstate what the verifier saw. Promotion remains deferred; no beta was published.
 These bounded trials are not general reliability measurements.
+
+The [structured report exporter](docs/structured-review-reports.md) now derives counts and reviewer
+metadata from bound evidence and recorded tool events. It requires complete acceptance checks and
+rejects contradictory case classifications. The constructed regression example renders correctly;
+the first live structured ledger was correctly rejected. This remains a source-only experiment.

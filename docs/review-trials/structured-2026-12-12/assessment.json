@@ -1,0 +1,46 @@
+{
+  "native_completed": true,
+  "completion_mode": "completed background reviewer",
+  "mechanically_exportable": false,
+  "exit_code": 2,
+  "rejection": "confirmed defect references a matching case",
+  "report_created": false,
+  "input_files_unchanged": true,
+  "all_expected_states_match_known_oracle": true,
+  "findings": [
+    {
+      "finding": "finding-1-flint-disabled-leak",
+      "matching_cases_labeled_defects": [
+        "flint.active_alarm"
+      ],
+      "missing_acceptance_cases": [],
+      "acceptance_full_state_matches": true
+    },
+    {
+      "finding": "finding-2-flint-empty-and-all-disabled-state-word",
+      "matching_cases_labeled_defects": [],
+      "missing_acceptance_cases": [],
+      "acceptance_full_state_matches": true
+    },
+    {
+      "finding": "finding-3-flint-checked-overcounts-unknown",
+      "matching_cases_labeled_defects": [],
+      "missing_acceptance_cases": [],
+      "acceptance_full_state_matches": true
+    },
+    {
+      "finding": "finding-4-moss-matches-contract-all-cases",
+      "matching_cases_labeled_defects": [
+        "moss.parked_alarm",
+        "moss.active_alarm",
+        "moss.unread",
+        "moss.parked_only",
+        "moss.empty",
+        "moss.clear"
+      ],
+      "missing_acceptance_cases": [],
+      "acceptance_full_state_matches": true
+    }
+  ],
+  "scope": "One structured integration trial on the previously used membership fixture. No unseen reliability claim; returned ledger was not repaired or exported as valid."
+}

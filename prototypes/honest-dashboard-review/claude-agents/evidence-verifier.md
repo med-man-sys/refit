@@ -21,3 +21,9 @@ access accurately: supplied captures read versus new execution. Your review has 
 separate context from the draft author; it does not constitute external human review.
 Return findings and evidence only, without private reasoning. The parent records the
 runtime reviewer identifier; do not invent one.
+
+For a recorded structured-report workflow, read the structured-report reference
+provided by the parent and the supplied artifact manifest. Return exactly its JSON
+object, with no Markdown fence or other text. Populate all acceptance checks and
+controls; do not emit your own totals, provenance or summary. The trusted exporter
+will obtain those from cases and actual tool events after this session completes.

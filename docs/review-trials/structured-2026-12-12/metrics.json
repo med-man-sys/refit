@@ -1,0 +1,50 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 290.8,
+  "input_files_unchanged": true,
+  "runtime": {
+    "claude_code_version": "2.1.239",
+    "model": "claude-sonnet-5",
+    "tools": [
+      "Task",
+      "Glob",
+      "Grep",
+      "Read",
+      "Skill"
+    ]
+  },
+  "candidate_version": "1.5.0-beta.5",
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.5906878,
+    "modelUsage": {
+      "claude-haiku-4-5-20251001": {
+        "inputTokens": 1003,
+        "outputTokens": 11,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.001058,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "canonicalModel": "claude-haiku-4-5",
+        "provider": "firstParty"
+      },
+      "claude-sonnet-5": {
+        "inputTokens": 32,
+        "outputTokens": 28789,
+        "cacheReadInputTokens": 332184,
+        "cacheCreationInputTokens": 69618,
+        "webSearchRequests": 0,
+        "costUSD": 0.5896298,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "canonicalModel": "claude-sonnet-5",
+        "provider": "firstParty"
+      }
+    },
+    "permission_denials": []
+  },
+  "cost_note": "Final cumulative CLI estimate; multiple result events are not summed. Wall time includes foreground and background completion. Subscription estimate, not invoice; lead preparation/review excluded."
+}

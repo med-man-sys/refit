@@ -1,5 +1,19 @@
 # Refit release work
 
+## 2026-12-12 — structured report exporter
+
+- [x] Build an HTML exporter from the actual completed reviewer JSON, bound artifact hashes and runtime events.
+- [x] Derive distinct case counts; retain full acceptance checks and controls; isolate rejected/unverified claims.
+- [x] Reject missing or contradictory fields, invalid handoffs and stale outputs; render escaped local reports.
+- [x] Verify the constructed example at desktop and phone widths and add archived-package CI coverage.
+- [x] Run one live structured integration trial; support its observed background completion without rerunning the model.
+- [x] Confirm all twelve expected states and acceptance coverage improved; reject its passing-control/positive-claim classification error.
+- [x] Preserve the unmodified returned ledger and a sanitized runtime replay; do not substitute a lead-edited successful report.
+- [ ] Obtain a valid end-to-end native ledger before beta promotion. The tested gate now rejects the observed invalid ledger.
+
+[Exporter, checks and live result](docs/structured-review-reports.md). The source component is implemented;
+the live model result was correctly rejected. No beta published, stable remains 1.4.0, outreach stays deferred.
+
 ## 2026-12-12 — native reviewer handoff
 
 - [x] Add a source-only read-only Claude reviewer companion and explicit runtime provenance instructions.
@@ -11,7 +25,7 @@
 
 [Trial and decision](docs/native-reviewer-trial.md). Native handoff works; final reporting does not yet meet the bar.
 No beta is published; stable remains 1.4.0. Stop further same-fixture prompt retries. If resumed, prioritize
-structured output and deterministic consistency checks over another free-form final summary. Outreach remains deferred.
+structured output and deterministic consistency checks over another free-form final summary. Those checks are now implemented above; the first structured live result is rejected. Outreach remains deferred.
 
 ## 2026-12-12 — claim-verification workflow
 

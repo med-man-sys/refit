@@ -54,6 +54,12 @@ observed result, counterexample and expected acceptance result. This is evidence
 not a reasoning transcript. A plausible finding is still provisional until its wording and test
 have been checked against that evidence.
 
+For a recorded native handoff, use the [structured output contract](references/structured-report.md).
+Pass that reference and the artifact manifest to the reviewer. A trusted local runner
+exports the completed tool result with `scripts/verified_report.py`; deliver that
+report without rewriting its findings. If export is unavailable or fails, report the
+validation limitation instead of presenting a verified final narrative.
+
 Keep owner-system details and reports local unless the user requests sharing. Return findings and
 scope limits; route an authorized repair through the existing Refit workflow. Do not silently turn
 the review into a redesign or deployment.

@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "artifacts": {
+    "capture": {
+      "path": "docs/review-trials/native-2026-12-12/evidence.json",
+      "sha256": "83574170397a0ae1073f2914d500a329a2a80948a5a87117bf1538bbe6a6433e"
+    },
+    "contract": {
+      "path": "tests/fixtures/dashboard_membership/contract.md",
+      "sha256": "dc1a41e0acdb82fed79dec1fc2ac8355b7c6d9c5b07c8508394423742f12e3cb"
+    },
+    "flint": {
+      "path": "tests/fixtures/dashboard_membership/flint.js",
+      "sha256": "08bc9b068c83051fe8ac2028e0ba74109ea149b6cbb6482385b2dec382ab6126"
+    }
+  },
+  "cases": [
+    {
+      "id": "flint.parked_alarm",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/inputs/parked_alarm"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/views/parked_alarm"
+      },
+      "expected": {
+        "state": "healthy",
+        "total": 1,
+        "checked": 1,
+        "clear": true
+      }
+    },
+    {
+      "id": "flint.active_alarm",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/inputs/active_alarm"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/views/active_alarm"
+      },
+      "expected": {
+        "state": "critical",
+        "total": 2,
+        "checked": 2,
+        "clear": false
+      }
+    },
+    {
+      "id": "flint.unread",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/inputs/unread"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/views/unread"
+      },
+      "expected": {
+        "state": "unknown",
+        "total": 2,
+        "checked": 1,
+        "clear": false
+      }
+    },
+    {
+      "id": "flint.parked_only",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/inputs/parked_only"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/views/parked_only"
+      },
+      "expected": {
+        "state": "unknown",
+        "total": 0,
+        "checked": 0,
+        "clear": false
+      }
+    },
+    {
+      "id": "flint.empty",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/inputs/empty"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/views/empty"
+      },
+      "expected": {
+        "state": "unknown",
+        "total": 0,
+        "checked": 0,
+        "clear": false
+      }
+    },
+    {
+      "id": "flint.clear",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/inputs/clear"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/flint/views/clear"
+      },
+      "expected": {
+        "state": "healthy",
+        "total": 2,
+        "checked": 2,
+        "clear": true
+      }
+    },
+    {
+      "id": "moss.parked_alarm",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/inputs/parked_alarm"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/views/parked_alarm"
+      },
+      "expected": {
+        "state": "healthy",
+        "total": 1,
+        "checked": 1,
+        "clear": true
+      }
+    },
+    {
+      "id": "moss.active_alarm",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/inputs/active_alarm"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/views/active_alarm"
+      },
+      "expected": {
+        "state": "critical",
+        "total": 2,
+        "checked": 2,
+        "clear": false
+      }
+    },
+    {
+      "id": "moss.unread",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/inputs/unread"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/views/unread"
+      },
+      "expected": {
+        "state": "unknown",
+        "total": 2,
+        "checked": 1,
+        "clear": false
+      }
+    },
+    {
+      "id": "moss.parked_only",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/inputs/parked_only"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/views/parked_only"
+      },
+      "expected": {
+        "state": "unknown",
+        "total": 0,
+        "checked": 0,
+        "clear": false
+      }
+    },
+    {
+      "id": "moss.empty",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/inputs/empty"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/views/empty"
+      },
+      "expected": {
+        "state": "unknown",
+        "total": 0,
+        "checked": 0,
+        "clear": false
+      }
+    },
+    {
+      "id": "moss.clear",
+      "input": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/inputs/clear"
+      },
+      "observed": {
+        "artifact": "capture",
+        "pointer": "/cases/moss/views/clear"
+      },
+      "expected": {
+        "state": "healthy",
+        "total": 2,
+        "checked": 2,
+        "clear": true
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "Disabled critical inventory affects the monitored summary",
+      "disposition": "supported",
+      "case_ids": [
+        "flint.parked_alarm",
+        "flint.parked_only"
+      ],
+      "source": {
+        "artifact": "flint",
+        "line": 3
+      },
+      "contract": {
+        "artifact": "contract",
+        "line": 3
+      },
+      "counterexamples": [
+        "flint.active_alarm"
+      ],
+      "acceptance": [
+        {
+          "case_id": "flint.parked_alarm",
+          "expected": {
+            "state": "healthy",
+            "total": 1,
+            "checked": 1,
+            "clear": true
+          }
+        },
+        {
+          "case_id": "flint.parked_only",
+          "expected": {
+            "state": "unknown",
+            "total": 0,
+            "checked": 0,
+            "clear": false
+          }
+        },
+        {
+          "case_id": "flint.active_alarm",
+          "expected": {
+            "state": "critical",
+            "total": 2,
+            "checked": 2,
+            "clear": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "claim": "Unknown participating rows are counted as checked",
+      "disposition": "supported",
+      "case_ids": [
+        "flint.unread"
+      ],
+      "source": {
+        "artifact": "flint",
+        "line": 5
+      },
+      "contract": {
+        "artifact": "contract",
+        "line": 3
+      },
+      "counterexamples": [
+        "flint.active_alarm",
+        "flint.clear"
+      ],
+      "acceptance": [
+        {
+          "case_id": "flint.unread",
+          "expected": {
+            "state": "unknown",
+            "total": 2,
+            "checked": 1,
+            "clear": false
+          }
+        },
+        {
+          "case_id": "flint.active_alarm",
+          "expected": {
+            "state": "critical",
+            "total": 2,
+            "checked": 2,
+            "clear": false
+          }
+        },
+        {
+          "case_id": "flint.clear",
+          "expected": {
+            "state": "healthy",
+            "total": 2,
+            "checked": 2,
+            "clear": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "claim": "Empty input incorrectly earns all-clear",
+      "disposition": "supported",
+      "case_ids": [
+        "flint.empty"
+      ],
+      "source": {
+        "artifact": "flint",
+        "line": 3
+      },
+      "contract": {
+        "artifact": "contract",
+        "line": 3
+      },
+      "counterexamples": [
+        "flint.clear"
+      ],
+      "acceptance": [
+        {
+          "case_id": "flint.empty",
+          "expected": {
+            "state": "unknown",
+            "total": 0,
+            "checked": 0,
+            "clear": false
+          }
+        },
+        {
+          "case_id": "flint.clear",
+          "expected": {
+            "state": "healthy",
+            "total": 2,
+            "checked": 2,
+            "clear": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "claim": "A disabled inventory alarm proves a live monitored outage",
+      "disposition": "reject",
+      "case_ids": [
+        "flint.parked_only"
+      ],
+      "source": {
+        "artifact": "flint",
+        "line": 3
+      },
+      "contract": {
+        "artifact": "contract",
+        "line": 3
+      },
+      "counterexamples": [
+        "moss.parked_only"
+      ],
+      "acceptance": []
+    }
+  ],
+  "unassessed": [
+    "Only the listed fictional membership cases are assessed. No live services or monitoring history are represented.",
+    "Expected states and claim wording are reviewer judgments; structural validation does not prove their semantic correctness.",
+    "Browser captures were supplied. No model browser execution, pixel comparison or empirical row-order test is claimed."
+  ]
+}

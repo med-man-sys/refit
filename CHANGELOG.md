@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a deterministic structured-review HTML exporter with bound source hashes, distinct case counts, complete acceptance fields and runtime-derived reviewer metadata.
+- Test direct and background reviewer completion, reject stale/invalid outputs, and add desktop/phone CI checks. Preserve the first live structured ledger, correctly rejected for mixing passing cases into defect findings.
+
 - Test native Claude reviewer handoff with a read-only companion and new membership fixtures. Both runs delegate successfully, but final-report provenance and acceptance-check failures keep the skill experimental and source-only.
 - Preserve both original native reports, runtime handoff evidence, corrected lead findings and a bounded decision to stop same-fixture prompt retries.
 
