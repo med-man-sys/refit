@@ -6,8 +6,14 @@ then builds the upgrades you approve **one at a time**. Each one goes through an
 reviewer, a fixer, and a test gate that Claude runs and checks itself before anything reaches your live copy. Every
 role can also run on another model, including a local one, or be done by hand.
 
-It was developed on a real project: a 2,000-line dashboard that went through a 57-finding audit and was then upgraded
-one step at a time this way.
+It was developed on a real project: a dashboard of about 2,000 lines that went through a 57-finding audit and was then
+upgraded one step at a time this way. The pictures below show that dashboard after 16 of its 17 planned upgrades. The
+layout and behaviour are the real ones; the names, places, numbers and links on them have been changed to made-up
+values.
+
+![The dashboard's main deck: a triage plate listing one production container down and one failed nightly job, with a link to the panel for each; system gauges, history traces, weather, local services with their probe results, nightly jobs and a production watch.](docs/dashboard-console.png)
+
+![The operations deck: shell macros that copy on click, top processes by CPU and GPU memory, network link, a journal digest grouped by unit, and the machine's working rules.](docs/dashboard-ops.png)
 
 ## What you get
 
@@ -48,13 +54,9 @@ one step at a time this way.
 ## Example
 
 A lite Refit run on the demo page: three auditors and a sceptic left 11 verified findings, and three upgrades were
-built and installed one at a time. The pictures come from that run. `demo/after/` holds its final page with its tests:
-39 named assertions, and 121 deliberately wrong inputs that must fail them. The run's other files (report, briefs,
-decisions) are not in this repository.
-
-![Before: the demo greenhouse monitor, with the lint's list beside it. Six classes fail hard, among them low contrast, text under the minimum size, a page wider than the window, overlapping text, an unnamed control and a script error. Zone B shows a green OK for a sensor that has never answered.](docs/demo-before.png)
-
-![After three upgrades: zone B shows a question mark and "no reading", the event log is dated and wraps, and the same lint, with every class now a hard failure, reports no hard failure and no warning.](docs/demo-after.png)
+built and installed one at a time. `demo/after/` holds its final page with its tests: 39 named assertions, and 121
+deliberately wrong inputs that must fail them. The run's other files (report, briefs, decisions) are not in this
+repository.
 
 ## Other models, local models, or by hand
 
