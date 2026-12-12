@@ -4,7 +4,50 @@ Refit is a Claude Code plugin for improving a web page, dashboard or small web a
 working. Claude audits it with independent reviewers, proposes upgrades with mockups drawn from your own code, and
 then builds the upgrades you approve **one at a time**. Each one goes through an implementer, an independent
 reviewer, a fixer, and a test gate that Claude runs and checks itself before anything reaches your live copy. Every
-role can also run on another model, including a local one, or be done by hand.
+role can also be done by hand. Other-model and local-model execution is experimental (see the limits below).
+
+## Start with a quick check
+
+Refit includes **Refit Check**, a focused CLI and skill. It takes screenshots, runs visual lint,
+and leaves your source alone. No model calls are made by the CLI.
+
+After downloading or cloning this repository, from its root with Python 3.10 or newer:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install playwright==1.66.0
+.venv/bin/python -m playwright install chromium
+.venv/bin/python refit-check "file://$PWD/demo/after/index.html" --driver playwright --offline --strict --out /tmp/refit-check
+```
+
+Defaults cover 1366×768, 960×960 and 390×844. Results include PNGs, per-size JSON and a summary.
+Exit **0** means no configured hard failures, **1** means page defects, **2** means the harness
+could not finish. Without `--strict`, inspect warnings too. Unsupported viewport sizes fail;
+Firefox may clamp narrow windows, so use Playwright for phone widths. Inspect the pictures even
+when lint passes: this is a heuristic, not an accessibility certification or a behaviour test.
+
+In Claude Code, after installing the plugin below, ask:
+
+> Use Refit Check on this local page. Report findings only.
+
+Then choose the next step:
+
+| Request | Result |
+| --- | --- |
+| Inspect | Screenshots, lint and focused findings; no source changes |
+| Propose | Ranked improvements and acceptance criteria; stop at the proposal |
+| Build | Approved upgrades, independent review and a test gate before each install |
+
+See [scope and cost boundaries](skills/refit/references/quick-start.md).
+The full workflow below is for changes that justify the review effort.
+
+The bundled synthetic demo shows the difference. The inspection CLI finds problems; implementing
+changes is a separate Refit step. Version 1.3 also improves the after-demo's phone layout.
+
+| Before | After |
+| --- | --- |
+| ![Before: an offline sensor labelled OK, overlapping text and a clipped event log](docs/demo-before.png) | ![After: an explicit unknown sensor state, readable pump status and a wrapped event list](docs/demo-after.png) |
+
 
 It was developed on a real project: a dashboard of about 2,000 lines that went through a 57-finding audit and was then
 upgraded one step at a time this way. The pictures below show that dashboard after 16 of its 17 planned upgrades. The
@@ -17,6 +60,7 @@ values.
 
 ## What you get
 
+- **The `refit-check` skill.** A focused inspection using the shared screenshot/lint harness.
 - **The `refit` skill.** It teaches Claude the six phases (set up, audit, design, report, build loop, closure) and
   the rules that keep a long multi-agent build honest.
 - **References:**
@@ -42,8 +86,8 @@ values.
   | --- | --- |
   | `refit_shots.py` + `refit_lint.js` | Headless screenshots at several sizes, plus an in-page lint: text size, real contrast against the colour behind the text, clipped, overlapping and off-window text, sideways scrolling, small targets, unnamed controls, missing alt text and JS errors. Runs on Playwright (Chromium) or Selenium (Firefox), can be made hermetic, and takes a lock so only one browser runs at a time. |
   | `render_brief.py` | Renders each agent's brief from your specs. An unknown placeholder is an error, so a typo never reaches an agent. |
-  | `gate.sh` | Runs your gate commands and writes one pass/fail line each. |
-  | `install.sh` | Fast-forwards the live copy to a tested commit, refuses anything else, and prints the one-line way back. |
+  | `gate.sh` | Runs checks with pipeline failure detection and records the exact clean commit that passed. |
+  | `install.sh` | Requires a matching gate receipt, fast-forwards LIVE to that tested commit, and prints recovery before any post-install hook. |
   | `run_role.py` | Runs one read-only role (auditor, sceptic, critic, reviewer, confirmer) headless, on Claude or on another model, or writes a fill-in form for a person. It checks the result before it keeps it. Read-only here means Claude Code's own permission rules, not a sandbox (see `engines.md`). |
   | `check_result.py` | Checks a result JSON against its schema and prints every problem with its path. It refuses a form that still holds a placeholder. |
 
@@ -89,7 +133,8 @@ From a download instead (for example GitHub's "Download ZIP"): unzip it, then ad
 /plugin install refit@refit
 ```
 
-Refit needs Python 3.9 or newer (tested with 3.14), bash and git. It was tested on Linux. macOS should work. Windows
+The core scripts need Python 3.9 or newer, bash and git. The pinned Playwright 1.66 browser setup needs
+Python 3.10 or newer. Local validation used Python 3.12 and 3.14. It was tested on Linux. macOS should work. Windows
 is untested, and the screenshot tool's browser lock uses a Unix-only module, so use WSL there. `run_role.py` needs the
 `claude` command (Claude Code) on your path, except for the by-hand form (`--engine person`).
 
@@ -135,3 +180,23 @@ Help is best effort: report problems and ideas as an issue on the GitHub reposit
 
 Refit is an independent project. It is not made, endorsed or supported by Anthropic. "Claude" and "Claude Code" are
 names of Anthropic's products and are used here only to say what Refit works with.
+
+## Upgrading from 1.2
+
+`install.sh` now requires `--gate-result /path/to/gate-result.json`, including for `--dry-run`.
+Commit source and tests, then run `bash skills/refit/scripts/gate.sh GATE_FILE OUTDIR DEV`.
+Keep OUTDIR outside DEV or in a Git-ignored directory. Pre-commit checks use `--check-only` and
+cannot authorize an install. See [the gate guide](skills/refit/references/gate.md).
+
+## Development checks
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 skills/refit/scripts/check_result.py --self-test
+node demo/after/tests/test_logic.js
+# With Playwright and Chromium installed:
+python3 tests/browser_smoke.py
+```
+
+CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
+tablet and phone widths. Browser checks follow the [Playwright CI setup](https://playwright.dev/python/docs/ci).

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greenhouse monitor</title>
 <style>
   :root { color-scheme: dark; --ground: #141a16; --card: #1c241f; --ink-hi: #e6f2ea; --ink: #d8e6dc; --ink-2: #9fb7a7;
@@ -12,6 +13,7 @@
   header h1 { margin: 0; font-size: 18px; color: var(--ink-hi); }
   header .sub { color: var(--ink-2); font-size: 14px; }
   main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+  @media (max-width: 600px) { main { grid-template-columns: 1fr; } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; position: relative; overflow-wrap: anywhere; }
   .card h2 { margin: 0 0 8px; font-size: 14px; color: var(--ink-hi); }
   .val { font-size: 32px; color: var(--ink-hi); }

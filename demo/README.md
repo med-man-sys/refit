@@ -12,7 +12,8 @@ same page after a lite Refit run: three auditors, a sceptic pass, and three upgr
 - `after/tests/lint.json`: the lint's hard list for this page, which holds every class of the lint.
 
 The comments in `after/` name the run's upgrades (U00 to U03), its rulings and sections of its decisions document.
-Those files are not included.
+Those files are not included. Version 1.3 adds a viewport meta tag and a single-column layout below 600px;
+the original run predates these small responsive improvements.
 
 Run the tests and the lint from this folder:
 

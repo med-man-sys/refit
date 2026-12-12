@@ -96,11 +96,11 @@ Do these steps for each upgrade, in order. Never have two upgrades in DEV at onc
   as B1, B2, ...
 - [ ] **Fix.** Fix what you ruled. Show each new check failing on the commit before, then passing. Commit as
   "U01: review fixes". For a big fix, ask for a second review of the fixes only (`--role confirm`).
-- [ ] **Gate.** `bash scripts/gate.sh refit/gate.txt refit/work/u01/gate`. Every line must read 0, and the last run
+- [ ] **Gate.** `bash scripts/gate.sh refit/gate.txt refit/work/u01/gate DEV`. Every line must read 0, and the last run
   must be on the exact commit you install.
 - [ ] **Look.** Open the screenshots of everything the upgrade touched, at the narrow sizes too. A green gate with
   a wrong picture is a fail.
-- [ ] **Install.** `scripts/install.sh --dev DEV --live LIVE --dry-run`, then without `--dry-run`. Load the live
+- [ ] **Install.** `scripts/install.sh --dev DEV --live LIVE --gate-result refit/work/u01/gate/gate-result.json --dry-run`, then without `--dry-run`. Load the live
   copy and check that it shows no script error.
 - [ ] **Record.** In `refit/progress.md`: the commit, your rulings, the leftovers, what is open for the owner, and the
   way back. Save the forms and the gate output under `refit/results/U01/`.

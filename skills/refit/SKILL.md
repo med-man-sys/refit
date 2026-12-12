@@ -16,6 +16,13 @@ Paths in this skill (`scripts/...`, `references/...`, `templates/...`, `schemas/
 folder, the base directory Claude Code shows when the skill loads. The work happens in the user's project, so run
 the scripts by their full path, and write that full path into `refit/gate.txt` and into the agent briefs.
 
+## Choose the scope first
+
+For a quick check, use the sibling `refit-check` skill and stop after findings. For an audit-only
+request, agree the depth: a thorough audit can use phase 1 and the report without a build loop.
+For proposals without implementation, follow `references/quick-start.md`. The complete phases below
+apply to the full audit-and-upgrade workflow; reuse current evidence where useful.
+
 ## Phase 0: set up (ask only what you cannot find out)
 
 1. **Target.** Find the file, folder or URL and how it runs (static file, dev server, service), the live copy, and
@@ -79,11 +86,12 @@ For each approved upgrade, in order:
    upgrade. A ruling that changes the design is appended to decisions.md as a build ruling (B1, B2, ...).
 5. **Fix.** One fixer agent works from the rulings. It shows every new assertion failing on the commit before, then
    fixes and commits.
-6. **Gate.** Run `scripts/gate.sh` yourself, in the background. It must pass in full, and the last run must be on
-   the exact commit you install.
+6. **Gate.** Commit the final source and tests, then run `scripts/gate.sh GATE OUTDIR DEV` yourself.
+   It requires a clean worktree and writes `OUTDIR/gate-result.json` for that exact commit. Keep outputs
+   outside DEV or in a Git-ignored directory. Use `--check-only` for pre-commit checks; those cannot authorize install.
 7. **Look.** Open the screenshots of everything the upgrade touched with the Read tool, at the narrow sizes too.
    A green gate with a wrong picture is a fail.
-8. **Install** with `scripts/install.sh`, then check the live copy (it loads, no script error, and a live
+8. **Install** with `scripts/install.sh --dev DEV --live LIVE --gate-result OUTDIR/gate-result.json`, then check the live copy (it loads, no script error, and a live
    screenshot that you look at).
 9. **Record.** Add the commit, the rulings, the leftovers and the way back to `refit/progress.md`, and save the
    results.

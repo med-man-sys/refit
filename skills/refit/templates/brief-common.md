@@ -19,5 +19,5 @@ THE GATE (every command must exit 0 before you commit, and again after every fix
  - Never weaken an assertion to make it pass. An expected failure may only be removed by making it pass.
  - Every new assertion gets self-test cases that include a wrong page which must fail, and you must have seen it
    fail on the code as it was before your change.
- - While you work, run only the checks you touch. Run the whole gate once before you commit.
+ - While you work, run only the checks you touch. Run the whole gate with `--check-only` before you commit; the lead reruns it on the clean commit.
 {{common_after}}

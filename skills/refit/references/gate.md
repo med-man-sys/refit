@@ -44,9 +44,29 @@ logic	python3 tests/test_rules.py
 selftest	python3 tests/harness_selftest.py
 ```
 
-`scripts/gate.sh refit/gate.txt OUTDIR` runs the lines in order. It writes each command's output to
+`scripts/gate.sh refit/gate.txt OUTDIR DEV` runs the lines in order. It writes each command's output to
 `OUTDIR/<name>.txt` and the pass/fail lines to `OUTDIR/gate.txt`, then ends with DONE. Each command sees `$OUTDIR`
 (absolute), so a lint line can write `--out "$OUTDIR/shots"`.
+
+## Commit-bound install receipts
+
+The default gate requires a clean Git worktree, including untracked files, before and after its
+commands. Commit source and tests first. Keep generated reports outside DEV or explicitly ignored
+by Git. The gate rejects missing/empty command files, duplicate/unsafe names and pipeline failures.
+A failed retry removes any old receipt in the same output directory.
+
+A passing run writes `OUTDIR/gate-result.json`: the full commit ID, command-file hash and per-check
+exit codes. Pass that file to `install.sh --dev DEV --live LIVE --gate-result OUTDIR/gate-result.json`.
+The installer pins the receipt's commit even if DEV's branch moves; an explicit `--commit` must
+match it. Dry runs also require a receipt. Both Git clones and worktrees are supported.
+
+During implementation, append `--check-only` to run checks with uncommitted work. Its record is
+explicitly non-installable. After committing, the lead runs the normal gate again.
+
+Receipts are local workflow evidence, not signed attestations or protection from a malicious agent.
+Review the commands and test changes. Keep dependencies, ignored configuration, fixtures and the
+test environment controlled: a Git commit alone does not identify those external inputs. Visual
+inspection and owner approval remain separate requirements.
 
 ## The ratchet: a green gate on a page that still has known defects
 
@@ -78,7 +98,7 @@ a known script error waits for its upgrade, and name that upgrade in progress.md
 - The lead runs the gate on the exact commit that is installed. A green run from the agent is a claim, not proof.
 - Keep one browser at a time on small or hot machines. The scripts take a file lock (`--lock`).
 - The gate takes time (20 minutes is normal for a rich UI). While they work, agents run only the checks they touch,
-  and run the whole gate once before they commit.
+  and run the whole gate with `--check-only` before they commit.
 
 ## Building the first gate for a project that has none
 

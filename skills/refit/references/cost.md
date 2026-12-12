@@ -68,5 +68,4 @@ it to be slow. A role done by hand costs no tokens.
 - Use one reviewer instead of two, and skip the confirm round unless a high finding was fixed.
 - Skip mockups for upgrades that change behaviour, not looks.
 - Keep the gate fast. Let agents run only the scenarios they touch, and the whole gate once before they commit.
-- Run several upgrades in parallel only if they touch separate files and the machine can take several browsers.
-  Usually it cannot, so one at a time is the default.
+- Keep upgrades sequential; reduce scope or use check-only inspection when the full loop is disproportionate.

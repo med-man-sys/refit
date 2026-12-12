@@ -32,7 +32,7 @@ The implementer:
 - works in DEV only and commits locally, with only the paths it changed;
 - adds checks for its scope, each with a self-test that a wrong page fails, and shows them failing on the commit
   before;
-- runs the whole gate before committing;
+- runs the whole gate with `--check-only` before committing;
 - returns `schemas/impl-result.json`, which includes deviations and open issues.
 
 While it runs, you prepare the next brief and do not touch DEV.
@@ -73,7 +73,7 @@ Typical lead rulings:
 ## 5. Fix
 
 The fixer (`--role fix`) handles every finding (fixed, rejected with evidence, or deferred). It shows each new or
-tightened assertion failing on the previous commit, runs the whole gate, and commits "UXX: review fixes". It returns
+tightened assertion failing on the previous commit, runs the whole gate with `--check-only`, and commits "UXX: review fixes". It returns
 `schemas/fix-result.json` and flags every visible change that no design text names as a "decision for the lead",
 with the way back.
 
@@ -83,7 +83,7 @@ checks only the fixes.
 ## 6. Your gate
 
 ```
-bash scripts/gate.sh refit/gate.txt refit/work/u03/gate
+bash scripts/gate.sh refit/gate.txt refit/work/u03/gate <DEV>
 ```
 
 Run it in the background, and wait for the notification. Every line must read 0. When it does not:
@@ -103,8 +103,8 @@ a reason.
 ## 8. Install and live check
 
 ```
-scripts/install.sh --dev <DEV> --live <LIVE> --dry-run
-scripts/install.sh --dev <DEV> --live <LIVE>
+scripts/install.sh --dev <DEV> --live <LIVE> --gate-result refit/work/u03/gate/gate-result.json --dry-run
+scripts/install.sh --dev <DEV> --live <LIVE> --gate-result refit/work/u03/gate/gate-result.json
 ```
 
 Then load the live copy:
