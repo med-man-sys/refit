@@ -11,7 +11,10 @@ Earlier dated entries below describe the hold that applied during those trials.
 - [x] Update metadata, contribution guidance and feature-request intake.
 - [x] Record a 48-second fictional failed-gate / corrected-install demonstration with actual command results.
 - [x] Validate the 1.4.1 candidate archive with a fresh plugin install, both fixture outcomes and 38 regressions.
-- [ ] Publish 1.4.1 with a matching archive, checksum and gate clip after hosted CI passes.
+- [x] Publish [1.4.1](https://github.com/med-man-sys/refit/releases/tag/v1.4.1) with its matching archive, checksums, 48-second gate clip and command evidence after [release CI passed](https://github.com/med-man-sys/refit/actions/runs/48976737706).
+
+Release commit: `3ebf0c9`. New commit and tag timestamps use UTC; published history
+was not rewritten. Both approved showcase images retain their original pixels.
 
 ## 2026-12-12 — structured format 2
 
