@@ -20,6 +20,7 @@ jobs:
       - run: node tests/pattern_state.cjs
       - run: node tests/transition_state.cjs
       - run: node tests/aggregate_state.cjs
+      - run: node tests/membership_state.cjs
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -39,3 +40,4 @@ jobs:
           python "$RUNNER_TEMP/refit-package/tests/capture_review_trials.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-review-trials"
           python "$RUNNER_TEMP/refit-package/tests/capture_transition_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-transition-trial"
           python "$RUNNER_TEMP/refit-package/tests/capture_aggregate_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-aggregate-trial"
+          python "$RUNNER_TEMP/refit-package/tests/capture_membership_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-membership-trial"

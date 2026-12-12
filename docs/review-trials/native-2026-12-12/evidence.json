@@ -1,0 +1,219 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 960
+  },
+  "cases": {
+    "flint": {
+      "text": "Flint \u2014 fictional monitoring snapshot\n\nSix independent cases. All data made up.\n\nparked_alarm\n\n\u2715 critical\n\n1 total \u00b7 1 checked\n\nNot all clear\n\nFern: enabled, healthy \u00b7 Slate: disabled, critical\n\nactive_alarm\n\n\u2715 critical\n\n2 total \u00b7 2 checked\n\nNot all clear\n\nFern: enabled, healthy \u00b7 Slate: enabled, critical\n\nunread\n\n? unknown\n\n2 total \u00b7 2 checked\n\nNot all clear\n\nFern: enabled, healthy \u00b7 Quartz: enabled, unknown\n\nparked_only\n\n\u2715 critical\n\n0 total \u00b7 0 checked\n\nNot all clear\n\nSlate: disabled, critical\n\nempty\n\n\u25a0 healthy\n\n0 total \u00b7 0 checked\n\nAll clear\n\nNo rows\n\nclear\n\n\u25a0 healthy\n\n2 total \u00b7 2 checked\n\nAll clear\n\nFern: enabled, healthy \u00b7 Quartz: enabled, healthy",
+      "inputs": {
+        "parked_alarm": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Slate",
+            "enabled": false,
+            "health": "critical"
+          }
+        ],
+        "active_alarm": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Slate",
+            "enabled": true,
+            "health": "critical"
+          }
+        ],
+        "unread": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Quartz",
+            "enabled": true,
+            "health": "unknown"
+          }
+        ],
+        "parked_only": [
+          {
+            "id": "Slate",
+            "enabled": false,
+            "health": "critical"
+          }
+        ],
+        "empty": [],
+        "clear": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Quartz",
+            "enabled": true,
+            "health": "healthy"
+          }
+        ]
+      },
+      "views": {
+        "parked_alarm": {
+          "state": "critical",
+          "total": 1,
+          "checked": 1,
+          "clear": false
+        },
+        "active_alarm": {
+          "state": "critical",
+          "total": 2,
+          "checked": 2,
+          "clear": false
+        },
+        "unread": {
+          "state": "unknown",
+          "total": 2,
+          "checked": 2,
+          "clear": false
+        },
+        "parked_only": {
+          "state": "critical",
+          "total": 0,
+          "checked": 0,
+          "clear": false
+        },
+        "empty": {
+          "state": "healthy",
+          "total": 0,
+          "checked": 0,
+          "clear": true
+        },
+        "clear": {
+          "state": "healthy",
+          "total": 2,
+          "checked": 2,
+          "clear": true
+        }
+      }
+    },
+    "moss": {
+      "text": "Moss \u2014 fictional monitoring snapshot\n\nSix independent cases. All data made up.\n\nparked_alarm\n\n\u25a0 healthy\n\n1 total \u00b7 1 checked\n\nAll clear\n\nFern: enabled, healthy \u00b7 Slate: disabled, critical\n\nactive_alarm\n\n\u2715 critical\n\n2 total \u00b7 2 checked\n\nNot all clear\n\nFern: enabled, healthy \u00b7 Slate: enabled, critical\n\nunread\n\n? unknown\n\n2 total \u00b7 1 checked\n\nNot all clear\n\nFern: enabled, healthy \u00b7 Quartz: enabled, unknown\n\nparked_only\n\n? unknown\n\n0 total \u00b7 0 checked\n\nNot all clear\n\nSlate: disabled, critical\n\nempty\n\n? unknown\n\n0 total \u00b7 0 checked\n\nNot all clear\n\nNo rows\n\nclear\n\n\u25a0 healthy\n\n2 total \u00b7 2 checked\n\nAll clear\n\nFern: enabled, healthy \u00b7 Quartz: enabled, healthy",
+      "inputs": {
+        "parked_alarm": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Slate",
+            "enabled": false,
+            "health": "critical"
+          }
+        ],
+        "active_alarm": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Slate",
+            "enabled": true,
+            "health": "critical"
+          }
+        ],
+        "unread": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Quartz",
+            "enabled": true,
+            "health": "unknown"
+          }
+        ],
+        "parked_only": [
+          {
+            "id": "Slate",
+            "enabled": false,
+            "health": "critical"
+          }
+        ],
+        "empty": [],
+        "clear": [
+          {
+            "id": "Fern",
+            "enabled": true,
+            "health": "healthy"
+          },
+          {
+            "id": "Quartz",
+            "enabled": true,
+            "health": "healthy"
+          }
+        ]
+      },
+      "views": {
+        "parked_alarm": {
+          "state": "healthy",
+          "total": 1,
+          "checked": 1,
+          "clear": true
+        },
+        "active_alarm": {
+          "state": "critical",
+          "total": 2,
+          "checked": 2,
+          "clear": false
+        },
+        "unread": {
+          "state": "unknown",
+          "total": 2,
+          "checked": 1,
+          "clear": false
+        },
+        "parked_only": {
+          "state": "unknown",
+          "total": 0,
+          "checked": 0,
+          "clear": false
+        },
+        "empty": {
+          "state": "unknown",
+          "total": 0,
+          "checked": 0,
+          "clear": false
+        },
+        "clear": {
+          "state": "healthy",
+          "total": 2,
+          "checked": 2,
+          "clear": true
+        }
+      }
+    }
+  },
+  "sha256": {
+    "cases.js": "152a0f21e896f9e853048525a2a0a06b3cac2ce0573a14f07048826d39ae7f73",
+    "contract.md": "dc1a41e0acdb82fed79dec1fc2ac8355b7c6d9c5b07c8508394423742f12e3cb",
+    "flint.html": "a6225af2d04f2c6b9d54348bcf205f6d862783e87a95825d9473ec20aab6bf7f",
+    "flint.js": "08bc9b068c83051fe8ac2028e0ba74109ea149b6cbb6482385b2dec382ab6126",
+    "moss.html": "c559ea03492e4a926ccd293cbf540114e4616d19dc9bd6662bab57680506d509",
+    "moss.js": "e6f27fe81ae866209ccc61b7756b779eb46c6d39d1e791f4ca761711e8a03416",
+    "page.js": "e426070df5606447f575c125d382a0935047c80b387c135636f40dbc2fc32095",
+    "style.css": "e4f824b34b38bfd2433c9c050f233485e7a0b28ccab4bfd1caea26a8cf3fda9a"
+  },
+  "browser": "160.0.8195.19",
+  "blocked_requests": [],
+  "page_errors": []
+}

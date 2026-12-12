@@ -1,5 +1,18 @@
 # Refit release work
 
+## 2026-12-12 — native reviewer handoff
+
+- [x] Add a source-only read-only Claude reviewer companion and explicit runtime provenance instructions.
+- [x] Add new fictional membership cases, capture twelve views and verify full-state and row-order contracts.
+- [x] Run natural requests in two isolated plugin configurations; both launch fresh native reviewers without manual draft transfer.
+- [x] Preserve the first incorrect case count and the targeted retry, which fixes the count but still misstates reviewer exposure and omits acceptance checks.
+- [x] Publish original reports, native tool evidence, lead-adjudicated findings and the bounded promotion decision.
+- [ ] Final report must preserve verified acceptance fields and accurate runtime provenance before any beta promotion.
+
+[Trial and decision](docs/native-reviewer-trial.md). Native handoff works; final reporting does not yet meet the bar.
+No beta is published; stable remains 1.4.0. Stop further same-fixture prompt retries. If resumed, prioritize
+structured output and deterministic consistency checks over another free-form final summary. Outreach remains deferred.
+
 ## 2026-12-12 — claim-verification workflow
 
 - [x] Replace the final reminder with an evidence ledger and explicit supported/narrow/reject/unverified dispositions.
@@ -9,7 +22,7 @@
 - [x] Challenge the verifier with five constructed claims; verify all five dispositions against the withheld oracle.
 - [x] Record the genuine draft citation correction and the verifier's remaining provenance/pixel-comparison wording limits.
 - [x] Publish lead-adjudicated accepted findings, both original reports, fictional captures and sanitized metrics.
-- [ ] Verify native reviewer handoff and accurate verification metadata before installed-skill promotion.
+- [x] Verify native reviewer handoff in two fresh runs; final verification metadata and acceptance-field preservation still fail. See the follow-up above.
 
 [Trial, findings and limits](docs/claim-verification-trial.md). The pass succeeded under lead coordination;
 it was not an autonomous full workflow or external tester study. No beta was published. Outreach remains deferred.

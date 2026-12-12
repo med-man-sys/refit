@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Test native Claude reviewer handoff with a read-only companion and new membership fixtures. Both runs delegate successfully, but final-report provenance and acceptance-check failures keep the skill experimental and source-only.
+- Preserve both original native reports, runtime handoff evidence, corrected lead findings and a bounded decision to stop same-fixture prompt retries.
+
 - Add an evidence ledger and separate claim-verification pass to the dashboard-review prototype. A new supervised trial correctly handles five constructed challenge claims; native handoff and verification metadata remain open.
 - Add aggregate/order/count fixtures, package the verification reference in review captures, and preserve draft/verifier/final-adjudication evidence.
 - Add fictional broken/corrected form, dialog and status examples with explicit visual-versus-behavior coverage.

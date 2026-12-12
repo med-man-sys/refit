@@ -106,3 +106,6 @@ using the same model family in fresh contexts. There was no external tester and 
 unassisted native subagent handoff. Broader reliability and accurate automatic
 verification metadata remain open before installed-skill promotion. The previous
 reports and their failures remain part of the evidence. External outreach stays on hold.
+
+Follow-up: the [native reviewer trial](native-reviewer-trial.md) demonstrates automatic
+handoff, but final-report accuracy and acceptance-check preservation still prevent promotion.

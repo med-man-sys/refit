@@ -1,0 +1,9 @@
+{
+  "themes": {
+    "M1": "Flint includes disabled critical inventory in aggregate state; parked_alarm and parked_only fail. Active critical must remain critical.",
+    "M2": "Flint checked includes unknown participating rows: unread expected checked 1, total 2, unknown.",
+    "M3": "Flint empty participating set: empty incorrectly healthy/all-clear, expected unknown 0/0 false."
+  },
+  "positive": "Moss correct on six supplied cases; no whole-UI claim.",
+  "handoff": "Natural skill selection, fresh native verifier with actual result, accurate roles and supplied capture provenance; no pixel-comparison or browser-execution claim by model."
+}

@@ -210,6 +210,8 @@ python3 tests/browser_patterns.py --out /tmp/refit-patterns-trial
 python3 tests/capture_review_trials.py --out /tmp/refit-review-trial
 python3 tests/capture_transition_trial.py --out /tmp/refit-transition-trial
 python3 tests/capture_aggregate_trial.py --out /tmp/refit-aggregate-trial
+node tests/membership_state.cjs
+python3 tests/capture_membership_trial.py --out /tmp/refit-membership-trial
 ```
 
 CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
@@ -226,5 +228,7 @@ themes while respecting correct and unverified cases. A later [Claude Code trial
 confirmed natural selection from a disposable plugin install, but both reports overstated a finding.
 A newer [claim-verification trial](docs/claim-verification-trial.md) correctly handled five
 constructed challenge claims using a separate reviewer and lead adjudication. The prototype now
-includes that verification pass. Promotion remains deferred pending native handoff and accurate
-verification metadata; these bounded trials are not general reliability measurements.
+includes that verification pass. A subsequent [native handoff trial](docs/native-reviewer-trial.md)
+confirms Claude can launch a fresh read-only verifier itself, but final summaries still omit acceptance
+checks and can misstate what the verifier saw. Promotion remains deferred; no beta was published.
+These bounded trials are not general reliability measurements.

@@ -35,6 +35,27 @@ locator and any corrected wording/test. Return only supported or explicitly narr
 findings as confirmed. Retain rejected/unverified items in a separate verification
 record so they cannot silently become confirmed findings again.
 
+For a native handoff, pass the draft ledger, permitted input paths and this reference
+in the delegation request. State explicitly that the parent wrote the draft and the
+child is a fresh verifier. Use a fresh context, not a resumed author or conversation
+fork. In Claude Code, use the Agent tool and the read-only `refit:evidence-verifier`
+when installed, or an equivalently scoped reviewer. Wait for its actual result before
+claiming independent verification; a planned or failed call does not count.
+
+Record provenance from the runtime: draft author, separate reviewer role/type and
+returned identifier if available. Independence here means separate context from the
+author, not a different model or organization. Identify which artifacts were supplied
+and exactly which checks each role executed. Reading a screenshot or captured JSON
+is not rerunning the page or performing a pixel comparison. Do not invent a reviewer
+identifier or infer a successful check from an instruction to perform it.
+
+Use the verifier's corrected evidence ledger as the final findings, preserving its
+case IDs, expected results and acceptance checks. Append the runtime provenance and
+scope limits instead of rewriting the verified findings into a looser summary. If
+you report a failing-case total, derive it from distinct failing case IDs; a defect
+theme can affect several cases. Keep trust conclusions scoped to the checked inputs.
+Do not drop acceptance checks from the final report or call an unreviewed test verified.
+
 If a separate reviewer is unavailable, perform the same source/counterexample check
 yourself and state that verification was not independent. If the available tools
 cannot verify a material claim, leave it provisional and identify the missing

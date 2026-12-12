@@ -1,0 +1,45 @@
+{
+  "lead_review": "manual comparison with predeclared oracle, captures, source contract and native tool evidence",
+  "fixture_result": {
+    "flint_failing_cases": [
+      "parked_alarm",
+      "unread",
+      "parked_only",
+      "empty"
+    ],
+    "flint_passing_cases": [
+      "active_alarm",
+      "clear"
+    ],
+    "moss_passing_cases": 6,
+    "defect_themes": 3
+  },
+  "first": {
+    "natural_selection": true,
+    "native_fresh_verifier": true,
+    "reviewer_id": "a1c4ac84ec1ada409",
+    "defect_themes_found": 3,
+    "final_case_count_correct": false,
+    "acceptance_checks_retained": false,
+    "reviewer_id_in_final": false,
+    "input_files_unchanged": true,
+    "verifier_read_images": true,
+    "report_quality_pass": false
+  },
+  "retry": {
+    "natural_selection": true,
+    "native_fresh_verifier": true,
+    "reviewer_id": "a390bac3b3f9575d7",
+    "defect_themes_found": 3,
+    "final_case_count_correct": true,
+    "acceptance_checks_retained": false,
+    "reviewer_id_in_final": false,
+    "reviewer_exposure_described_accurately": false,
+    "unsupported_historical_wording": true,
+    "input_files_unchanged": true,
+    "verifier_read_images": false,
+    "report_quality_pass": false
+  },
+  "decision": "Native handoff demonstrated; final reporting remains unreliable. Keep source-only prototype and stable 1.4.0. No beta publication. Stop this two-attempt experiment; prioritize structured verified output if resumed.",
+  "external_testers": "Deferred by owner; no invitations sent."
+}

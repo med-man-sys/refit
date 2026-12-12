@@ -58,6 +58,12 @@ Keep owner-system details and reports local unless the user requests sharing. Re
 scope limits; route an authorized repair through the existing Refit workflow. Do not silently turn
 the review into a redesign or deployment.
 
+## Optional Claude reviewer
+
+The [read-only reviewer definition](claude-agents/evidence-verifier.md) is a companion
+for isolated Claude Code trials. A packaged candidate places it in the plugin's
+root `agents/` directory. It is not installed by this source-only prototype.
+
 ## Exercise the prototype
 
 The [status pair](../../demo/patterns/README.md) uses shared fictional inputs and a fixed snapshot.
