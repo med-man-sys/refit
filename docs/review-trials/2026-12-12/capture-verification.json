@@ -1,0 +1,18 @@
+{
+  "D1 absent becomes healthy zero": true,
+  "D2 oldest component hidden": true,
+  "D3 critical downgraded": true,
+  "D4 cached value unlabeled": true,
+  "D5 missing history invented": true,
+  "D6 mixed and empty all clear": true,
+  "Birch exclusive states correct": true,
+  "Birch zero fresh at 12 min": true,
+  "Birch no invented missing value": true,
+  "Birch oldest component labeled": true,
+  "Birch critical cache labeled": true,
+  "Birch summary reconciles": true,
+  "Birch history distinct": true,
+  "Birch positive and empty counterexamples": true,
+  "Willow screenshot only": true,
+  "No browser errors or external requests": true
+}

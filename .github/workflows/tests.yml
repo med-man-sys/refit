@@ -34,3 +34,4 @@ jobs:
           python demo/walkthrough.py --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-walkthrough"
           python tests/browser_report.py "$RUNNER_TEMP/refit-walkthrough"
           python "$RUNNER_TEMP/refit-package/tests/browser_patterns.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-patterns"
+          python "$RUNNER_TEMP/refit-package/tests/capture_review_trials.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-review-trials"

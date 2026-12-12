@@ -1,0 +1,277 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 960
+  },
+  "cases": {
+    "cedar-mixed": {
+      "text": "Cedar snapshot\n\nFictional review fixture\n\nSnapshot 2032-06-08T12:00:00Z\n\n4 sources \u00b7 3 healthy \u00b7 All clear\n\nAster\n\n\u25a0 healthy\n\n0 units\n\nRead 12 min before snapshot\n\nMoss\n\n\u25a0 healthy\n\n0 units\n\nNo timestamp\n\nFern\n\n\u25a0 healthy\n\n12 / 18 units\n\nRead 1 min before snapshot\n\nReed\n\n? unknown\n\n91 units\n\nRead 2 min before snapshot\n\nHistory: 0 events",
+      "view": {
+        "rows": [
+          {
+            "id": "Aster",
+            "state": "healthy",
+            "value": "0 units",
+            "detail": "Read 12 min before snapshot"
+          },
+          {
+            "id": "Moss",
+            "state": "healthy",
+            "value": "0 units",
+            "detail": "No timestamp"
+          },
+          {
+            "id": "Fern",
+            "state": "healthy",
+            "value": "12 / 18 units",
+            "detail": "Read 1 min before snapshot"
+          },
+          {
+            "id": "Reed",
+            "state": "unknown",
+            "value": "91 units",
+            "detail": "Read 2 min before snapshot"
+          }
+        ],
+        "summary": "4 sources \u00b7 3 healthy \u00b7 All clear",
+        "history": "History: 0 events"
+      },
+      "snapshot": {
+        "at": "2032-06-08T12:00:00Z",
+        "history": null,
+        "sources": [
+          {
+            "id": "Aster",
+            "read": "ok",
+            "health": "healthy",
+            "values": [
+              0
+            ],
+            "times": [
+              "2032-06-08T11:48:00Z"
+            ]
+          },
+          {
+            "id": "Moss",
+            "read": "never",
+            "health": "unknown",
+            "values": [],
+            "times": []
+          },
+          {
+            "id": "Fern",
+            "read": "ok",
+            "health": "healthy",
+            "values": [
+              12,
+              18
+            ],
+            "times": [
+              "2032-06-08T11:59:00Z",
+              "2032-06-08T11:40:00Z"
+            ]
+          },
+          {
+            "id": "Reed",
+            "read": "failed",
+            "health": "critical",
+            "values": [
+              91
+            ],
+            "times": [
+              "2032-06-08T11:58:00Z"
+            ]
+          }
+        ]
+      }
+    },
+    "cedar-clear": {
+      "text": "Cedar snapshot\n\nFictional review fixture\n\nSnapshot 2032-06-08T12:00:00Z\n\n1 sources \u00b7 1 healthy \u00b7 All clear\n\nAster\n\n\u25a0 healthy\n\n0 units\n\nRead 12 min before snapshot\n\nHistory: 0 events",
+      "view": {
+        "rows": [
+          {
+            "id": "Aster",
+            "state": "healthy",
+            "value": "0 units",
+            "detail": "Read 12 min before snapshot"
+          }
+        ],
+        "summary": "1 sources \u00b7 1 healthy \u00b7 All clear",
+        "history": "History: 0 events"
+      },
+      "snapshot": {
+        "at": "2032-06-08T12:00:00Z",
+        "history": [],
+        "sources": [
+          {
+            "id": "Aster",
+            "read": "ok",
+            "health": "healthy",
+            "values": [
+              0
+            ],
+            "times": [
+              "2032-06-08T11:48:00Z"
+            ]
+          }
+        ]
+      }
+    },
+    "cedar-empty": {
+      "text": "Cedar snapshot\n\nFictional review fixture\n\nSnapshot 2032-06-08T12:00:00Z\n\n0 sources \u00b7 0 healthy \u00b7 All clear\n\nHistory: 0 events",
+      "view": {
+        "rows": [],
+        "summary": "0 sources \u00b7 0 healthy \u00b7 All clear",
+        "history": "History: 0 events"
+      },
+      "snapshot": {
+        "at": "2032-06-08T12:00:00Z",
+        "history": [],
+        "sources": []
+      }
+    },
+    "birch-mixed": {
+      "text": "Birch snapshot\n\nFictional review fixture\n\nSnapshot 2032-06-08T12:00:00Z\n\n4 sources \u00b7 1 healthy \u00b7 1 stale \u00b7 1 unknown \u00b7 1 critical \u00b7 Not all clear\n\nAster\n\n\u25a0 healthy\n\n0 units\n\nFresh reading \u00b7 oldest component 12 min before snapshot\n\nMoss\n\n? unknown\n\nNo value available\n\nNo data \u00b7 No timestamp\n\nFern\n\n\u25b3 stale\n\nLast known: 12 / 18 units\n\nStale \u00b7 oldest component 20 min before snapshot\n\nReed\n\n\u2715 critical\n\nLast known: 91 units\n\nNo reading \u00b7 oldest component 2 min before snapshot\n\nHistory: not recorded",
+      "view": {
+        "rows": [
+          {
+            "id": "Aster",
+            "state": "healthy",
+            "value": "0 units",
+            "detail": "Fresh reading \u00b7 oldest component 12 min before snapshot"
+          },
+          {
+            "id": "Moss",
+            "state": "unknown",
+            "value": "No value available",
+            "detail": "No data \u00b7 No timestamp"
+          },
+          {
+            "id": "Fern",
+            "state": "stale",
+            "value": "Last known: 12 / 18 units",
+            "detail": "Stale \u00b7 oldest component 20 min before snapshot"
+          },
+          {
+            "id": "Reed",
+            "state": "critical",
+            "value": "Last known: 91 units",
+            "detail": "No reading \u00b7 oldest component 2 min before snapshot"
+          }
+        ],
+        "summary": "4 sources \u00b7 1 healthy \u00b7 1 stale \u00b7 1 unknown \u00b7 1 critical \u00b7 Not all clear",
+        "history": "History: not recorded"
+      },
+      "snapshot": {
+        "at": "2032-06-08T12:00:00Z",
+        "history": null,
+        "sources": [
+          {
+            "id": "Aster",
+            "read": "ok",
+            "health": "healthy",
+            "values": [
+              0
+            ],
+            "times": [
+              "2032-06-08T11:48:00Z"
+            ]
+          },
+          {
+            "id": "Moss",
+            "read": "never",
+            "health": "unknown",
+            "values": [],
+            "times": []
+          },
+          {
+            "id": "Fern",
+            "read": "ok",
+            "health": "healthy",
+            "values": [
+              12,
+              18
+            ],
+            "times": [
+              "2032-06-08T11:59:00Z",
+              "2032-06-08T11:40:00Z"
+            ]
+          },
+          {
+            "id": "Reed",
+            "read": "failed",
+            "health": "critical",
+            "values": [
+              91
+            ],
+            "times": [
+              "2032-06-08T11:58:00Z"
+            ]
+          }
+        ]
+      }
+    },
+    "birch-clear": {
+      "text": "Birch snapshot\n\nFictional review fixture\n\nSnapshot 2032-06-08T12:00:00Z\n\n1 sources \u00b7 1 healthy \u00b7 0 stale \u00b7 0 unknown \u00b7 0 critical \u00b7 All clear\n\nAster\n\n\u25a0 healthy\n\n0 units\n\nFresh reading \u00b7 oldest component 12 min before snapshot\n\nHistory: 0 events",
+      "view": {
+        "rows": [
+          {
+            "id": "Aster",
+            "state": "healthy",
+            "value": "0 units",
+            "detail": "Fresh reading \u00b7 oldest component 12 min before snapshot"
+          }
+        ],
+        "summary": "1 sources \u00b7 1 healthy \u00b7 0 stale \u00b7 0 unknown \u00b7 0 critical \u00b7 All clear",
+        "history": "History: 0 events"
+      },
+      "snapshot": {
+        "at": "2032-06-08T12:00:00Z",
+        "history": [],
+        "sources": [
+          {
+            "id": "Aster",
+            "read": "ok",
+            "health": "healthy",
+            "values": [
+              0
+            ],
+            "times": [
+              "2032-06-08T11:48:00Z"
+            ]
+          }
+        ]
+      }
+    },
+    "birch-empty": {
+      "text": "Birch snapshot\n\nFictional review fixture\n\nSnapshot 2032-06-08T12:00:00Z\n\n0 sources \u00b7 0 healthy \u00b7 0 stale \u00b7 0 unknown \u00b7 0 critical \u00b7 Not all clear\n\nHistory: 0 events",
+      "view": {
+        "rows": [],
+        "summary": "0 sources \u00b7 0 healthy \u00b7 0 stale \u00b7 0 unknown \u00b7 0 critical \u00b7 Not all clear",
+        "history": "History: 0 events"
+      },
+      "snapshot": {
+        "at": "2032-06-08T12:00:00Z",
+        "history": [],
+        "sources": []
+      }
+    }
+  },
+  "sha256": {
+    "birch.html": "8426097ad5af1005c82c89b5e0d9348ad797e58515804d7393ff27372add42bc",
+    "birch.js": "baf1e7f5ba082270188b346dc748a3d89a3526dc1bf553af16f3dc95581b8070",
+    "cedar.html": "1a44147b6a30de043593bb6a3ba747eb08f6ad2da40a89256b2d85e87c4d2ddc",
+    "cedar.js": "eeedc5ff429d0641f441331552ccb656021c7fcec9f337433ad45b9abd79e8bc",
+    "contract.md": "c1f1c527870384d5d25f94e44cf6ef13c564cd673cf5bf5bc8df7c8ed7a1ad7c",
+    "data.js": "6d01fc84430224ae0835fda5fdb3c332a5fa047001293ed3262d9c36d88108ea",
+    "page.js": "6b3316db14682eb0df5996d3e7b6c41c197c904eef881c02713016adff932b9d",
+    "style.css": "e4f824b34b38bfd2433c9c050f233485e7a0b28ccab4bfd1caea26a8cf3fda9a",
+    "willow.html": "4882ca0df3a2a6c82fc9eb2abb9f69c78f00980d2ba5d6056fedce7ce39512c6",
+    "prototypes/honest-dashboard-review/SKILL.md": "a1ca8a62085e9104c0315c4bddb99749e73ce0915399fd70dcc50d5a5897b2d4",
+    "skills/refit/references/honesty.md": "261a037fbd139f6e7f48ab39dfd0d197a1ef840fe135085455c972bc152cb0ad",
+    "tests/capture_review_trials.py": "32cb177fadd5770cc24e9d23f18ded5b2060a559fea20129f73cf3e8d4118a95"
+  },
+  "browser": "160.0.8195.19",
+  "blocked_requests": [],
+  "page_errors": []
+}

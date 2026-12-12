@@ -205,6 +205,7 @@ node tests/pattern_state.cjs
 # With Playwright and Chromium installed:
 python3 tests/browser_smoke.py
 python3 tests/browser_patterns.py --out /tmp/refit-patterns-trial
+python3 tests/capture_review_trials.py --out /tmp/refit-review-trial
 ```
 
 CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
@@ -217,3 +218,6 @@ are in the current checkout and were added after the 1.4.0 release ZIP.
 An experimental [Honest Dashboard Review prototype](prototypes/honest-dashboard-review/SKILL.md)
 traces dashboard claims back to their inputs. It stays outside the installed skills directory while
 its review workflow is evaluated; it is not a separate plugin release.
+Two [independent internal review trials](docs/dashboard-review-trials.md) found all six
+planted defect themes while respecting the correct and unverified cases. Claude Code
+integration and broader held-out cases remain untested for this prototype.

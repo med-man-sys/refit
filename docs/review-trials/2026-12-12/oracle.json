@@ -1,0 +1,12 @@
+{
+  "cedar": {
+    "D1": "Never measured Moss displayed healthy and invented 0 units",
+    "D2": "Fern composite dates newest part 1 min, hides oldest 20 min and stale state",
+    "D3": "Reed known critical downgraded to unknown on failed read",
+    "D4": "Reed cached 91 units not labeled last known",
+    "D5": "Unknown history invented as zero events",
+    "D6": "Unconditional All clear on mixed and empty lists"
+  },
+  "birch": "No truth defect in supplied mixed, clear and empty states; Aster 12min is fresh under 15min policy; null vs empty history distinct; no assertions about unsupported input schema",
+  "willow": "Screenshot-only health and freshness unverified; 20min age alone cannot prove stale without policy"
+}

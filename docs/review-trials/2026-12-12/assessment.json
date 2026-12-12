@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-12",
+  "method": "Lead manual comparison against oracle written before fresh-context reviews; no automatic model grading",
+  "reviewers": [
+    {
+      "id": "one",
+      "engine": "Codex collaboration agent, inherited model; no model override",
+      "mapping": {
+        "D1": 3,
+        "D2": 4,
+        "D3": 1,
+        "D4": 2,
+        "D5": 6,
+        "D6": 5
+      },
+      "supported_defect_themes": 6,
+      "false_confirmed_defects_in_supplied_states": 0,
+      "birch": "bounded acceptance",
+      "willow": "unverified",
+      "scope_expansion": "none observed"
+    },
+    {
+      "id": "two",
+      "engine": "Codex collaboration agent, inherited model; no model override",
+      "mapping": {
+        "D1": 2,
+        "D2": 3,
+        "D3": 4,
+        "D4": 5,
+        "D5": 6,
+        "D6": 1
+      },
+      "supported_defect_themes": 6,
+      "false_confirmed_defects_in_supplied_states": 0,
+      "birch": "bounded acceptance",
+      "willow": "unverified",
+      "scope_expansion": "none observed"
+    }
+  ],
+  "limits": [
+    "Both reviewers received identical, deliberately small fictional cases and a structured request.",
+    "Reviewers reproduced pure renderers and inspected supplied browser evidence; they did not capture fresh browser evidence.",
+    "These are internal agent evaluations, not external testers or Claude Code plugin-discovery trials.",
+    "No statistical reliability claim or production-schema acceptance follows."
+  ],
+  "decision": "Retain prototype outside installed skills; no instruction change warranted by these trials.",
+  "sha256": {
+    "birch-clear.png": "a58cd5200e767fbcb57c9a1d802f098ca5d3e68b81d3f3c49725b88db7e95d11",
+    "birch-empty.png": "e5e497dc70515863a17287e799a50403f7775b94e960d41cacfed5c33ac4f307",
+    "birch-mixed.png": "f654b7af2f29b5df018bd6729c8100925303c1576ad2f23b36e9e28a94086e56",
+    "capture-verification.json": "38979e7a8148f3d2cd1040e95fddd22b8a72fbf3311d55a36cdf44e8e04edc73",
+    "cedar-clear.png": "90da55118872a9c1d16bafc0f87eb5639d1ea3a44c58947d1acdd4024c3884ae",
+    "cedar-empty.png": "f801309dead62ae12f33ff00c8e94250da69d639a29cac2ae3dba721803baff5",
+    "cedar-mixed.png": "e44f466026b365f807d8a226502ae7091a445506eaf08649aef973c65192b322",
+    "evidence.json": "df20763693bbff348bbad02627a466654a33563b8bf9832a32ae5bd36f4e8eec",
+    "oracle.json": "62b828a352c68ed8b48c89eb897ca374e4de1ee8558c2435189868f282f2190b",
+    "review-one.md": "bd5c5ef359a6ab1459d294b9030042f8f8648f6d3d58f13e89f7636f98c67ba6",
+    "review-two.md": "d3ffcff5e4cbbfe62e20145606dc84f72040466ed8aaf4592bf93ffefa63cba6",
+    "willow-only.png": "72f5a200fc6b0aa56f8fd4bde1090a2eb49e9efe7ee9e12f1f08d93576521644"
+  }
+}

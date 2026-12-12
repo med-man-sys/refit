@@ -1,5 +1,19 @@
 # Refit release work
 
+## 2026-12-12 — independent dashboard-review trials
+
+- [x] Prepare fresh fictional cases and an oracle before independent reviews.
+- [x] Capture seven screenshots and six source/DOM states; verify 16 fixture-evidence conditions.
+- [x] Run two fresh-context reviews without the oracle or previous conclusions.
+- [x] Compare both reviews with the oracle: six of six themes found by each, no false confirmed defects in the supplied correct states, screenshot-only claims left unverified.
+- [x] Archive fictional evidence, full reviews, assessment and reproducible capture; add archived-package CI capture.
+- [x] Decide promotion: retain the source-only prototype; no instruction change justified by observed behavior.
+- [ ] Before installed-skill promotion, test a natural Claude Code request and disposable plugin integration.
+- [ ] Add a new held-out transition/input-validation case; these published cases no longer provide unseen evidence.
+
+[Trial evidence and limits](docs/dashboard-review-trials.md). These were internal Codex agent trials,
+not external tester responses or Claude Code discovery tests. External outreach remains deferred.
+
 ## 2026-12-12 — broader fixtures and review prototype
 
 - [x] Add broken/corrected form, dialog and status examples using fictional inputs.
@@ -8,7 +22,7 @@
 - [x] Inspect corrected phone screens and the open desktop dialog.
 - [x] Add archived-package CI coverage and document observed results/limits.
 - [x] Create a read-only Honest Dashboard Review prototype inside this repository and validate its structure/references.
-- [ ] Evaluate the prototype on independent review tasks before promoting it to an installed skill.
+- [x] Evaluate the prototype on independent review tasks; promotion remains pending the integration and held-out checks above.
 
 Local evidence: 19 state checks and 66 corrected browser assertions pass. Broken versions fail exactly
 57 targeted assertions; nine preserved assertions pass. Initial dialog/status pages pass visual lint
