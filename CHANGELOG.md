@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0 — 2026-12-12
+
+- Generate a standalone local HTML report after every completed screenshot/lint run, including runs that find defects.
+- Group findings by class and viewport, embed screenshots, and provide suggested next steps.
+- Keep configured gate levels separate from business severity and unassessed human-review questions.
+- Escape page evidence, restrict report content with a Content Security Policy, and omit the inspected URL and
+  blocked-request list. Screenshots and examples can still contain private page content; this is not redaction.
+- Remove stale HTML alongside stale JSON/screenshots before a retry. A report-generation failure returns harness exit 2.
+- Add report security/evidence tests and real-browser checks of the archived package's reports.
+
 ## 1.3.0 — 2026-12-12
 
 - Add Refit Check: a model-free screenshot/lint CLI and a focused inspection skill, sharing Refit's browser harness.

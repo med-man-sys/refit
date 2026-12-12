@@ -54,6 +54,9 @@ def main():
                  'demo/after/tests/test_logic.js', 'refit-check', 'skills/refit-check/scripts/check.py',
                  'skills/refit/scripts/refit_shots.py', 'skills/refit/scripts/refit_lint.js']:
         evidence['sha256'][path] = hashlib.sha256((root / path).read_bytes()).hexdigest()
+    report_module = 'skills/refit/scripts/refit_report.py'
+    if (root / report_module).exists():
+        evidence['sha256'][report_module] = hashlib.sha256((root / report_module).read_bytes()).hexdigest()
     (out / 'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
     template = Path(__file__).with_name('walkthrough.html').read_text()
     payload = json.dumps({'evidence': evidence, 'images': images}).replace('<', '\\u003c')

@@ -5,19 +5,19 @@ The optional plugin adds instructions for Claude Code; using those instructions 
 
 ## 1. Download and set up
 
-Download `refit-1.3.0.zip` and `refit-1.3.0.sha256` from the
-[release](https://github.com/med-man-sys/refit/releases/tag/v1.3.0). On Linux, from the download folder:
+Download `refit-1.4.0.zip` and `refit-1.4.0.sha256` from the
+[release](https://github.com/med-man-sys/refit/releases/tag/v1.4.0). On Linux, from the download folder:
 
 ```bash
-sha256sum -c refit-1.3.0.sha256
-unzip refit-1.3.0.zip
-cd refit-1.3.0
+sha256sum -c refit-1.4.0.sha256
+unzip refit-1.4.0.zip
+cd refit-1.4.0
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright==1.66.0
 .venv/bin/python -m playwright install chromium
 ```
 
-Use Python 3.10 or newer. On macOS, the checksum command is `shasum -a 256 -c refit-1.3.0.sha256`;
+Use Python 3.10 or newer. On macOS, the checksum command is `shasum -a 256 -c refit-1.4.0.sha256`;
 macOS has not been verified here. On Windows use WSL; native Windows is unsupported by the browser lock.
 If `venv` is unavailable, install your operating system's Python venv package. If Chromium reports missing
 system libraries on Linux, Playwright's `install --with-deps chromium` installs them and may need administrator
@@ -37,7 +37,11 @@ echo $?
 The first exit code should be **0**, the second **1**. The second command intentionally finds page defects;
 that is a successful demonstration of the checker. Exit **2** means setup or execution failed.
 
-Open `/tmp/refit-trial/after-390x844.png` and `before-390x844.png` in your image viewer.
+Open `/tmp/refit-trial/after-report.html` and `before-report.html` in your browser for the complete
+offline reports. They group findings by viewport, embed screenshots and separate automated results
+from unassessed human-review questions. Their suggestions are guidance rather than verified repairs.
+
+You can also open `/tmp/refit-trial/after-390x844.png` and `before-390x844.png` in your image viewer.
 Also compare the `960x960` and `1366x768` images. Each has a matching JSON report;
 `before-summary.json` and `after-summary.json` collect the results.
 

@@ -1,6 +1,6 @@
 {
   "name": "refit",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Inspect a web UI with Refit Check, propose improvements, or build approved upgrades with review and a commit-bound test gate.",
   "author": {
     "name": "gogsia"

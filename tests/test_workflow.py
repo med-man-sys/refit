@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/refit/scripts"
+sys.path.insert(0, str(SCRIPTS))
 spec = importlib.util.spec_from_file_location("shots", SCRIPTS / "refit_shots.py")
 shots = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shots)
@@ -142,6 +143,22 @@ class WorkflowTests(unittest.TestCase):
 
 
 class ScreenshotTests(unittest.TestCase):
+    def test_bad_configuration_invalidates_old_success(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            config = root / "config.json"
+            for value in [None, "not JSON", "[]"]:
+                if value is not None:
+                    config.write_text(value)
+                for suffix in ["-summary.json", "-report.html", "-390x844.json", "-390x844.png"]:
+                    (root / ("page" + suffix)).write_text("stale success")
+                argv = ["shots", "file:///unused", "--sizes", "390x844", "--out", folder,
+                        "--config", str(config), "--lock", str(root / "lock")]
+                with patch.object(sys, "argv", argv):
+                    self.assertEqual(shots.main(), 2)
+                self.assertFalse((root / "page-report.html").exists())
+                self.assertFalse((root / "page-summary.json").exists())
+
     def test_actual_viewport_must_match(self):
         shots.verify_viewport([390, 844], 390, 844)
         with self.assertRaisesRegex(RuntimeError, "got 500x844"):
@@ -150,7 +167,7 @@ class ScreenshotTests(unittest.TestCase):
     def test_failed_retry_clears_old_success_and_reports_untested(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name in ["page-summary.json", "page-390x844.json", "page-390x844.png"]:
+            for name in ["page-summary.json", "page-report.html", "page-report.html.tmp", "page-390x844.json", "page-390x844.png"]:
                 (root / name).write_text("stale evidence")
             def clamped(a, sizes, cfg, source, save):
                 save(390, 844, {"size": [500, 844], "hard": [], "problems": {}})
@@ -159,6 +176,8 @@ class ScreenshotTests(unittest.TestCase):
             with patch.object(sys, "argv", argv), patch.object(shots, "run_selenium", clamped):
                 self.assertEqual(shots.main(), 2)
             self.assertFalse((root / "page-summary.json").exists())
+            self.assertFalse((root / "page-report.html").exists())
+            self.assertFalse((root / "page-report.html.tmp").exists())
             self.assertFalse((root / "page-390x844.png").exists())
 
 

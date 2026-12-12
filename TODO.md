@@ -1,5 +1,17 @@
 # Refit release work
 
+## 2026-12-12 — 1.4.0 and supervised trial
+
+- [x] Add standalone HTML reports with screenshots, per-viewport findings and suggested next steps.
+- [x] Separate configured gate failures from unassessed severity and human judgments.
+- [x] Escape captured page text, restrict active report content and retain clear privacy limitations.
+- [x] Invalidate stale reports when a retry fails, including missing/malformed configuration.
+- [x] Test report evidence/security and render reports at desktop and phone widths.
+- [ ] Complete the scoped Claude trial after the account limit resets: audit, one upgrade, review, gate, install and rollback.
+- [ ] Verify the final package in hosted CI and publish 1.4.0.
+
+The trial uses disposable DEV/LIVE copies of a sanitized dashboard layout. Original dashboard and services remain protected.
+
 ## 2026-12-12 — 1.3.0
 
 - [x] Reject missing/empty gates, duplicate names and masked pipeline failures.

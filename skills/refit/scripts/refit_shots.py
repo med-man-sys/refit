@@ -17,7 +17,8 @@ Usage:
                references/gate.md: each upgrade adds the classes it fixed)
   --lock       one browser at a time across processes (default: ~/.cache/refit/browser.lock)
 
-Writes DIR/NAME-WxH.png and DIR/NAME-WxH.json per size, and DIR/NAME-summary.json. JS errors on the page count as the
+Writes DIR/NAME-WxH.png and DIR/NAME-WxH.json per size, DIR/NAME-summary.json and an offline DIR/NAME-report.html.
+The HTML embeds screenshots and page evidence; review private content before sharing. JS errors on the page count as the
 hard failure js_errors. Exit 0 when no size has a hard failure, 1 when one has, 2 when the harness itself failed.
 Setup, one of:  pip install playwright && python3 -m playwright install chromium
                 pip install selenium   (plus Firefox and geckodriver on PATH)
@@ -34,6 +35,7 @@ import sys
 import tempfile
 import time
 from urllib.parse import urlparse
+from refit_report import write_report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -216,13 +218,7 @@ def main(default_sizes="1920x960,1366x768,960x960", prog=None):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.name):
         ap.error("--name must be a simple filename stem (letters, digits, hyphens, underscores)")
     cfg = {}
-    if a.config:
-        with open(a.config, encoding="utf-8") as f:
-            cfg = json.load(f)
     global JS_ERRORS_HARD
-    JS_ERRORS_HARD = "hard" not in cfg or "js_errors" in cfg["hard"]
-    with open(os.path.join(HERE, "refit_lint.js"), encoding="utf-8") as f:
-        lint_src = f.read()
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(os.path.dirname(a.lock) or ".", exist_ok=True)
     summary = []
@@ -248,12 +244,25 @@ def main(default_sizes="1920x960,1366x768,960x960", prog=None):
     fcntl.flock(lock, fcntl.LOCK_EX)                                     # one browser at a time
     try:
         # Clear this run's outputs so a failed retry cannot expose old passing evidence.
-        paths = [os.path.join(a.out, a.name + "-summary.json")]
+        paths = [os.path.join(a.out, a.name + suffix) for suffix in
+                 ("-summary.json", "-report.html", "-report.html.tmp")]
         for w, h in sizes:
             paths.extend(os.path.join(a.out, f"{a.name}-{w}x{h}.{ext}") for ext in ("json", "png"))
         for path in paths:
             if os.path.exists(path):
                 os.unlink(path)
+        try:
+            if a.config:
+                with open(a.config, encoding="utf-8") as f:
+                    cfg = json.load(f)
+                if not isinstance(cfg, dict):
+                    raise ValueError("lint config must be a JSON object")
+            JS_ERRORS_HARD = "hard" not in cfg or "js_errors" in cfg["hard"]
+            with open(os.path.join(HERE, "refit_lint.js"), encoding="utf-8") as f:
+                lint_src = f.read()
+        except (OSError, ValueError, TypeError) as e:
+            print(f"refit_shots: setup error: {str(e)[:300]}", file=sys.stderr)
+            return 2
         last = None
         for d in drivers:
             quiet = len(drivers) > 1 and d != drivers[-1]               # a broken first driver must not bury the run in its tracebacks
@@ -282,6 +291,11 @@ def main(default_sizes="1920x960,1366x768,960x960", prog=None):
         if last:
             print(f"refit_shots: harness error: {last}", file=sys.stderr)
             return 2
+        try:
+            report_path = write_report(a.out, a.name, summary, a.strict)
+        except Exception as e:
+            print(f"refit_shots: report error: {str(e)[:300]}", file=sys.stderr)
+            return 2
         with open(os.path.join(a.out, a.name + "-summary.json"), "w", encoding="utf-8") as f:
             json.dump(summary, f, indent=1)
     finally:
@@ -289,6 +303,7 @@ def main(default_sizes="1920x960,1366x768,960x960", prog=None):
         lock.close()
     bad = [s["size"] for s in summary if s["hard"]]
     print(("hard failures at " + ", ".join(bad)) if bad else f"no hard failure at {len(summary)} sizes")
+    print(f"report: {report_path}")
     return 1 if bad else 0
 
 

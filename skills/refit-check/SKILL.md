@@ -19,6 +19,9 @@ keep both skill folders when installing from a download.
    warnings still need review. Exit 1 means a page defect, exit 2 means the harness failed.
    A missing result or mismatched viewport is untested, never a pass. Check relevant dialogs,
    error/empty states and themes with `--eval` and `--scheme` when needed.
+   Open `NAME-report.html` for the same evidence in one offline document. Its suggested fixes are
+   guidance, not verified repairs; its manual checklist has not been assessed automatically.
+   Keep this report local unless the user requests sharing, and review screenshots/text for private content first.
 4. For dashboards, read `../refit/references/honesty.md` (relative to this skill folder).
    Verify that unknown, stale and failed readings are distinct.
    Visual lint cannot establish whether data or status labels are truthful.
