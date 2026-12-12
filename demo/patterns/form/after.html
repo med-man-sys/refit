@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop preview</title><link rel="stylesheet" href="../shared.css"></head>
+<body><main><h1>Workshop preview</h1><p>Fictional example · no information is sent anywhere.</p>
+<section class="card" >
+<h2>Workshop signup preview</h2><form id="signup" novalidate><label for="email">Email address</label>
+<p id="hint">Use a fictional address such as visitor@example.invalid.</p>
+<input id="email" type="email" required aria-describedby="hint" autocomplete="off">
+<p id="error" class="error" role="alert" hidden></p>
+<div class="actions"><button type="submit">Preview signup</button></div>
+</form><p id="result" role="status"></p></section></main><script>
+const form = document.querySelector('#signup'), email = document.querySelector('#email');
+const error = document.querySelector('#error'), result = document.querySelector('#result');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const invalid = !email.validity.valid;
+  email.setAttribute('aria-invalid', String(invalid));
+  error.hidden = !invalid;
+  error.textContent = invalid ? 'Enter an email address in the form name@example.invalid.' : '';
+  email.setAttribute('aria-describedby', invalid ? 'hint error' : 'hint');
+  result.textContent = '';
+  if (invalid) { email.focus(); return; }
+  result.textContent = 'Preview accepted — no data was sent.';
+});
+</script></body></html>

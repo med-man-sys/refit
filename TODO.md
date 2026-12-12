@@ -1,5 +1,21 @@
 # Refit release work
 
+## 2026-12-12 — broader fixtures and review prototype
+
+- [x] Add broken/corrected form, dialog and status examples using fictional inputs.
+- [x] Prove their visual-lint and behavior boundaries at desktop, tablet and phone widths.
+- [x] Add state-contract checks for invalid numbers/timestamps, zero, stale boundaries and aggregate claims.
+- [x] Inspect corrected phone screens and the open desktop dialog.
+- [x] Add archived-package CI coverage and document observed results/limits.
+- [x] Create a read-only Honest Dashboard Review prototype inside this repository and validate its structure/references.
+- [ ] Evaluate the prototype on independent review tasks before promoting it to an installed skill.
+
+Local evidence: 19 state checks and 66 corrected browser assertions pass. Broken versions fail exactly
+57 targeted assertions; nine preserved assertions pass. Initial dialog/status pages pass visual lint
+while their broken behavior/truth states fail separate checks. Details: [pattern coverage](demo/patterns/README.md).
+These additions are on main; the published 1.4.0 package remains unchanged. External tester outreach
+is deferred at the owner's request.
+
 ## 2026-12-12 — 1.4.0 and supervised trial
 
 - [x] Add standalone HTML reports with screenshots, per-viewport findings and suggested next steps.
@@ -55,7 +71,7 @@ Detailed evidence and limits: [first-run validation](docs/first-run-validation.m
 - [x] Prepare a ready-to-send invitation and consistent fixture/report tasks.
 - [x] Extend the feedback form with time, assistance, report comprehension and stopping point.
 - [x] Define an empty response log and follow-up decisions without inventing tester results.
-- [ ] Identify 3–5 recipients and their contact channel, or have the owner share the invitation.
+- [ ] Deferred by owner: identify 3–5 recipients and their contact channel, or have the owner share the invitation.
 - [ ] Collect and triage actual responses; external evidence remains pending.
 
 [Tester handoff and response log](docs/tester-round.md). No invitations sent.
@@ -64,7 +80,7 @@ Detailed evidence and limits: [first-run validation](docs/first-run-validation.m
 
 - [ ] Gather feedback on Refit Check before splitting it into a separate repository/package.
 - [ ] Extract configurable GPU broker settings and test concurrency/streaming/failure recovery before a separate release.
-- [ ] Consider an Honest Dashboard Review companion using existing truth-state rules and concrete fixtures.
+- [x] Prototype Honest Dashboard Review using existing truth-state rules and concrete fixtures; promotion remains pending.
 - [ ] Generalize project-specific E2E and Kairos report skills only after defining portable inputs and dependencies.
 
 The GPU broker and Kairos services are outside this release; no host service changes are needed.

@@ -17,6 +17,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python skills/refit/scripts/check_result.py --self-test
       - run: node demo/after/tests/test_logic.js
+      - run: node tests/pattern_state.cjs
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -32,3 +33,4 @@ jobs:
           git archive HEAD | tar -x -C "$RUNNER_TEMP/refit-package"
           python demo/walkthrough.py --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-walkthrough"
           python tests/browser_report.py "$RUNNER_TEMP/refit-walkthrough"
+          python "$RUNNER_TEMP/refit-package/tests/browser_patterns.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-patterns"

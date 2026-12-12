@@ -201,9 +201,19 @@ cannot authorize an install. See [the gate guide](skills/refit/references/gate.m
 python3 -m unittest discover -s tests -v
 python3 skills/refit/scripts/check_result.py --self-test
 node demo/after/tests/test_logic.js
+node tests/pattern_state.cjs
 # With Playwright and Chromium installed:
 python3 tests/browser_smoke.py
+python3 tests/browser_patterns.py --out /tmp/refit-patterns-trial
 ```
 
 CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
 tablet and phone widths. Browser checks follow the [Playwright CI setup](https://playwright.dev/python/docs/ci).
+
+The [form, dialog and status pairs](demo/patterns/README.md) show which defects visual lint catches
+and which need separate behavior or data-truth checks. They use only fictional data. These additions
+are in the current checkout and were added after the 1.4.0 release ZIP.
+
+An experimental [Honest Dashboard Review prototype](prototypes/honest-dashboard-review/SKILL.md)
+traces dashboard claims back to their inputs. It stays outside the installed skills directory while
+its review workflow is evaluated; it is not a separate plugin release.

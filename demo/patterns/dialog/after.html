@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display settings</title><link rel="stylesheet" href="../shared.css"></head>
+<body><main><h1>Display settings</h1><p>Fictional example · no information is sent anywhere.</p>
+<section class="card"><h2>Choose a display name</h2><p>This dialog edits only a fictional preview.</p>
+<button id="open" type="button">Open preview</button></section>
+<button id="outside" type="button">Background control</button>
+<dialog id="preview" aria-labelledby="dialog-title">
+<h2 id="dialog-title">Preview settings</h2><label for="nickname">Display name</label>
+<input id="nickname" value="Sample visitor" autocomplete="off" autofocus>
+<div class="actions"><button id="cancel" type="button">Cancel</button><button id="confirm" type="button">Keep preview</button></div>
+</dialog></main><script>
+const opener = document.querySelector('#open'), panel = document.querySelector('#preview');
+opener.addEventListener('click', () => panel.showModal());
+for (const id of ['cancel','confirm']) document.getElementById(id).addEventListener('click', () => panel.close());
+panel.addEventListener('close', () => opener.focus());
+panel.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const first = document.querySelector('#nickname'), last = document.querySelector('#confirm');
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+</script></body></html>

@@ -70,3 +70,9 @@ public CLI against both fixtures, checks all six actual viewport and PNG dimensi
 behaviour tests. It writes the HTML, screenshots, reports, raw logs and `evidence.json` with source hashes.
 The HTML embeds the screenshots and needs no network connection or model calls. The HTML and evidence JSON
 omit local paths; raw CLI logs and per-page JSON can contain paths, so review them before sharing.
+
+## Additional patterns
+
+The [form, dialog and status examples](patterns/README.md) extend this synthetic demo with keyboard,
+validation and evidence checks. Their broken versions deliberately distinguish visual lint findings
+from defects that require behavior tests or a data-truth review. They were added after release 1.4.0.

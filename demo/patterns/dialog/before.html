@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display settings</title><link rel="stylesheet" href="../shared.css"></head>
+<body><main><h1>Display settings</h1><p>Fictional example · no information is sent anywhere.</p>
+<section class="card"><h2>Choose a display name</h2><p>This dialog edits only a fictional preview.</p>
+<button id="open" type="button">Open preview</button></section>
+<button id="outside" type="button">Background control</button>
+<div id="preview" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+<h2 id="dialog-title">Preview settings</h2><label for="nickname">Display name</label>
+<input id="nickname" value="Sample visitor" autocomplete="off" >
+<div class="actions"><button id="cancel" type="button">Cancel</button><button id="confirm" type="button">Keep preview</button></div>
+</div></main><script>
+const opener = document.querySelector('#open'), panel = document.querySelector('#preview');
+opener.addEventListener('click', () => { panel.hidden = false; });
+for (const id of ['cancel','confirm']) document.getElementById(id).addEventListener('click', () => { panel.hidden = true; });
+</script></body></html>

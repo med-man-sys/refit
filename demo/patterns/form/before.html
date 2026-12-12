@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop preview</title><link rel="stylesheet" href="../shared.css"></head>
+<body><main><h1>Workshop preview</h1><p>Fictional example · no information is sent anywhere.</p>
+<section class="card" style="min-width: 620px">
+<h2>Workshop signup preview</h2><form id="signup" novalidate><p>Email address</p>
+<p id="hint">Use a fictional address such as visitor@example.invalid.</p>
+<input id="email" type="text" autocomplete="off">
+<p id="error" class="error" role="alert" hidden></p>
+<div class="actions"><button type="submit">Preview signup</button></div>
+</form><p id="result" role="status"></p></section></main><script>
+const form = document.querySelector('#signup'), email = document.querySelector('#email');
+const error = document.querySelector('#error'), result = document.querySelector('#result');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  
+  result.textContent = 'Preview accepted — no data was sent.';
+});
+</script></body></html>
