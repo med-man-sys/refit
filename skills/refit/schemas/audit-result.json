@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": ["findings"],
+  "properties": {
+    "findings": {"type": "array", "items": {"type": "object",
+      "required": ["id", "lens", "title", "where", "evidence", "impact", "severity", "fix_idea"],
+      "properties": {
+        "id": {"type": "string", "description": "a short id with the lens letter, for example L-07"},
+        "lens": {"type": "string", "description": "the lens this finding came from, for example data truth"},
+        "title": {"type": "string"},
+        "where": {"type": "string", "description": "file and line, or the place in the UI"},
+        "evidence": {"type": "string", "description": "a command and its output, a file and line, or a measurement"},
+        "impact": {"type": "string", "description": "what this costs the owner"},
+        "severity": {"type": "string", "enum": ["high", "medium", "low"]},
+        "fix_idea": {"type": "string", "description": "one sentence"}
+      }}}
+  }
+}

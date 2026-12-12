@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["rulings"],
+  "properties": {
+    "rulings": {"type": "array", "items": {"type": "object",
+      "required": ["id", "ruling", "severity", "narrowed_claim", "evidence"],
+      "properties": {
+        "id": {"type": "string", "description": "the id of the finding this ruling is about"},
+        "ruling": {"type": "string", "enum": ["confirmed", "narrowed", "refuted"]},
+        "severity": {"type": "string", "enum": ["high", "medium", "low"], "description": "the sceptic's own rating"},
+        "narrowed_claim": {"type": "string", "description": "the narrower true claim when the ruling is narrowed; otherwise an empty string"},
+        "evidence": {"type": "string", "description": "the sceptic's own evidence: the check it re-ran and what it showed"}
+      }}}
+  }
+}

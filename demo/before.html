@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greenhouse monitor (before refit)</title>
+<link rel="stylesheet" href="https://fonts.example.invalid/css?family=Fancy">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #141a16; color: #d8e6dc; }
+  header { padding: 12px 20px; background: linear-gradient(90deg, #1d3b2a, #0f1f16); }
+  header h1 { margin: 0; font-size: 20px; }
+  header .sub { color: #5f7a68; font-size: 13px; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+  .card { background: #1c241f; border: 1px solid #2c3a31; border-radius: 6px; padding: 14px; position: relative; }
+  .card h2 { margin: 0 0 8px; font-size: 15px; }
+  .val { font-size: 32px; }
+  .ok { color: #4fd17a; }
+  .muted { color: #55665b; }
+  .tiny { font-size: 10px; color: #55665b; }
+  .x { position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; padding: 0; background: #2c3a31; border: 0; color: #d8e6dc; }
+  .icon { width: 28px; height: 28px; background: #2c3a31; border: 0; }
+  .name { width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { position: absolute; left: 14px; top: 44px; color: #e8c46a; }
+  .log { width: 2100px; color: #9fb7a7; }
+  footer { padding: 6px 20px; }
+</style>
+</head>
+<body>
+<header><h1>Greenhouse monitor</h1><div class="sub">three zones · updated every 30 s</div></header>
+<main>
+  <section class="card"><h2>Zone A</h2><button class="x">×</button>
+    <div class="val ok">23.4 °C</div><div class="muted">humidity 61 %</div></section>
+  <section class="card"><h2>Zone B</h2><span class="tag">sensor offline</span>
+    <div class="val ok">OK</div><div class="muted">last reading: never</div></section>
+  <section class="card"><h2>Pumps</h2><button class="icon"></button>
+    <div class="name">north irrigation pump with a long name</div><img src="pump.png" width="24" height="24"></section>
+</main>
+<div class="log">event log: 13:01 valve 2 opened · 13:04 valve 2 closed · 13:09 pump north started · 13:12 pump north stopped · 13:20 zone B sensor lost · 13:31 zone B sensor lost</div>
+<footer class="tiny">greenhouse-monitor v0.3 · data from the local controller</footer>
+<script>
+  document.querySelector(".icon").addEventListener("click", () => refreshAll());
+  updateClock();
+</script>
+</body>
+</html>

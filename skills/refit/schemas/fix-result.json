@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["summary", "handled", "commits", "checks_run", "decisions_for_lead", "open_issues"],
+  "properties": {
+    "summary": {"type": "string"},
+    "handled": {"type": "array", "items": {"type": "object", "required": ["id", "action", "note"],
+      "properties": {
+        "id": {"type": "string"},
+        "action": {"type": "string", "enum": ["fixed", "rejected", "deferred"]},
+        "note": {"type": "string"}
+      }}},
+    "commits": {"type": "array", "items": {"type": "string"}},
+    "checks_run": {"type": "array", "items": {"type": "object", "required": ["command", "result"],
+      "properties": {"command": {"type": "string"}, "result": {"type": "string"}}}},
+    "decisions_for_lead": {"type": "array", "items": {"type": "string"},
+      "description": "visible changes no design text names, each with its one-line way back"},
+    "open_issues": {"type": "array", "items": {"type": "string"}}
+  }
+}

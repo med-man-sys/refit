@@ -1,0 +1,1 @@
+{"hard": ["text_overlap", "text_under_min_px", "text_low_contrast", "text_contrast_unproven", "text_outside_window", "page_wider_than_window", "text_clipped", "unnamed_control", "small_target", "img_without_alt", "js_errors"]}

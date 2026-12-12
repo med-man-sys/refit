@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greenhouse monitor</title>
+<style>
+  :root { color-scheme: dark; --ground: #141a16; --card: #1c241f; --ink-hi: #e6f2ea; --ink: #d8e6dc; --ink-2: #9fb7a7;
+          --ok: #4fd17a; --warn: #e8c46a; --unk: #a9b8c6; --line: #2c3a31; }
+  /* type scale: 12 / 14 / 18 / 32 px, nothing else */
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: var(--ground); color: var(--ink); }
+  header { padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 18px; color: var(--ink-hi); }
+  header .sub { color: var(--ink-2); font-size: 14px; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; position: relative; overflow-wrap: anywhere; }
+  .card h2 { margin: 0 0 8px; font-size: 14px; color: var(--ink-hi); }
+  .val { font-size: 32px; color: var(--ink-hi); }
+  .word { font-size: 18px; }
+  .state-ok { color: var(--ok); }
+  .state-warning { color: var(--warn); }
+  .state-unknown { color: var(--unk); }
+  .state-stale { color: var(--ink-2); }
+  .glyph { display: inline-block; vertical-align: middle; margin-right: 10px; }
+  .glyph-square { width: 14px; height: 14px; background: currentColor; }
+  .glyph-triangle { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid currentColor; }
+  .muted { color: var(--ink-2); }
+  .tiny { font-size: 12px; color: var(--ink-2); }
+  .name { overflow-wrap: anywhere; }
+  .log-section { padding: 0 20px 20px; }
+  .log-section h2 { margin: 0 0 8px; font-size: 14px; color: var(--ink-hi); }
+  .log { margin: 0; padding: 0; list-style: none; }
+  .log li { padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .log .when { color: var(--ink-2); margin-right: 10px; }
+  footer { padding: 6px 20px; }
+</style>
+</head>
+<body>
+<header><h1>Greenhouse monitor</h1><div class="sub" id="headline"></div></header>
+<main id="cards">
+  <section class="card" id="pumps"><h2>Pumps</h2>
+    <div class="name" id="pump-name"></div></section>
+</main>
+<section class="log-section" aria-labelledby="log-heading"><h2 id="log-heading"></h2><ul class="log" id="log"></ul></section>
+<footer class="tiny">greenhouse-monitor v0.3 · a snapshot, not live data</footer>
+<script type="application/json" id="snapshot">
+{
+  "taken": "2026-12-10T13:35",
+  "zones": [
+    { "name": "Zone A", "sensor": "ok", "value": 23.4, "unit": "°C", "humidity": 61, "read": "2026-12-10T13:34", "last_good": null },
+    { "name": "Zone B", "sensor": "lost", "value": null, "unit": "°C", "humidity": null, "read": null, "last_good": null }
+  ],
+  "pump": { "name": "north irrigation pump with a long name", "state": "stopped", "started": "2026-12-10T13:09", "changed": "2026-12-10T13:12" },
+  "log": [
+    { "at": "2026-12-10T13:01", "text": "valve 2 opened" },
+    { "at": "2026-12-10T13:09", "text": "pump north started" },
+    { "at": "2026-12-10T13:12", "text": "pump north stopped" },
+    { "at": "2026-12-10T13:20", "text": "zone B sensor lost" },
+    { "at": "2026-12-10T13:31", "text": "zone B sensor lost" }
+  ]
+}
+</script>
+<script src="logic.js"></script>
+<script>
+  /* The page only turns the view model of logic.js into DOM: every class name and every text comes from
+     L.cardsView(snapshot), set with textContent. Nothing is decided here. */
+  (function () {
+    var L = GreenhouseLogic;
+    var snap = null;
+    try { snap = JSON.parse(document.getElementById('snapshot').textContent); } catch (e) { snap = null; }
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    var view = L.cardsView(snap);
+    document.getElementById('headline').textContent = view.headerText;
+    document.getElementById('log-heading').textContent = view.logHeading;
+    var log = document.getElementById('log');
+    view.logItems.forEach(function (e) {
+      var li = el('li', 'entry');
+      li.appendChild(el('span', 'when', e.when));
+      li.appendChild(el('span', 'what', e.text));
+      log.appendChild(li);
+    });
+    if (view.logNote) log.appendChild(el('li', 'muted', view.logNote));
+    document.getElementById('pump-name').textContent = view.pumpName;
+    var cards = document.getElementById('cards');
+    var pumps = document.getElementById('pumps');
+    /* the state of a card, from its view model c: the glyph, the value, the word, the flag, the muted lines */
+    function fill(card, c) {
+      var val = el('div', c.valueClass);
+      if (c.glyphClass) {
+        var g = el('span', c.glyphClass);
+        g.setAttribute('aria-hidden', 'true');
+        val.appendChild(g);
+      }
+      val.appendChild(el('span', '', c.valueText));
+      card.appendChild(val);
+      if (c.wordText) card.appendChild(el('div', c.wordClass, c.wordText));
+      if (c.flagText) card.appendChild(el('div', c.flagClass, c.flagText));
+      c.mutedLines.forEach(function (line) { card.appendChild(el('div', 'muted', line)); });
+    }
+    fill(pumps, view.pump);
+    view.cards.forEach(function (c, i) {
+      var card = el('section', 'card');
+      card.appendChild(el('h2', '', c.title));
+      fill(card, c);
+      cards.insertBefore(card, pumps);
+    });
+  })();
+</script>
+</body>
+</html>

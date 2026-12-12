@@ -1,0 +1,12 @@
+{
+  "name": "refit",
+  "version": "1.2.0",
+  "description": "Audit a web page, dashboard or small web app you own, propose ranked upgrades with mockups, then build them one at a time through implement, independent review, fix and a screenshot-and-behaviour test gate. Roles can also run on another model or by hand.",
+  "author": {
+    "name": "gogsia"
+  },
+  "homepage": "https://github.com/med-man-sys/refit",
+  "repository": "https://github.com/med-man-sys/refit",
+  "license": "MIT",
+  "keywords": ["audit", "ui", "dashboard", "refactor", "review", "accessibility", "testing", "screenshots"]
+}

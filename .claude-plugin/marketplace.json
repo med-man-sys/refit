@@ -1,0 +1,14 @@
+{
+  "name": "refit",
+  "owner": {"name": "gogsia"},
+  "metadata": {
+    "description": "Refit, a free Claude Code plugin that audits a UI you own and upgrades it one tested step at a time."
+  },
+  "plugins": [
+    {
+      "name": "refit",
+      "source": "./",
+      "description": "Audit a UI you own, propose upgrades with mockups, then build them one at a time through implement, review, fix and a test gate."
+    }
+  ]
+}

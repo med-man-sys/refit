@@ -1,0 +1,33 @@
+{
+  "project": {
+    "intro": "You are helping to build approved upgrades of <PROJECT>: <one paragraph on what it is, who uses it, how it runs>. An audit proposed N upgrades and the owner approved them. The work happens in a development clone, one upgrade after another, one commit per upgrade.",
+    "dev": "/abs/path/to/project-dev",
+    "live": "/abs/path/to/project-live",
+    "decisions": "/abs/path/to/refit/decisions.md",
+    "report": "/abs/path/to/refit/report",
+    "findings_file": "/abs/path/to/refit/audit/verified.json",
+    "scratch": "/abs/path/to/scratch",
+    "guardrails_file": "/abs/path/to/refit/guardrails.md",
+    "architecture": " - <binding conventions: file layout, the data flow, helper functions every upgrade uses, escaping rule, how text is written>\n - <the hooks the checks rely on (data attributes), which must stay stable>",
+    "gate_text": " - python3 tests/check.py: the fault scenarios on fixtures (self-test first)\n - python3 <refit>/scripts/refit_shots.py file://<DEV>/index.html --sizes 1920x960,1366x768 --out tests/out --offline: lint at two sizes\n - python3 tests/test_rules.py: the pure rule functions",
+    "keep_working": "every page and its keyboard shortcuts, search, the settings, the data panels on good and failing data",
+    "common_after": [
+      "WHAT EARLIER UPGRADES BUILT: <add one paragraph here after each install when later upgrades must use or respect it>"
+    ]
+  },
+  "upgrades": {
+    "U01": {
+      "title": "Unknown is never shown as fine",
+      "read": "decisions.md U01 and rulings R1, R3; findings F04, F11; target picture report/mockups/01-core.html",
+      "scope": " - Every panel shows the unknown look when its data could not be read.\n - Extend tests/check.py: each panel under a failed read shows '?' and the words 'no reading'; the all-clear is withheld.",
+      "out": "The new layout (U02). Any backend change.",
+      "accept": [
+        "tests/check.py passes the unknown scenarios",
+        "a screenshot with a failed read matches 01-core.html (compare with the image reading tool)",
+        "lint clean at both sizes; no JS error"
+      ],
+      "single": true,
+      "focus": ""
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": ["verdict", "findings"],
+  "properties": {
+    "verdict": {"type": "string", "description": "install as is | fix before install | rework; with the gate evidence"},
+    "findings": {"type": "array", "items": {"type": "object",
+      "required": ["id", "severity", "title", "detail", "evidence", "fix"],
+      "properties": {
+        "id": {"type": "string"},
+        "severity": {"type": "string", "enum": ["high", "medium", "low"]},
+        "title": {"type": "string"},
+        "detail": {"type": "string"},
+        "evidence": {"type": "string"},
+        "fix": {"type": "string"}
+      }}}
+  }
+}

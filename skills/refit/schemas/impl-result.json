@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["summary", "what_changed", "commits", "checks_run", "acceptance", "deviations", "open_issues"],
+  "properties": {
+    "summary": {"type": "string"},
+    "what_changed": {"type": "array", "items": {"type": "string"}},
+    "commits": {"type": "array", "items": {"type": "string"}},
+    "checks_run": {"type": "array", "items": {"type": "object", "required": ["command", "result"],
+      "properties": {"command": {"type": "string"}, "result": {"type": "string"}}}},
+    "acceptance": {"type": "array", "items": {"type": "object", "required": ["item", "met", "note"],
+      "properties": {"item": {"type": "string"}, "met": {"type": "boolean"}, "note": {"type": "string"}}}},
+    "deviations": {"type": "array", "items": {"type": "string"}},
+    "open_issues": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["verdicts"],
+  "properties": {
+    "verdicts": {"type": "array", "items": {"type": "object",
+      "required": ["proposal", "verdict", "closes", "reason", "evidence"],
+      "properties": {
+        "proposal": {"type": "string", "description": "which proposal this is about (a designer, an upgrade, or its title)"},
+        "verdict": {"type": "string", "enum": ["keep", "change", "reject"]},
+        "closes": {"type": "array", "items": {"type": "string"}, "description": "the ids of the findings this proposal closes; an empty list if it closes none"},
+        "reason": {"type": "string", "description": "why: what it closes, or what weight it adds without closing a finding"},
+        "evidence": {"type": "string"}
+      }}}
+  }
+}
