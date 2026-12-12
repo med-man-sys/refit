@@ -37,3 +37,5 @@ and UTC recording timestamp. Raw reports remain local because they include local
 Follow-up changes: consistent virtual-environment instructions, explicit expected exit codes, a first-run
 guide and feedback template, and a reproducible walkthrough generator. CI now exercises files extracted from
 `git archive` so development-only files cannot silently satisfy the browser demonstration.
+
+A later [supervised one-upgrade trial](supervised-trial.md) records actual authenticated Claude audit/implementation calls, independent review, installation and rollback. The installation-only limits above apply to the earlier 1.3.0 first-run checks.

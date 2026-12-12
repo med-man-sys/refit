@@ -37,6 +37,7 @@ with embedded screenshots, findings by viewport, suggested next steps and a sepa
 Open it directly in your browser. Reports remain local and can contain private page content; inspect before sharing.
 Example reports using only the synthetic fixture are attached to the
 [1.4 release](https://github.com/med-man-sys/refit/releases/tag/v1.4.0).
+A [supervised trial](docs/supervised-trial.md) records a real keyboard repair, model usage, independent review and verified rollback.
 Exit **0** means no configured hard failures, **1** means page defects, **2** means the harness
 could not finish. Without `--strict`, inspect warnings too. Unsupported viewport sizes fail;
 Firefox may clamp narrow windows, so use Playwright for phone widths. Inspect the pictures even
