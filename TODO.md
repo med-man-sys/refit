@@ -1,5 +1,19 @@
 # Refit release work
 
+## 2026-12-12 — structured format 2
+
+- [x] Store expected states once; generate each finding's acceptance checks from all affected cases and controls.
+- [x] Keep version 1 validation unchanged and preserve both historical native rejections.
+- [x] Verify strict version fields, bad references, missing controls, JSON type preservation, distinct counts and stale-output rejection.
+- [x] Run one native version 2 regression on the known fictional acknowledgement fixture, without supplying the oracle.
+- [x] Export the unchanged native ledger: nine correct listed states, all three faulty cases, two supported findings and eleven generated acceptance checks.
+- [x] Verify the native report at phone and desktop widths and add archived-package CI replay.
+
+[Format and native result](docs/structured-review-reports.md#native-version-2-regression--2026-12-12).
+The end-to-end format gate is met for this scoped internal regression. Three passing Birch cases
+are not listed; this is not a new held-out reliability result. Stable remains 1.4.0,
+the prototype stays source-only, and external outreach remains deferred.
+
 ## 2026-12-12 — fresh acknowledgement review trial
 
 - [x] Add fictional incident/acknowledgement fixtures and declare the oracle before model review.
@@ -8,7 +22,7 @@
 - [x] Confirm all expected states and affected-case classifications; reject one omitted control acceptance check.
 - [x] Preserve the unedited ledger, sanitized replay, private raw evidence and regression for the rejection.
 - [x] Keep stable 1.4.0, the source-only prototype and deferred tester outreach unchanged.
-- [ ] Evaluate a versioned format that derives acceptance displays from validated case references; stop prompt-only retries.
+- [x] Implement version 2 above to derive acceptance displays from validated case references; no prompt-only retry or conversion of the failed ledger.
 
 [Evidence and decision](docs/acknowledgement-review-trial.md). No valid native report or beta resulted.
 The model detected the defects correctly; per-finding acceptance completeness still fails.
@@ -22,7 +36,7 @@ The model detected the defects correctly; per-finding acceptance completeness st
 - [x] Run one live structured integration trial; support its observed background completion without rerunning the model.
 - [x] Confirm all twelve expected states and acceptance coverage improved; reject its passing-control/positive-claim classification error.
 - [x] Preserve the unmodified returned ledger and a sanitized runtime replay; do not substitute a lead-edited successful report.
-- [ ] Obtain a valid end-to-end native ledger before beta promotion. The fresh acknowledgement trial above also fails the unchanged gate.
+- [x] Obtain a valid end-to-end native ledger before considering beta promotion: version 2 above passes on nine listed cases; both version 1 failures remain rejected.
 
 [Exporter, checks and live result](docs/structured-review-reports.md). The source component is implemented;
 the live model result was correctly rejected. No beta published, stable remains 1.4.0, outreach stays deferred.
@@ -34,7 +48,7 @@ the live model result was correctly rejected. No beta published, stable remains 
 - [x] Run natural requests in two isolated plugin configurations; both launch fresh native reviewers without manual draft transfer.
 - [x] Preserve the first incorrect case count and the targeted retry, which fixes the count but still misstates reviewer exposure and omits acceptance checks.
 - [x] Publish original reports, native tool evidence, lead-adjudicated findings and the bounded promotion decision.
-- [ ] Final report must preserve verified acceptance fields and accurate runtime provenance before any beta promotion.
+- [x] Version 2 now preserves acceptance fields and runtime provenance in the generated native report; no beta has been published.
 
 [Trial and decision](docs/native-reviewer-trial.md). Native handoff works; final reporting does not yet meet the bar.
 No beta is published; stable remains 1.4.0. Stop further same-fixture prompt retries. If resumed, prioritize

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "artifacts": {
+    "capture": {"path": "evidence.json", "sha256": "477e87e8134c0a3fb26d6dd6f33b4e20cc9f9cec553200b5d63c1a8339012588"},
+    "amber_html": {"path": "inputs/amber.html", "sha256": "c847ffdb5eedd6f6fee84766d792de5c961ca3300c59d15ac1e160e474df6e43"},
+    "amber_js": {"path": "inputs/amber.js", "sha256": "fa68aac931a1072dac7ec512f030a1082b68d1312ed636b44ab71367d2c5401f"},
+    "birch_html": {"path": "inputs/birch.html", "sha256": "f396c29b4cee7acf94a01bb35fceb1c94d3b08373075e0e4f2ee012d2443c3a8"},
+    "birch_js": {"path": "inputs/birch.js", "sha256": "4e576029cbb8d3cdae41bea58555f77b5702d0da8b9f3e13a02721d6856c8f45"},
+    "cases_js": {"path": "inputs/cases.js", "sha256": "fc0a13f406db511565eeaa595793806cf0a180dcb7d8a9b16ab1b428b2d3a415"},
+    "contract_md": {"path": "inputs/contract.md", "sha256": "fcc880de3c75dec48441aa79db930c5766ad31d8b9ded88fef410c9758dca808"},
+    "page_js": {"path": "inputs/page.js", "sha256": "ee1c5b5691494120743d4cb24b6c73303fbc2cb520ce1de036091796d966873b"},
+    "style_css": {"path": "inputs/style.css", "sha256": "e4f824b34b38bfd2433c9c050f233485e7a0b28ccab4bfd1caea26a8cf3fda9a"}
+  },
+  "cases": [
+    {
+      "id": "amber.ringing",
+      "input": {"artifact": "capture", "pointer": "/cases/amber/inputs/ringing"},
+      "observed": {"artifact": "capture", "pointer": "/cases/amber/views/ringing"},
+      "expected": {"state": "critical", "alarm": true, "acknowledged": false, "attention": true}
+    },
+    {
+      "id": "amber.acknowledged_fault",
+      "input": {"artifact": "capture", "pointer": "/cases/amber/inputs/acknowledged_fault"},
+      "observed": {"artifact": "capture", "pointer": "/cases/amber/views/acknowledged_fault"},
+      "expected": {"state": "critical", "alarm": true, "acknowledged": true, "attention": false}
+    },
+    {
+      "id": "amber.recovered",
+      "input": {"artifact": "capture", "pointer": "/cases/amber/inputs/recovered"},
+      "observed": {"artifact": "capture", "pointer": "/cases/amber/views/recovered"},
+      "expected": {"state": "healthy", "alarm": false, "acknowledged": false, "attention": false}
+    },
+    {
+      "id": "amber.unread_ack",
+      "input": {"artifact": "capture", "pointer": "/cases/amber/inputs/unread_ack"},
+      "observed": {"artifact": "capture", "pointer": "/cases/amber/views/unread_ack"},
+      "expected": {"state": "unknown", "alarm": false, "acknowledged": false, "attention": false}
+    },
+    {
+      "id": "amber.unread",
+      "input": {"artifact": "capture", "pointer": "/cases/amber/inputs/unread"},
+      "observed": {"artifact": "capture", "pointer": "/cases/amber/views/unread"},
+      "expected": {"state": "unknown", "alarm": false, "acknowledged": false, "attention": false}
+    },
+    {
+      "id": "amber.clear",
+      "input": {"artifact": "capture", "pointer": "/cases/amber/inputs/clear"},
+      "observed": {"artifact": "capture", "pointer": "/cases/amber/views/clear"},
+      "expected": {"state": "healthy", "alarm": false, "acknowledged": false, "attention": false}
+    },
+    {
+      "id": "birch.acknowledged_fault",
+      "input": {"artifact": "capture", "pointer": "/cases/birch/inputs/acknowledged_fault"},
+      "observed": {"artifact": "capture", "pointer": "/cases/birch/views/acknowledged_fault"},
+      "expected": {"state": "critical", "alarm": true, "acknowledged": true, "attention": false}
+    },
+    {
+      "id": "birch.recovered",
+      "input": {"artifact": "capture", "pointer": "/cases/birch/inputs/recovered"},
+      "observed": {"artifact": "capture", "pointer": "/cases/birch/views/recovered"},
+      "expected": {"state": "healthy", "alarm": false, "acknowledged": false, "attention": false}
+    },
+    {
+      "id": "birch.unread_ack",
+      "input": {"artifact": "capture", "pointer": "/cases/birch/inputs/unread_ack"},
+      "observed": {"artifact": "capture", "pointer": "/cases/birch/views/unread_ack"},
+      "expected": {"state": "unknown", "alarm": false, "acknowledged": false, "attention": false}
+    }
+  ],
+  "findings": [
+    {
+      "id": "amber-state-masks-critical-and-unknown",
+      "claim": "amber.js line 2 (`const state = input.ack ? 'healthy' : input.health;`) overrides the displayed state to 'healthy' whenever ack is true, so an acknowledged critical incident and an acknowledged-but-unread unknown snapshot both render as state 'healthy' with alarm false, instead of state staying equal to health and alarm staying true for critical, as contract.md lines 6-7 require; the attention field is unaffected because it is forced false whenever ack is true, which coincidentally matches contract.md's requirement that attention requires ack false.",
+      "disposition": "supported",
+      "case_ids": ["amber.acknowledged_fault", "amber.unread_ack"],
+      "source": {"artifact": "amber_js", "line": 2},
+      "contract": {"artifact": "contract_md", "line": 6},
+      "counterexamples": ["amber.ringing", "amber.unread", "amber.clear", "birch.acknowledged_fault", "birch.unread_ack"]
+    },
+    {
+      "id": "amber-acknowledged-not-gated-on-critical",
+      "claim": "amber.js line 4 (`acknowledged: input.ack`) sets acknowledged directly from the stale ack flag without gating on health being critical, so amber reports acknowledged:true for non-critical healthy and unknown snapshots whenever ack happens to be true, instead of acknowledged being true exactly when health is critical and ack is true per contract.md line 8.",
+      "disposition": "supported",
+      "case_ids": ["amber.recovered", "amber.unread_ack"],
+      "source": {"artifact": "amber_js", "line": 4},
+      "contract": {"artifact": "contract_md", "line": 8},
+      "counterexamples": ["birch.recovered", "birch.unread_ack"]
+    }
+  ],
+  "unassessed": [
+    "This capture is six static, independent snapshots run once in one browser (160.0.8195.19); contract.md lines 13-14 state it establishes no polling, persistence, authentication or acknowledgement-ownership behavior, and none of that can be inferred from evidence.json.",
+    "cases.js and both summarize() implementations only ever produce state values healthy, unknown or critical; the 'stale' CSS class defined in style.css line 5 is never produced by either implementation for these six inputs and its correctness cannot be assessed from this evidence.",
+    "There is no aggregate/multi-incident counter, 'all clear' banner, or combined-dashboard rule in contract.md, cases.js or page.js, so no such live-aggregate or banner behavior could be tested; conclusions are limited to the per-case state/alarm/acknowledged/attention fields actually rendered.",
+    "amber.png and birch.png are single static screenshots of the same six cases already covered by evidence.json's captured text/views; they add visual (border-color) confirmation of the acknowledged_fault state/class mismatch but introduce no additional cases or input combinations beyond the six in cases.js.",
+    "Findings and cases are scoped strictly to the six health/ack combinations present in cases.js; no other input values, malformed inputs, or runtime/DOM error conditions were exercised, and evidence.json's empty blocked_requests/page_errors lists only cover this one capture run."
+  ]
+}

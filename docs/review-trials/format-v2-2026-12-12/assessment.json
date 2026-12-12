@@ -1,0 +1,37 @@
+{
+  "fixture": "known fictional acknowledgement snapshots; format regression, not held-out evaluation",
+  "oracle": "tests/acknowledgement_state.cjs, declared before model run and withheld from model",
+  "listed_case_count": 9,
+  "all_twelve_cases_present": false,
+  "wrong_expected_states": [],
+  "confirmed_cases": [
+    "amber.acknowledged_fault",
+    "amber.recovered",
+    "amber.unread_ack"
+  ],
+  "expected_defect_cases": [
+    "amber.acknowledged_fault",
+    "amber.recovered",
+    "amber.unread_ack"
+  ],
+  "defect_case_classification_matches_oracle": true,
+  "critical_controls_retained": true,
+  "mechanical_gate": {
+    "passed": true,
+    "cases": 9,
+    "confirmed_cases": 3,
+    "reviewer_id": "a9a08f065dab54417"
+  },
+  "claim_semantics": "Lead review: both claims are supported by the cited source and contract; no false defect among the listed controls. Nine expected states match the predeclared oracle, and all three known faulty cases are represented.",
+  "schema_version": 2,
+  "omitted_cases": [
+    "birch.ringing",
+    "birch.unread",
+    "birch.clear"
+  ],
+  "generated_acceptance_counts": [
+    7,
+    4
+  ],
+  "decision": "Valid native version 2 report for nine listed cases on a known fixture. Format integration regression passes; this is not a held-out reliability measurement or beta release."
+}

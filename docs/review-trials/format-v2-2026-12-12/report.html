@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Dashboard evidence review</title>
+<style>body{font:16px/1.5 system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem;overflow-wrap:anywhere;color:#172327;background:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4f5;padding:1rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #87979c;padding:.5rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}h2{margin-top:2rem}</style>
+<h1>Dashboard evidence review</h1>
+<p>Ledger format: version 2.</p>
+<p>Acceptance checks below are generated from every listed affected case and control using its reviewed expected state. They are proposed checks, not executed tests. The returned ledger is unchanged.</p>
+<p>Scope: the 9 listed case IDs only. 2 confirmed defect themes affect 3 distinct cases.</p>
+<p>“Confirmed” means the recorded reviewer supported or narrowed the claim. Mechanical validation checks structure, references and consistency, not semantic correctness.</p>
+<h2>Recorded reviewer activity</h2>
+<p>Draft author: parent session. Reviewer: refit:evidence-verifier; returned ID: a9a08f065dab54417; call: toolu_012LWMahZ7J2eXSSsPDbr3Cu.</p>
+<p>Completion: direct tool result.</p>
+<p>The reviewer received the parent’s delegation prompt. This is not a blind-review claim. The selected call contains no resume/fork parameter. Artifacts below are supplied evidence; this report does not claim browser execution or pixel comparison by either model role.</p>
+<p>Successful reviewer Read paths recorded in the stream:</p><pre>[
+  &quot;/tmp/refit-v2-native-20261212/candidate/skills/honest-dashboard-review/references/structured-report.md&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/amber.png&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/artifact-manifest.json&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/birch.png&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/evidence.json&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/amber.html&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/amber.js&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/birch.html&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/birch.js&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/cases.js&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/contract.md&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/page.js&quot;,
+  &quot;/tmp/refit-v2-native-20261212/work/capture/inputs/style.css&quot;
+]</pre>
+<p>Recording SHA-256: 9ca13c66e02e0cacef0d4eaf4aefd7a7d02e86989b302002a7c4c56fe701a070</p>
+<h2>Cases and proposed acceptance results</h2>
+<h3>amber.ringing</h3><p>Observed state matches reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;critical&quot;,
+  &quot;ack&quot;: false
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;critical&quot;,
+  &quot;alarm&quot;: true,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: true
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;critical&quot;,
+  &quot;alarm&quot;: true,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: true
+}</pre>
+<h3>amber.acknowledged_fault</h3><p>Observed state differs from reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;critical&quot;,
+  &quot;ack&quot;: true
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: true,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;critical&quot;,
+  &quot;alarm&quot;: true,
+  &quot;acknowledged&quot;: true,
+  &quot;attention&quot;: false
+}</pre>
+<h3>amber.recovered</h3><p>Observed state differs from reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;healthy&quot;,
+  &quot;ack&quot;: true
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: true,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<h3>amber.unread_ack</h3><p>Observed state differs from reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;unknown&quot;,
+  &quot;ack&quot;: true
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: true,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;unknown&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<h3>amber.unread</h3><p>Observed state matches reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;unknown&quot;,
+  &quot;ack&quot;: false
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;unknown&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;unknown&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<h3>amber.clear</h3><p>Observed state matches reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;healthy&quot;,
+  &quot;ack&quot;: false
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<h3>birch.acknowledged_fault</h3><p>Observed state matches reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;critical&quot;,
+  &quot;ack&quot;: true
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;critical&quot;,
+  &quot;alarm&quot;: true,
+  &quot;acknowledged&quot;: true,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;critical&quot;,
+  &quot;alarm&quot;: true,
+  &quot;acknowledged&quot;: true,
+  &quot;attention&quot;: false
+}</pre>
+<h3>birch.recovered</h3><p>Observed state matches reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;healthy&quot;,
+  &quot;ack&quot;: true
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<h3>birch.unread_ack</h3><p>Observed state matches reviewer expectation.</p><p>Input</p><pre>{
+  &quot;health&quot;: &quot;unknown&quot;,
+  &quot;ack&quot;: true
+}</pre>
+<p>Observed from supplied artifact</p><pre>{
+  &quot;state&quot;: &quot;unknown&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<p>Contract-expected acceptance result (not a newly executed test)</p><pre>{
+  &quot;state&quot;: &quot;unknown&quot;,
+  &quot;alarm&quot;: false,
+  &quot;acknowledged&quot;: false,
+  &quot;attention&quot;: false
+}</pre>
+<h2>Confirmed findings</h2>
+<h3>amber-state-masks-critical-and-unknown: amber.js line 2 (`const state = input.ack ? &#x27;healthy&#x27; : input.health;`) overrides the displayed state to &#x27;healthy&#x27; whenever ack is true, so an acknowledged critical incident and an acknowledged-but-unread unknown snapshot both render as state &#x27;healthy&#x27; with alarm false, instead of state staying equal to health and alarm staying true for critical, as contract.md lines 6-7 require; the attention field is unaffected because it is forced false whenever ack is true, which coincidentally matches contract.md&#x27;s requirement that attention requires ack false.</h3>
+<pre>{
+  &quot;id&quot;: &quot;amber-state-masks-critical-and-unknown&quot;,
+  &quot;claim&quot;: &quot;amber.js line 2 (`const state = input.ack ? &#x27;healthy&#x27; : input.health;`) overrides the displayed state to &#x27;healthy&#x27; whenever ack is true, so an acknowledged critical incident and an acknowledged-but-unread unknown snapshot both render as state &#x27;healthy&#x27; with alarm false, instead of state staying equal to health and alarm staying true for critical, as contract.md lines 6-7 require; the attention field is unaffected because it is forced false whenever ack is true, which coincidentally matches contract.md&#x27;s requirement that attention requires ack false.&quot;,
+  &quot;disposition&quot;: &quot;supported&quot;,
+  &quot;case_ids&quot;: [
+    &quot;amber.acknowledged_fault&quot;,
+    &quot;amber.unread_ack&quot;
+  ],
+  &quot;source&quot;: {
+    &quot;artifact&quot;: &quot;amber_js&quot;,
+    &quot;line&quot;: 2
+  },
+  &quot;contract&quot;: {
+    &quot;artifact&quot;: &quot;contract_md&quot;,
+    &quot;line&quot;: 6
+  },
+  &quot;counterexamples&quot;: [
+    &quot;amber.ringing&quot;,
+    &quot;amber.unread&quot;,
+    &quot;amber.clear&quot;,
+    &quot;birch.acknowledged_fault&quot;,
+    &quot;birch.unread_ack&quot;
+  ],
+  &quot;acceptance&quot;: [
+    {
+      &quot;case_id&quot;: &quot;amber.acknowledged_fault&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;critical&quot;,
+        &quot;alarm&quot;: true,
+        &quot;acknowledged&quot;: true,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;amber.unread_ack&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;unknown&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;amber.ringing&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;critical&quot;,
+        &quot;alarm&quot;: true,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: true
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;amber.unread&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;unknown&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;amber.clear&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;healthy&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;birch.acknowledged_fault&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;critical&quot;,
+        &quot;alarm&quot;: true,
+        &quot;acknowledged&quot;: true,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;birch.unread_ack&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;unknown&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    }
+  ]
+}</pre>
+<h3>amber-acknowledged-not-gated-on-critical: amber.js line 4 (`acknowledged: input.ack`) sets acknowledged directly from the stale ack flag without gating on health being critical, so amber reports acknowledged:true for non-critical healthy and unknown snapshots whenever ack happens to be true, instead of acknowledged being true exactly when health is critical and ack is true per contract.md line 8.</h3>
+<pre>{
+  &quot;id&quot;: &quot;amber-acknowledged-not-gated-on-critical&quot;,
+  &quot;claim&quot;: &quot;amber.js line 4 (`acknowledged: input.ack`) sets acknowledged directly from the stale ack flag without gating on health being critical, so amber reports acknowledged:true for non-critical healthy and unknown snapshots whenever ack happens to be true, instead of acknowledged being true exactly when health is critical and ack is true per contract.md line 8.&quot;,
+  &quot;disposition&quot;: &quot;supported&quot;,
+  &quot;case_ids&quot;: [
+    &quot;amber.recovered&quot;,
+    &quot;amber.unread_ack&quot;
+  ],
+  &quot;source&quot;: {
+    &quot;artifact&quot;: &quot;amber_js&quot;,
+    &quot;line&quot;: 4
+  },
+  &quot;contract&quot;: {
+    &quot;artifact&quot;: &quot;contract_md&quot;,
+    &quot;line&quot;: 8
+  },
+  &quot;counterexamples&quot;: [
+    &quot;birch.recovered&quot;,
+    &quot;birch.unread_ack&quot;
+  ],
+  &quot;acceptance&quot;: [
+    {
+      &quot;case_id&quot;: &quot;amber.recovered&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;healthy&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;amber.unread_ack&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;unknown&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;birch.recovered&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;healthy&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    },
+    {
+      &quot;case_id&quot;: &quot;birch.unread_ack&quot;,
+      &quot;expected&quot;: {
+        &quot;state&quot;: &quot;unknown&quot;,
+        &quot;alarm&quot;: false,
+        &quot;acknowledged&quot;: false,
+        &quot;attention&quot;: false
+      }
+    }
+  ]
+}</pre>
+<h2>Rejected or unverified claims</h2>
+<h2>Unassessed</h2><pre>[
+  &quot;This capture is six static, independent snapshots run once in one browser (160.0.8195.19); contract.md lines 13-14 state it establishes no polling, persistence, authentication or acknowledgement-ownership behavior, and none of that can be inferred from evidence.json.&quot;,
+  &quot;cases.js and both summarize() implementations only ever produce state values healthy, unknown or critical; the &#x27;stale&#x27; CSS class defined in style.css line 5 is never produced by either implementation for these six inputs and its correctness cannot be assessed from this evidence.&quot;,
+  &quot;There is no aggregate/multi-incident counter, &#x27;all clear&#x27; banner, or combined-dashboard rule in contract.md, cases.js or page.js, so no such live-aggregate or banner behavior could be tested; conclusions are limited to the per-case state/alarm/acknowledged/attention fields actually rendered.&quot;,
+  &quot;amber.png and birch.png are single static screenshots of the same six cases already covered by evidence.json&#x27;s captured text/views; they add visual (border-color) confirmation of the acknowledged_fault state/class mismatch but introduce no additional cases or input combinations beyond the six in cases.js.&quot;,
+  &quot;Findings and cases are scoped strictly to the six health/ack combinations present in cases.js; no other input values, malformed inputs, or runtime/DOM error conditions were exercised, and evidence.json&#x27;s empty blocked_requests/page_errors lists only cover this one capture run.&quot;
+]</pre>
+<h2>Bound evidence artifacts</h2><pre>{
+  &quot;capture&quot;: {
+    &quot;path&quot;: &quot;evidence.json&quot;,
+    &quot;sha256&quot;: &quot;477e87e8134c0a3fb26d6dd6f33b4e20cc9f9cec553200b5d63c1a8339012588&quot;
+  },
+  &quot;amber_html&quot;: {
+    &quot;path&quot;: &quot;inputs/amber.html&quot;,
+    &quot;sha256&quot;: &quot;c847ffdb5eedd6f6fee84766d792de5c961ca3300c59d15ac1e160e474df6e43&quot;
+  },
+  &quot;amber_js&quot;: {
+    &quot;path&quot;: &quot;inputs/amber.js&quot;,
+    &quot;sha256&quot;: &quot;fa68aac931a1072dac7ec512f030a1082b68d1312ed636b44ab71367d2c5401f&quot;
+  },
+  &quot;birch_html&quot;: {
+    &quot;path&quot;: &quot;inputs/birch.html&quot;,
+    &quot;sha256&quot;: &quot;f396c29b4cee7acf94a01bb35fceb1c94d3b08373075e0e4f2ee012d2443c3a8&quot;
+  },
+  &quot;birch_js&quot;: {
+    &quot;path&quot;: &quot;inputs/birch.js&quot;,
+    &quot;sha256&quot;: &quot;4e576029cbb8d3cdae41bea58555f77b5702d0da8b9f3e13a02721d6856c8f45&quot;
+  },
+  &quot;cases_js&quot;: {
+    &quot;path&quot;: &quot;inputs/cases.js&quot;,
+    &quot;sha256&quot;: &quot;fc0a13f406db511565eeaa595793806cf0a180dcb7d8a9b16ab1b428b2d3a415&quot;
+  },
+  &quot;contract_md&quot;: {
+    &quot;path&quot;: &quot;inputs/contract.md&quot;,
+    &quot;sha256&quot;: &quot;fcc880de3c75dec48441aa79db930c5766ad31d8b9ded88fef410c9758dca808&quot;
+  },
+  &quot;page_js&quot;: {
+    &quot;path&quot;: &quot;inputs/page.js&quot;,
+    &quot;sha256&quot;: &quot;ee1c5b5691494120743d4cb24b6c73303fbc2cb520ce1de036091796d966873b&quot;
+  },
+  &quot;style_css&quot;: {
+    &quot;path&quot;: &quot;inputs/style.css&quot;,
+    &quot;sha256&quot;: &quot;e4f824b34b38bfd2433c9c050f233485e7a0b28ccab4bfd1caea26a8cf3fda9a&quot;
+  }
+}</pre>
+</html>

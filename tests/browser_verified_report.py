@@ -3,6 +3,7 @@ import argparse
 import fcntl
 import json
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 from build_verified_report_fixture import build
 
@@ -11,11 +12,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--schema-version', type=int, choices=(1, 2), default=2)
+    parser.add_argument('--native', action='store_true', help='replay the recorded version 2 trial')
     args = parser.parse_args()
     source, out = args.source.resolve(), args.out.resolve()
     if out == source or source in out.parents:
         parser.error('output must be outside source')
-    report = build(source, out)
+    if args.native:
+        sys.path.insert(0, str(source / 'prototypes/honest-dashboard-review/scripts'))
+        from verified_report import write_report
+        trial = source / 'docs/review-trials/format-v2-2026-12-12'
+        metadata = json.loads((trial / 'metrics.json').read_text())
+        report = out / 'report.html'
+        result = write_report(trial / 'runtime-excerpt.jsonl', metadata['call_id'],
+                              trial / 'inputs', report, 'claude-code')
+        assert result['cases'] == 9 and result['confirmed_cases'] == 3, result
+        expected = ['2 confirmed defect themes affect 3 distinct cases', metadata['reviewer_id'],
+                    'amber.ringing', 'birch.acknowledged_fault', 'Ledger format: version 2',
+                    'Acceptance checks below are generated']
+    else:
+        report = build(source, out, args.schema_version)
+        expected = ['3 confirmed defect themes affect 4 distinct cases', 'Constructed regression recording',
+                    'fixture-reviewer-1', 'flint.active_alarm', f'Ledger format: version {args.schema_version}']
     lock_path = Path.home() / '.cache/refit/browser.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     results = []
@@ -40,10 +58,12 @@ def main():
                 assert page.evaluate('innerWidth') == width
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 text = page.locator('body').inner_text()
-                assert '3 confirmed defect themes affect 4 distinct cases' in text
-                assert 'Constructed regression recording' in text
-                assert 'fixture-reviewer-1' in text and 'flint.active_alarm' in text
+                assert all(value in text for value in expected)
+                if args.native:
+                    assert 'Constructed regression recording' not in text
                 assert 'not a newly executed test' in text
+                if args.native or args.schema_version == 2:
+                    assert 'Acceptance checks below are generated' in text
                 assert page.locator('script,iframe,img').count() == 0
                 assert not errors and not blocked, (errors, blocked)
                 page.screenshot(path=str(out / f'report-{width}.png'))

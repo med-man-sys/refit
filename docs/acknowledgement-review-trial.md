@@ -88,3 +88,6 @@ states, so the model does not have to repeat identical tuples in multiple places
 That would need an explicit versioned format and tests preserving full control
 coverage, distinct counts and strict types. It is a proposed change, not implemented
 or used to reinterpret either rejected ledger.
+
+Follow-up: [version 2 is now implemented and passes a native format regression](structured-review-reports.md#native-version-2-regression--2026-12-12).
+This original version 1 ledger still fails unchanged.

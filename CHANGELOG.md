@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add structured-review format 2: derive complete per-finding acceptance checks from validated case references, preserving JSON types and every listed control. Keep format 1 validation and earlier rejected recordings unchanged; exercise both versions in browser CI.
+
 - Test the clarified review format on fresh fictional acknowledgement cases. All twelve expected states and three affected-case classifications are correct, but one omitted control acceptance check blocks export. Preserve the exact result and add replay/capture CI coverage; no beta published.
 
 - Add a deterministic structured-review HTML exporter with bound source hashes, distinct case counts, complete acceptance fields and runtime-derived reviewer metadata.

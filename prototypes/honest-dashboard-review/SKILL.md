@@ -59,6 +59,8 @@ Pass that reference and the artifact manifest to the reviewer. A trusted local r
 exports the completed tool result with `scripts/verified_report.py`; deliver that
 report without rewriting its findings. If export is unavailable or fails, report the
 validation limitation instead of presenting a verified final narrative.
+In format 2 the reviewer supplies each complete expected state once in its case;
+the exporter generates acceptance checks for every affected case and control.
 
 Keep owner-system details and reports local unless the user requests sharing. Return findings and
 scope limits; route an authorized repair through the existing Refit workflow. Do not silently turn

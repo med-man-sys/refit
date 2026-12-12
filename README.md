@@ -240,4 +240,7 @@ rejects contradictory case classifications. The constructed regression example r
 the first live structured ledger was correctly rejected. A fresh
 [acknowledgement trial](docs/acknowledgement-review-trial.md) finds every planted defect and
 gets all twelve expected states right, but still omits one control acceptance check;
-the unchanged gate blocks export. This remains a source-only experiment.
+the unchanged gate blocks that version 1 export. Format 2 now derives acceptance checks
+from case references. Its [native regression](docs/structured-review-reports.md#native-version-2-regression--2026-12-12)
+produces a valid report for nine listed cases, including all three faulty snapshots.
+The historical rejections remain unchanged. This remains a source-only experiment.

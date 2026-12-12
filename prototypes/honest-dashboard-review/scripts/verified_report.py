@@ -138,7 +138,8 @@ def recording(path, call_id):
 
 def checked_ledger(ledger, root):
     fields(ledger, 'schema_version artifacts cases findings unassessed', 'ledger')
-    require(type(ledger['schema_version']) is int and ledger['schema_version'] == 1, 'unsupported ledger version')
+    version = ledger['schema_version']
+    require(type(version) is int and version in (1, 2), 'unsupported ledger version')
     root = Path(root).resolve()
     artifacts = ledger['artifacts']
     require(isinstance(artifacts, dict) and artifacts, 'artifacts required')
@@ -194,7 +195,8 @@ def checked_ledger(ledger, root):
     require(isinstance(ledger['findings'], list), 'findings must be a list')
     ids, confirmed = set(), set()
     for finding in ledger['findings']:
-        fields(finding, 'id claim disposition case_ids source contract counterexamples acceptance', 'finding')
+        finding_fields = 'id claim disposition case_ids source contract counterexamples'
+        fields(finding, finding_fields + (' acceptance' if version == 1 else ''), 'finding')
         string(finding['id'], 'finding ID')
         require(finding['id'] not in ids, 'duplicate finding ID')
         ids.add(finding['id'])
@@ -205,23 +207,34 @@ def checked_ledger(ledger, root):
         require(set(finding['case_ids'] + finding['counterexamples']) <= set(cases), 'unknown case ID')
         reference(finding['source'])
         reference(finding['contract'])
-        require(isinstance(finding['acceptance'], list), 'acceptance must be a list')
         acceptance = set()
-        for test in finding['acceptance']:
-            fields(test, 'case_id expected', 'acceptance check')
-            require(test['case_id'] in cases and test['case_id'] not in acceptance, 'invalid/duplicate acceptance case')
-            acceptance.add(test['case_id'])
-            require(same(test['expected'], cases[test['case_id']]['expected']),
-                    'acceptance must preserve the entire contract-expected state')
+        if version == 1:
+            require(isinstance(finding['acceptance'], list), 'acceptance must be a list')
+            for test in finding['acceptance']:
+                fields(test, 'case_id expected', 'acceptance check')
+                require(test['case_id'] in cases and test['case_id'] not in acceptance, 'invalid/duplicate acceptance case')
+                acceptance.add(test['case_id'])
+                require(same(test['expected'], cases[test['case_id']]['expected']),
+                        'acceptance must preserve the entire contract-expected state')
         if finding['disposition'] in ('supported', 'narrow'):
             require(finding['case_ids'] and finding['counterexamples'], 'confirmed finding needs cases and counterexamples')
-            require(set(finding['case_ids'] + finding['counterexamples']) <= acceptance,
-                    'confirmed finding missing acceptance checks for affected cases or controls')
+            if version == 1:
+                require(set(finding['case_ids'] + finding['counterexamples']) <= acceptance,
+                        'confirmed finding missing acceptance checks for affected cases or controls')
             require(all(cases[key]['mismatch'] for key in finding['case_ids']), 'confirmed defect references a matching case')
             confirmed.update(finding['case_ids'])
     unique(ledger['unassessed'], 'unassessed limits')
     require(ledger['unassessed'], 'scope limits required')
     return cases, confirmed
+
+
+def displayed_finding(finding, cases, version):
+    """Expand v2 references after validation without editing the returned ledger."""
+    if version == 1:
+        return finding
+    case_ids = dict.fromkeys(finding['case_ids'] + finding['counterexamples'])
+    return dict(finding, acceptance=[{'case_id': key, 'expected': cases[key]['expected']}
+                                     for key in case_ids])
 
 
 def render(ledger, runtime, cases, confirmed, recording_kind):
@@ -235,6 +248,11 @@ def render(ledger, runtime, cases, confirmed, recording_kind):
              '<h1>Dashboard evidence review</h1>']
     if recording_kind == 'fixture':
         parts.append('<p><strong>Constructed regression recording. No model review was run for this example.</strong></p>')
+    parts.append('<p>Ledger format: version ' + str(ledger['schema_version']) + '.</p>')
+    if ledger['schema_version'] == 2:
+        parts.append('<p>Acceptance checks below are generated from every listed affected case and control '
+                     'using its reviewed expected state. They are proposed checks, not executed tests. '
+                     'The returned ledger is unchanged.</p>')
     parts += ['<p>Scope: the ' + str(len(cases)) + ' listed case IDs only. '
               + str(sum(f['disposition'] in ('supported', 'narrow') for f in ledger['findings']))
               + ' confirmed defect themes affect ' + str(len(confirmed)) + ' distinct cases.</p>',
@@ -260,7 +278,8 @@ def render(ledger, runtime, cases, confirmed, recording_kind):
         parts.append('<h2>' + title + '</h2>')
         for finding in ledger['findings']:
             if finding['disposition'] in dispositions:
-                parts += ['<h3>' + esc(finding['id']) + ': ' + esc(finding['claim']) + '</h3>', pre(finding)]
+                parts += ['<h3>' + esc(finding['id']) + ': ' + esc(finding['claim']) + '</h3>',
+                          pre(displayed_finding(finding, cases, ledger['schema_version']))]
     parts += ['<h2>Unassessed</h2>' + pre(ledger['unassessed']),
               '<h2>Bound evidence artifacts</h2>' + pre(ledger['artifacts']), '</html>']
     return '\n'.join(parts) + '\n'

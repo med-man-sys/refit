@@ -24,6 +24,8 @@ runtime reviewer identifier; do not invent one.
 
 For a recorded structured-report workflow, read the structured-report reference
 provided by the parent and the supplied artifact manifest. Return exactly its JSON
-object, with no Markdown fence or other text. Populate all acceptance checks and
-controls; do not emit your own totals, provenance or summary. The trusted exporter
-will obtain those from cases and actual tool events after this session completes.
+object, with no Markdown fence or other text. For version 2, provide each full
+expected state once in the case table and list every affected case and control
+in its finding. Do not add an acceptance field or emit totals, provenance or a
+summary. The exporter derives acceptance checks from those references and
+provenance from actual tool events after this session completes.

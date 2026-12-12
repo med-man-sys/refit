@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'prototypes/honest-dashboard-review/scripts'))
-from verified_report import InvalidReport, checked_ledger, recording, write_report
+from verified_report import InvalidReport, checked_ledger, displayed_finding, recording, write_report
 from build_verified_report_fixture import CALL_ID, make_recording
 
 
@@ -25,6 +25,11 @@ class Tags(HTMLParser):
 
 
 class VerifiedReportTests(unittest.TestCase):
+    def use_v2(self):
+        self.ledger['schema_version'] = 2
+        for finding in self.ledger['findings']:
+            finding.pop('acceptance')
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -56,6 +61,64 @@ class VerifiedReportTests(unittest.TestCase):
         self.assertIn('flint.active_alarm', page)
         self.assertIn('&quot;state&quot;: &quot;critical&quot;', page)
         self.assertIn('not a newly executed test', page)
+
+    def test_v2_derives_complete_acceptance_without_mutating_review(self):
+        self.use_v2()
+        # A shared affected case and control appear in more than one finding.
+        finding = self.ledger['findings'][2]
+        finding['case_ids'].append('flint.parked_alarm')
+        finding['counterexamples'].append('flint.active_alarm')
+        original = copy.deepcopy(self.ledger)
+        cases, _ = checked_ledger(self.ledger, ROOT)
+        for finding in self.ledger['findings']:
+            expanded = displayed_finding(finding, cases, 2)
+            checks = {c['case_id']: c['expected'] for c in expanded['acceptance']}
+            self.assertEqual(set(checks), set(finding['case_ids'] + finding['counterexamples']))
+            for key, expected in checks.items():
+                self.assertEqual(json.dumps(expected, sort_keys=True),
+                                 json.dumps(cases[key]['expected'], sort_keys=True))
+        result = self.render()
+        self.assertEqual(result['confirmed_cases'], 4)
+        self.assertEqual(self.ledger, original)
+        self.assertIn('Acceptance checks below are generated', self.output.read_text())
+        self.assertIn('&quot;acceptance&quot;', self.output.read_text())
+
+    def test_v2_missing_controls_bad_refs_and_duplicate_data_fail_closed(self):
+        self.use_v2()
+        original = copy.deepcopy(self.ledger)
+        for mutation in (
+            lambda d: d['findings'][0].update(counterexamples=[]),
+            lambda d: d['findings'][0]['counterexamples'].append('unknown.case'),
+            lambda d: d['findings'][0]['case_ids'].append('flint.active_alarm'),
+            lambda d: d['findings'][0].update(acceptance=[]),
+            lambda d: d['cases'][0]['expected'].pop('clear'),
+            lambda d: d['artifacts']['capture'].update(sha256='0' * 64),
+            lambda d: d['findings'][0]['counterexamples'].append(d['findings'][0]['counterexamples'][0]),
+            lambda d: d.update(schema_version=True),
+            lambda d: d.update(schema_version='2'),
+            lambda d: d.update(schema_version=3),
+        ):
+            self.ledger = copy.deepcopy(original)
+            mutation(self.ledger)
+            self.output.write_text('STALE_SUCCESS')
+            with self.assertRaises(InvalidReport):
+                self.render()
+            self.assertFalse(self.output.exists())
+
+    def test_v2_retains_json_types_and_excludes_unconfirmed_cases(self):
+        self.use_v2()
+        self.ledger['findings'][0]['disposition'] = 'unverified'
+        self.ledger['findings'][1]['disposition'] = 'reject'
+        self.assertEqual(self.render()['confirmed_cases'], 1)
+        cases, _ = checked_ledger(self.ledger, ROOT)
+        expected = displayed_finding(self.ledger['findings'][0], cases, 2)['acceptance'][0]['expected']
+        self.assertIs(type(expected['clear']), bool)
+        self.assertIs(type(expected['total']), int)
+        # Type differences remain differences, even when Python would equate 0 and false.
+        case = next(c for c in self.ledger['cases'] if c['id'] == 'flint.active_alarm')
+        case['expected']['clear'] = 0
+        cases, _ = checked_ledger(self.ledger, ROOT)
+        self.assertTrue(cases['flint.active_alarm']['mismatch'])
 
     def test_missing_or_weakened_acceptance_fails(self):
         variants = []
@@ -218,6 +281,28 @@ class VerifiedReportTests(unittest.TestCase):
         with self.assertRaisesRegex(InvalidReport, 'missing acceptance checks for affected cases or controls'):
             write_report(stream, call_id, trial / 'inputs', self.output)
         self.assertFalse(self.output.exists())
+
+    def test_native_v2_result_exports_all_referenced_acceptance_states(self):
+        trial = ROOT / 'docs/review-trials/format-v2-2026-12-12'
+        stream = trial / 'runtime-excerpt.jsonl'
+        call_id = 'toolu_012LWMahZ7J2eXSSsPDbr3Cu'
+        ledger, runtime = recording(stream, call_id)
+        self.assertEqual(ledger['schema_version'], 2)
+        self.assertEqual(runtime['reviewer_id'], 'a9a08f065dab54417')
+        result = write_report(stream, call_id, trial / 'inputs', self.output)
+        self.assertEqual((result['cases'], result['confirmed_cases']), (9, 3))
+        cases, confirmed = checked_ledger(ledger, trial / 'inputs')
+        self.assertEqual(confirmed, {'amber.acknowledged_fault', 'amber.unread_ack', 'amber.recovered'})
+        for case in cases.values():
+            value = case['input_value']
+            critical = value['health'] == 'critical'
+            expected = {'state': value['health'], 'alarm': critical,
+                        'acknowledged': critical and value['ack'], 'attention': critical and not value['ack']}
+            self.assertEqual(json.dumps(case['expected'], sort_keys=True), json.dumps(expected, sort_keys=True))
+        expanded = [displayed_finding(finding, cases, 2) for finding in ledger['findings']]
+        self.assertEqual([len(f['acceptance']) for f in expanded], [7, 4])
+        self.assertTrue(all('acceptance' not in f for f in ledger['findings']))
+        self.assertIn('birch.acknowledged_fault', self.output.read_text())
 
 
 if __name__ == '__main__':

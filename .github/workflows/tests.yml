@@ -44,3 +44,5 @@ jobs:
           python "$RUNNER_TEMP/refit-package/tests/capture_membership_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-membership-trial"
           python "$RUNNER_TEMP/refit-package/tests/capture_acknowledgement_trial.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-acknowledgement-trial"
           python "$RUNNER_TEMP/refit-package/tests/browser_verified_report.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-verified-report"
+          python "$RUNNER_TEMP/refit-package/tests/browser_verified_report.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-verified-report-v1" --schema-version 1
+          python "$RUNNER_TEMP/refit-package/tests/browser_verified_report.py" --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-verified-report-native" --native

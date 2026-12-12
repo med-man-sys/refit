@@ -28,11 +28,16 @@ def make_recording(ledger, root):
     return events
 
 
-def build(source, out):
+def build(source, out, schema_version=2):
     out.mkdir(parents=True, exist_ok=False)
     root = out / 'inputs'
     root.mkdir()
     ledger = json.loads((source / 'tests/fixtures/structured_review/ledger.json').read_text())
+    if schema_version == 2:
+        # This is an explicitly constructed example, never a rewritten native result.
+        ledger['schema_version'] = 2
+        for finding in ledger['findings']:
+            finding.pop('acceptance')
     for item in ledger['artifacts'].values():
         target = root / item['path']
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -51,7 +56,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--schema-version', type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     if args.source.resolve() == args.out.resolve() or args.source.resolve() in args.out.resolve().parents:
         parser.error('output must be outside source')
-    build(args.source.resolve(), args.out.resolve())
+    build(args.source.resolve(), args.out.resolve(), args.schema_version)

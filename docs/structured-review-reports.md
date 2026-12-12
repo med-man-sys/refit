@@ -4,6 +4,11 @@ The experimental dashboard-review workflow now has a Python exporter that builds
 an HTML report directly from the structured result of a completed reviewer tool
 call. It does not use a new parent-written summary as the final report.
 
+Version 2 stores each expected state once in its case and generates each finding's
+acceptance checks from the union of its affected case IDs and controls. The native
+ledger is not edited. Version 1 remains supported with its original explicit
+acceptance-list checks; old failed recordings are never converted or repaired.
+
 This addresses the concrete failures in the [native handoff trial](native-reviewer-trial.md):
 a wrong case count, dropped acceptance checks, and a false claim that the reviewer
 had not seen the draft. The exporter derives distinct confirmed case IDs, requires
@@ -24,7 +29,10 @@ The report always says the reviewer received the parent's delegation prompt.
   Source lines and JSON pointers must exist. Input and observed values are read
   directly from the hash-bound artifact, not copied from the model's summary.
 - A confirmed finding references mismatching cases and counterexamples/controls.
-  Acceptance checks must cover all of them and preserve the entire expected state.
+  In version 2 every distinct referenced case automatically receives an acceptance
+  check with its complete reviewed expected state. An explicit `acceptance` field
+  is rejected, preventing a second, potentially conflicting copy. Version 1 still
+  requires its explicit checks to cover every affected case and control.
   Rejected/unverified claims stay separate and never enter confirmed totals.
 - Counts use distinct case IDs even when findings overlap. JSON types stay distinct:
   `false` cannot substitute for numeric `0` in an acceptance result.
@@ -50,7 +58,7 @@ recording itself is trusted local input, not a signed proof of origin. A success
 Read event does not prove the reviewer understood every line or inspected the entire
 file. Supplied captures do not establish new browser execution or pixel comparison.
 
-Version 1 supports source-backed structured captured states. Screenshot-only or
+Both versions support source-backed structured captured states. Screenshot-only or
 missing-source cases remain unassessed instead of inventing JSON observations. Raw
 recordings can contain owner data and private model content: keep them private.
 Generated reports can still contain owner inputs and paths; share only when authorized.
@@ -66,8 +74,11 @@ across twelve listed implementation/case pairs, with a rejected claim kept separ
 python -m unittest discover -s tests -p test_verified_report.py -v
 python tests/build_verified_report_fixture.py --out /tmp/refit-structured-example
 python tests/browser_verified_report.py --out /tmp/refit-structured-browser-example
+python tests/browser_verified_report.py --out /tmp/refit-structured-browser-v1 --schema-version 1
 ```
 
+The constructed example defaults to version 2; `--schema-version 1` exercises the
+original format. These are labeled synthetic recordings, not edited model results.
 The browser command needs the repository's Playwright setup. It checks desktop
 1280×900 and phone 390×844, case counts, recorded reviewer identity, retained controls,
 no horizontal overflow, no JavaScript errors and no external requests. The lead
@@ -134,6 +145,63 @@ is not an invoice and excludes preparation, capture, export and lead review. The
 call used a $3 CLI estimate cap and 420-second timeout. It completed with no permission
 denials and unchanged input hashes. [Metrics](review-trials/structured-2026-12-12/metrics.json).
 
-The tool and its regression example are ready in the source prototype. Stable remains
-**1.4.0**, and no beta is published: a valid end-to-end native ledger remains pending.
-External tester outreach is still deferred. Public fixtures contain only made-up data.
+That version 1 result remains rejected. The version 2 follow-up below produces a
+valid scoped native report. Stable remains **1.4.0**, no beta is published, and
+external tester outreach is deferred. Public fixtures contain only made-up data.
+
+## Native version 2 regression — 2026-12-12
+
+One new isolated Claude session used a disposable `1.5.0-beta.7` installation and
+the known fictional acknowledgement fixture. It received the sources, contract and
+existing captures, without the oracle or previous conclusions. This tests a code
+and format change on a known problem; it is not an unseen-case reliability study
+or a prompt-only retry. The parent selected the skill naturally and delegated to
+the fresh read-only verifier, which received the parent's draft.
+
+The [exact returned version 2 ledger](review-trials/format-v2-2026-12-12/returned-ledger.json)
+passes validation without editing. Its nine listed expected states all match the
+predeclared oracle. Two source-supported findings affect exactly the three faulty
+Amber cases. The exporter generates seven acceptance checks for the first finding
+and four for the second, retaining all their referenced controls and complete
+expected states. This includes the critical and acknowledged-critical controls.
+Shared cases do not inflate the three-case defect total.
+
+The model did not list `birch.ringing`, `birch.unread` or `birch.clear`. They are
+passing cases in the twelve-case fixture, but this report makes a **nine-case**
+coverage claim. A valid scoped report is not proof that every supplied case was
+reviewed. The exporter cannot detect an omitted defect or infer an arbitrary
+contract's correct expected state; source/oracle review remains necessary.
+
+- [Generated report](review-trials/format-v2-2026-12-12/report.html)
+- [Assessment](review-trials/format-v2-2026-12-12/assessment.json) and [runtime metrics](review-trials/format-v2-2026-12-12/metrics.json)
+- [Sanitized runtime replay](review-trials/format-v2-2026-12-12/runtime-excerpt.jsonl) and [tested format](review-trials/format-v2-2026-12-12/tested-structured-format.md)
+
+The report replays the actual public tool events and JSON result, with private
+thinking, parent narrative and read contents excluded. Its recording hash identifies
+the sanitized excerpt; the original private-stream hash is retained in the excerpt's
+metadata. Neither is a signed attestation. The full original recording and its
+exported report remain in the private evidence archive, without credentials or
+account configuration.
+
+```sh
+python prototypes/honest-dashboard-review/scripts/verified_report.py \
+  --stream docs/review-trials/format-v2-2026-12-12/runtime-excerpt.jsonl \
+  --call-id toolu_012LWMahZ7J2eXSSsPDbr3Cu \
+  --root docs/review-trials/format-v2-2026-12-12/inputs \
+  --output /tmp/refit-native-v2-report.html
+python tests/browser_verified_report.py --native --out /tmp/refit-native-v2-browser
+```
+
+Desktop 1280×900 and phone 390×844 rendering checks cover counts, reviewer identity,
+critical controls, generated acceptance labels, no horizontal overflow, no JavaScript
+errors and no external requests. CI replays this report from archived package files;
+it does not call a model. Earlier version 1 rejection tests continue to pass.
+
+The native run completed in 326.38 seconds with unchanged input hashes and no
+permission denials. Claude Code 2.1.239 resolved to Sonnet 5, with a small Haiku
+helper in usage. The final cumulative CLI estimate was $0.5830356 under a $3 cap
+and 420-second timeout. This is a subscription-session estimate, not an invoice;
+preparation, export and lead review are excluded.
+
+The format integration gate is met. The skill remains experimental and source-only;
+stable stays 1.4.0 and tester outreach stays deferred.
