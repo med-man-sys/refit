@@ -22,12 +22,12 @@ The comments in `after/` name the run's upgrades (U00 to U03), its rulings and s
 Those files are not included. Version 1.3 adds a viewport meta tag and a single-column layout below 600px;
 the original run predates these small responsive improvements.
 
-Run the tests and the lint from this folder:
+After the virtual-environment setup in the main README, run from the repository root:
 
 ```bash
-node after/tests/test_logic.js
-python3 ../skills/refit/scripts/refit_shots.py "file://$PWD/before.html" --sizes 1366x768,960x960 --offline --out /tmp/refit-demo --name before
-python3 ../skills/refit/scripts/refit_shots.py "file://$PWD/after/index.html" --sizes 1366x768,960x960 --offline --out /tmp/refit-demo --name after --config after/tests/lint.json
+node demo/after/tests/test_logic.js
+.venv/bin/python refit-check "file://$PWD/demo/before.html" --driver playwright --offline --strict --out /tmp/refit-demo --name before
+.venv/bin/python refit-check "file://$PWD/demo/after/index.html" --driver playwright --offline --strict --out /tmp/refit-demo --name after
 ```
 
 What the lint reports on `before.html` at 960x960, and what changed in `after/`:
@@ -50,3 +50,23 @@ What the lint reports on `before.html` at 960x960, and what changed in `after/`:
 The lint cannot see the worst defect of `before.html`: zone B shows a green **OK** for a sensor that has never
 answered. The audit's "data truth" lens and `references/honesty.md` catch that kind. The after page shows "?" and
 "no reading", says that the sensor is offline, and that no good reading was recorded.
+
+## Replay the check
+
+The [release attachments](https://github.com/med-man-sys/refit/releases/tag/v1.3.0) include a short MP4 and
+`refit-walkthrough.html`, an interactive offline walkthrough. Download the HTML and open it in a browser:
+use the three step buttons or play the 36-second replay. Both show actual checks of the released fixtures.
+The corrections were prepared in advance; neither asset claims the CLI automatically repairs pages.
+
+To regenerate from the current repository (the generator was added after the 1.3.0 ZIP), use the environment
+above plus Node.js on PATH. Choose an output folder that does not already exist:
+
+```bash
+.venv/bin/python demo/walkthrough.py --out /tmp/refit-walkthrough
+```
+
+Add `--source /path/to/unpacked/refit-1.3.0` to check an unpacked release instead. The generator runs the
+public CLI against both fixtures, checks all six actual viewport and PNG dimensions, and runs the fixture's
+behaviour tests. It writes the HTML, screenshots, reports, raw logs and `evidence.json` with source hashes.
+The HTML embeds the screenshots and needs no network connection or model calls. The HTML and evidence JSON
+omit local paths; raw CLI logs and per-page JSON can contain paths, so review them before sharing.

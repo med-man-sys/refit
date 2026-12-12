@@ -26,4 +26,8 @@ jobs:
           python-version: '3.14'
       - run: python -m pip install playwright==1.66.0
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser_smoke.py
+      - name: Check packaged files and build the walkthrough
+        run: |
+          mkdir "$RUNNER_TEMP/refit-package"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/refit-package"
+          python demo/walkthrough.py --source "$RUNNER_TEMP/refit-package" --out "$RUNNER_TEMP/refit-walkthrough"

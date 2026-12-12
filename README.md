@@ -37,6 +37,12 @@ could not finish. Without `--strict`, inspect warnings too. Unsupported viewport
 Firefox may clamp narrow windows, so use Playwright for phone widths. Inspect the pictures even
 when lint passes: this is a heuristic, not an accessibility certification or a behaviour test.
 
+First time here? Follow the [ten-minute trial](docs/first-run.md), including expected output,
+where to find the screenshots, and a short feedback checklist.
+For a quick demonstration, [watch the recorded walkthrough](https://github.com/med-man-sys/refit/releases/download/v1.3.0/refit-walkthrough.mp4)
+or [download the interactive HTML](https://github.com/med-man-sys/refit/releases/download/v1.3.0/refit-walkthrough.html).
+It shows executed checks of the synthetic fixture and its prepared corrections; it is not an automatic-repair demo.
+
 In Claude Code, after installing the plugin below, ask:
 
 > Use Refit Check on this local page. Report findings only.
@@ -127,22 +133,22 @@ From a download instead (for example GitHub's "Download ZIP"): unzip it, then ad
 /plugin install refit@refit
 ```
 
+Use a fresh extraction for this local install, before creating `.venv`, so the plugin cache does not copy your
+Python environment along with the plugin.
+
 The core scripts need Python 3.9 or newer, bash and git. The pinned Playwright 1.66 browser setup needs
 Python 3.10 or newer. Local validation used Python 3.12 and 3.14. It was tested on Linux. macOS should work. Windows
 is untested, and the screenshot tool's browser lock uses a Unix-only module, so use WSL there. `run_role.py` needs the
 `claude` command (Claude Code) on your path, except for the by-hand form (`--engine person`).
 
-For the screenshot lint, install one of these:
+For screenshots, use the isolated Playwright setup in **Start with a quick check** above.
+The optional Selenium backend needs Selenium in the same virtual environment, plus Firefox and
+geckodriver on PATH; use Playwright for the default phone viewport.
+
+After that setup, try the deliberately broken fixture (expected exit code **1**):
 
 ```bash
-pip install playwright && python3 -m playwright install chromium
-# or: pip install selenium, plus Firefox and geckodriver on PATH
-```
-
-Try the lint on the demo:
-
-```bash
-python3 skills/refit/scripts/refit_shots.py "file://$PWD/demo/before.html" --sizes 1366x768,960x960 --offline --out /tmp/refit-demo
+.venv/bin/python refit-check "file://$PWD/demo/before.html" --driver playwright --offline --strict --out /tmp/refit-demo --name before
 ```
 
 ## Use

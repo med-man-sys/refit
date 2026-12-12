@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refit Check — recorded walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111914;color:#e6f2ea;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:30px 36px}header{display:flex;justify-content:space-between;align-items:start;gap:24px}
+h1{font-size:34px;margin:2px 0 6px;letter-spacing:-1px}h2{font-size:25px;line-height:1.25;margin:0 0 16px}
+p{margin:8px 0 18px}.eyebrow{color:#8ce4ae;font-size:13px;letter-spacing:2px;font-weight:700}.muted{color:#adc2b4}
+.label{border:1px solid #4a6955;border-radius:7px;padding:8px 12px;color:#c7dbce;font-size:13px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:28px;margin-top:22px}
+.window{border:1px solid #496052;border-radius:9px;overflow:hidden;background:#141a16}
+.bar{padding:9px 14px;background:#24342a;color:#d3e6d9;font-size:13px;display:flex;justify-content:space-between;gap:12px}
+.preview{height:405px;overflow:auto}.preview img{display:block;width:100%;height:auto}
+aside{padding:8px 0}.badge{display:inline-block;background:#322a1c;color:#f7d790;padding:5px 10px;border-radius:5px;font-weight:600;margin-bottom:14px}
+.pass{background:#1a3927;color:#96efb6}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d120f;border:1px solid #344b3c;padding:16px;border-radius:7px;color:#dcebe1;font:14px/1.65 ui-monospace,monospace;margin:16px 0}
+.results{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}.result{padding:7px 10px;border:1px solid #496052;border-radius:6px;font:13px ui-monospace,monospace}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}button{font:inherit;border:1px solid #607967;background:#24342a;color:#eef8f1;border-radius:6px;padding:9px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:#a6efbe;color:#102517;border-color:#a6efbe}button:focus-visible{outline:3px solid #e7c26a;outline-offset:3px}
+footer{margin-top:18px;color:#adc2b4;font-size:13px;max-width:1020px}a{color:#a6efbe}
+@media(max-width:760px){main{padding:20px}header{display:block}.label{display:inline-block}.layout{grid-template-columns:1fr}.preview{height:300px}h1{font-size:29px}}
+</style>
+<main>
+<header><div><div class="eyebrow">REFIT CHECK · RECORDED WALKTHROUGH</div><h1>Find it. Review it. Verify it.</h1>
+<p class="muted">Executed browser checks on a small, deliberately broken page.</p></div><span class="label">Synthetic fixture · fictional data</span></header>
+<div class="layout"><section aria-label="Recorded page screenshot"><div class="window"><div class="bar"><span id="screen-label"></span><span>960 × 960 · scroll to inspect</span></div>
+<div class="preview"><img id="screen" alt=""></div></div><pre id="command"></pre></section>
+<aside aria-live="polite"><span id="badge" class="badge"></span><h2 id="heading"></h2><p id="description"></p><pre id="detail"></pre><div id="results" class="results"></div></aside></div>
+<nav aria-label="Walkthrough steps"><button data-step="0">1 · Check</button><button data-step="1">2 · Review corrections</button><button data-step="2">3 · Verify</button><button id="replay">Play 36-second replay</button></nav>
+<footer>This replay compares prepared before/after fixtures. It does not depict an automatic repair or a new agent build.
+The screenshots and results come from executed checks. Passing lint does not prove data truth, accessibility or usability.
+The real dashboard design remains in the <a href="https://github.com/med-man-sys/refit">project README</a>.
+<div id="provenance"></div></footer>
+</main>
+<script>
+const data = /* WALKTHROUGH_DATA */;
+const steps = [
+ {name:'before',label:'Before · actual browser screenshot',badge:'Exit 1 · defects found',heading:'The checker catches visible defects.',
+ description:'Clipped text, overlap, low contrast and a page wider than the window appear in the measured results.',
+ detail:'Reported classes at 960 × 960:\n'+data.evidence.checks.before.viewports[1].hard.slice(0,6).join('\n')+'\n… '+data.evidence.checks.before.viewports[1].hard.length+' classes total',
+ command:'.venv/bin/python refit-check "file://$PWD/demo/before.html" --driver playwright --offline --strict --name before'},
+ {name:'after',label:'Prepared correction · actual browser screenshot',badge:'Human review + source changes',heading:'Correct the page, then test the decisions.',
+ description:'The prepared fix stacks cards on phones and replaces the misleading green OK with an explicit missing reading. Truthful state labels need review beyond visual lint.',
+ detail:'@media (max-width: 600px) {\n  main { grid-template-columns: 1fr; }\n}\n\nZone B: ? · no reading\nsensor offline',
+ command:'Prepared fixture: demo/after/index.html + logic.js\nFixture behaviour tests: node demo/after/tests/test_logic.js'},
+ {name:'after',label:'After · actual browser screenshot',badge:'Exit 0 · no strict lint failures',heading:'Verify all three viewports.',
+ description:'The same checker accepts the corrected fixture. Actual viewport sizes and PNG dimensions are verified; the fixture behaviour tests also passed.',
+ detail:'1366 × 768  · desktop\n 960 × 960  · square\n 390 × 844  · phone\n\nBehaviour tests: exit 0',
+ command:'.venv/bin/python refit-check "file://$PWD/demo/after/index.html" --driver playwright --offline --strict --name after'}
+];
+let timer=null;
+function showStep(index){
+ const s=steps[index]; document.documentElement.dataset.step=index;
+ for(const [id,value] of Object.entries({'screen-label':s.label,badge:s.badge,heading:s.heading,description:s.description,detail:s.detail,command:s.command}))document.getElementById(id).textContent=value;
+ const img=document.getElementById('screen');img.src='data:image/png;base64,'+data.images[s.name];img.alt=s.label+' of the synthetic greenhouse fixture';
+ document.querySelector('.preview').scrollTop=0;document.getElementById('badge').className='badge'+(index===2?' pass':'');
+ document.querySelectorAll('button[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===index)));
+ const results=document.getElementById('results');results.replaceChildren();
+ if(index!==1)for(const row of data.evidence.checks[s.name].viewports){const el=document.createElement('span');el.className='result';el.textContent=row.size+' · '+row.hard.length+' hard classes';results.append(el);}
+}
+function stop(){clearInterval(timer);timer=null;document.getElementById('replay').textContent='Play 36-second replay';}
+document.querySelectorAll('button[data-step]').forEach(b=>b.addEventListener('click',()=>{stop();showStep(Number(b.dataset.step));}));
+document.getElementById('replay').addEventListener('click',()=>{if(timer){stop();return;}let n=0;showStep(n);document.getElementById('replay').textContent='Pause replay';timer=setInterval(()=>{if(++n>=3){stop();return;}showStep(n);},12000);});
+document.getElementById('provenance').textContent='Refit '+data.evidence.version+' · checks recorded '+data.evidence.recorded_utc.slice(0,10)+' UTC · no model calls';
+showStep(0);
+</script>
+</html>

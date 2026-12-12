@@ -22,6 +22,21 @@ Ubuntu 26.04. The owner confirmed that the showcase images contain made-up data.
 
 ## Follow-on candidates
 
+### First-run follow-up — 2026-12-12
+
+- [x] Download the public release and verify its checksum.
+- [x] Check fresh Python/browser installs and isolated local/GitHub plugin installs.
+- [x] Record actual fixture failures, passes and matching screenshot dimensions.
+- [x] Add consistent setup instructions, a ten-minute trial and a first-run feedback template.
+- [x] Build and inspect an offline walkthrough from executed checks.
+- [x] Publish the walkthrough video/HTML with evidence and checksums.
+- [x] Add hosted checks against archived package files; latest result is on the Actions page.
+- [ ] Collect feedback from 3–5 external testers; no external feedback collected yet.
+
+Detailed evidence and limits: [first-run validation](docs/first-run-validation.md).
+
+### Later candidates
+
 - [ ] Gather feedback on Refit Check before splitting it into a separate repository/package.
 - [ ] Extract configurable GPU broker settings and test concurrency/streaming/failure recovery before a separate release.
 - [ ] Consider an Honest Dashboard Review companion using existing truth-state rules and concrete fixtures.
