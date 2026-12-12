@@ -1,5 +1,19 @@
 # Refit release work
 
+## 2026-12-12 — claim-verification workflow
+
+- [x] Replace the final reminder with an evidence ledger and explicit supported/narrow/reject/unverified dispositions.
+- [x] Add new aggregate fixtures and a predeclared oracle covering precedence, row order, unread counts and empty all-clear.
+- [x] Capture two pages / ten cases; correct implementation passes seven contract checks, flawed version fails five and preserves two.
+- [x] Run a natural Claude draft and a separate fresh-session verifier with unchanged raw inputs and draft.
+- [x] Challenge the verifier with five constructed claims; verify all five dispositions against the withheld oracle.
+- [x] Record the genuine draft citation correction and the verifier's remaining provenance/pixel-comparison wording limits.
+- [x] Publish lead-adjudicated accepted findings, both original reports, fictional captures and sanitized metrics.
+- [ ] Verify native reviewer handoff and accurate verification metadata before installed-skill promotion.
+
+[Trial, findings and limits](docs/claim-verification-trial.md). The pass succeeded under lead coordination;
+it was not an autonomous full workflow or external tester study. No beta was published. Outreach remains deferred.
+
 ## 2026-12-12 — Claude Code discovery and transition trial
 
 - [x] Install a candidate in two disposable configurations and verify natural skill selection.
@@ -9,7 +23,7 @@
 - [x] Refine the prototype's final evidence check and perform a fresh repeat; record remaining failures instead of claiming the instruction fixed them.
 - [x] Add a 91-second counterexample that disproves the overgeneralized title in both reports.
 - [x] Publish fictional evidence and sanitized metrics; retain the source-only prototype and existing installed plugin.
-- [ ] Resolve recurring report overstatements and incomplete acceptance tests before installed-skill promotion; verify on new held-out evidence.
+- [x] Test a separate verification pass on new evidence; it corrects constructed overstatements and bad acceptance tests. Native handoff and verification metadata remain open above.
 
 [Trial and decision](docs/claude-dashboard-review-trial.md). The disposable beta was not published.
 External tester outreach remains deferred. Model detection success and deterministic fixture checks

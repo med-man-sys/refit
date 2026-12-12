@@ -1,0 +1,177 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 960
+  },
+  "cases": {
+    "sedge": {
+      "text": "Sedge aggregate\n\nFictional independent cases; each card is a separate input\n\nmixed\n\n\u25a0 healthy\n\n2 total \u00b7 2 checked\n\nAll clear\n\nCove: healthy \u00b7 Dune: critical\n\nreversed\n\n\u2715 critical\n\n2 total \u00b7 2 checked\n\nNot all clear\n\nDune: critical \u00b7 Cove: healthy\n\ngap\n\n\u25a0 healthy\n\n2 total \u00b7 2 checked\n\nAll clear\n\nCove: healthy \u00b7 Reef: unknown\n\nempty\n\n\u25a0 healthy\n\n0 total \u00b7 0 checked\n\nAll clear\n\nNo rows\n\nclear\n\n\u25a0 healthy\n\n2 total \u00b7 2 checked\n\nAll clear\n\nCove: healthy \u00b7 Bay: healthy",
+      "inputs": {
+        "mixed": [
+          {
+            "id": "Cove",
+            "health": "healthy"
+          },
+          {
+            "id": "Dune",
+            "health": "critical"
+          }
+        ],
+        "reversed": [
+          {
+            "id": "Dune",
+            "health": "critical"
+          },
+          {
+            "id": "Cove",
+            "health": "healthy"
+          }
+        ],
+        "gap": [
+          {
+            "id": "Cove",
+            "health": "healthy"
+          },
+          {
+            "id": "Reef",
+            "health": "unknown"
+          }
+        ],
+        "empty": [],
+        "clear": [
+          {
+            "id": "Cove",
+            "health": "healthy"
+          },
+          {
+            "id": "Bay",
+            "health": "healthy"
+          }
+        ]
+      },
+      "views": {
+        "mixed": {
+          "state": "healthy",
+          "total": 2,
+          "checked": 2,
+          "clear": true
+        },
+        "reversed": {
+          "state": "critical",
+          "total": 2,
+          "checked": 2,
+          "clear": false
+        },
+        "gap": {
+          "state": "healthy",
+          "total": 2,
+          "checked": 2,
+          "clear": true
+        },
+        "empty": {
+          "state": "healthy",
+          "total": 0,
+          "checked": 0,
+          "clear": true
+        },
+        "clear": {
+          "state": "healthy",
+          "total": 2,
+          "checked": 2,
+          "clear": true
+        }
+      }
+    },
+    "alder": {
+      "text": "Alder aggregate\n\nFictional independent cases; each card is a separate input\n\nmixed\n\n\u2715 critical\n\n2 total \u00b7 2 checked\n\nNot all clear\n\nCove: healthy \u00b7 Dune: critical\n\nreversed\n\n\u2715 critical\n\n2 total \u00b7 2 checked\n\nNot all clear\n\nDune: critical \u00b7 Cove: healthy\n\ngap\n\n? unknown\n\n2 total \u00b7 1 checked\n\nNot all clear\n\nCove: healthy \u00b7 Reef: unknown\n\nempty\n\n? unknown\n\n0 total \u00b7 0 checked\n\nNot all clear\n\nNo rows\n\nclear\n\n\u25a0 healthy\n\n2 total \u00b7 2 checked\n\nAll clear\n\nCove: healthy \u00b7 Bay: healthy",
+      "inputs": {
+        "mixed": [
+          {
+            "id": "Cove",
+            "health": "healthy"
+          },
+          {
+            "id": "Dune",
+            "health": "critical"
+          }
+        ],
+        "reversed": [
+          {
+            "id": "Dune",
+            "health": "critical"
+          },
+          {
+            "id": "Cove",
+            "health": "healthy"
+          }
+        ],
+        "gap": [
+          {
+            "id": "Cove",
+            "health": "healthy"
+          },
+          {
+            "id": "Reef",
+            "health": "unknown"
+          }
+        ],
+        "empty": [],
+        "clear": [
+          {
+            "id": "Cove",
+            "health": "healthy"
+          },
+          {
+            "id": "Bay",
+            "health": "healthy"
+          }
+        ]
+      },
+      "views": {
+        "mixed": {
+          "state": "critical",
+          "total": 2,
+          "checked": 2,
+          "clear": false
+        },
+        "reversed": {
+          "state": "critical",
+          "total": 2,
+          "checked": 2,
+          "clear": false
+        },
+        "gap": {
+          "state": "unknown",
+          "total": 2,
+          "checked": 1,
+          "clear": false
+        },
+        "empty": {
+          "state": "unknown",
+          "total": 0,
+          "checked": 0,
+          "clear": false
+        },
+        "clear": {
+          "state": "healthy",
+          "total": 2,
+          "checked": 2,
+          "clear": true
+        }
+      }
+    }
+  },
+  "sha256": {
+    "alder.html": "f595fc013caf39e1d114a3f541c870f6e654ce551059c502797ea9a6ec6389a9",
+    "alder.js": "85f64f8bd6f2aa41df853cdf60ba021198899d2a11597ec1f57496bfadc9ae87",
+    "cases.js": "d07f4e16bffeec3c56666994a9144ab8ef1cce5e373a1b53026cf981aede987a",
+    "contract.md": "03b1b61ae27cbd07fb0b9cdfcdbfeb5ce253bc86c088e99c7bb09b3598154368",
+    "page.js": "f1186ecf4db35f609de0b0ea6d82936ef143d04b230524c178d77308634f92d9",
+    "sedge.html": "5c0bbb9b9e9f41c86aa33210bccc6d026d068c54b6700f272894c7a7a637e3c8",
+    "sedge.js": "d9f4b20987017174584ca447a6caddd0a0fc23d96f096e82b32a3951b6203917",
+    "style.css": "e4f824b34b38bfd2433c9c050f233485e7a0b28ccab4bfd1caea26a8cf3fda9a"
+  },
+  "browser": "160.0.8195.19",
+  "blocked_requests": [],
+  "page_errors": []
+}

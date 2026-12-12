@@ -1,0 +1,37 @@
+{
+  "engine": "claude-sonnet-5",
+  "claude_code_version": "2.1.239",
+  "wall_seconds": 112.95,
+  "cli_cost_estimate_usd": 0.2217902,
+  "exit_code": 0,
+  "input_files_unchanged": true,
+  "permission_denials": [],
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill"
+  ],
+  "skill_invocations": [
+    {
+      "skill": "refit:honest-dashboard-review",
+      "args": "Review whether dashboard aggregate health claims and checked counts can be trusted. Sources (fictional contract and browser captures) are in ./capture. Limit inspection to ./capture plus installed plugin instructions/references. Report findings only \u2014 no fixes, no services, no external contact."
+    }
+  ],
+  "read_paths": [
+    "candidate/skills/honest-dashboard-review/references/claim-verification.md",
+    "work/capture",
+    "candidate/skills/refit/references/honesty.md",
+    "work/capture/inputs/contract.md",
+    "work/capture/inputs/cases.js",
+    "work/capture/inputs/page.js",
+    "work/capture/inputs/sedge.js",
+    "work/capture/inputs/alder.js",
+    "work/capture/inputs/sedge.html",
+    "work/capture/inputs/alder.html",
+    "work/capture/evidence.json",
+    "work/capture/inputs/style.css",
+    "work/capture/sedge.png",
+    "work/capture/alder.png"
+  ]
+}

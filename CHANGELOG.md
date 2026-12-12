@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an evidence ledger and separate claim-verification pass to the dashboard-review prototype. A new supervised trial correctly handles five constructed challenge claims; native handoff and verification metadata remain open.
+- Add aggregate/order/count fixtures, package the verification reference in review captures, and preserve draft/verifier/final-adjudication evidence.
 - Add fictional broken/corrected form, dialog and status examples with explicit visual-versus-behavior coverage.
 - Check their behavior at three viewport sizes, exercise state-contract edge cases, and run the suite on archived package files in CI.
 - Add the experimental Honest Dashboard Review prototype outside the installed skills directory.

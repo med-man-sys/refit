@@ -20,14 +20,14 @@ def main():
     fixture = root / 'tests/fixtures/dashboard_review'
     shutil.copytree(fixture, out / 'inputs', ignore=shutil.ignore_patterns('willow.html'))
     # Preserve the exact skill and relative reference layout without exposing old demo answers.
-    for relative in ('prototypes/honest-dashboard-review/SKILL.md', 'skills/refit/references/honesty.md'):
+    for relative in ('prototypes/honest-dashboard-review/SKILL.md', 'skills/refit/references/honesty.md', 'prototypes/honest-dashboard-review/references/claim-verification.md'):
         target = out / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / relative, target)
     evidence = {'viewport': {'width': 960, 'height': 960}, 'cases': {}, 'sha256': {}}
     for path in sorted(fixture.iterdir()):
         evidence['sha256'][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    for relative in ('prototypes/honest-dashboard-review/SKILL.md', 'skills/refit/references/honesty.md', 'tests/capture_review_trials.py'):
+    for relative in ('prototypes/honest-dashboard-review/SKILL.md', 'skills/refit/references/honesty.md', 'tests/capture_review_trials.py', 'prototypes/honest-dashboard-review/references/claim-verification.md'):
         evidence['sha256'][relative] = hashlib.sha256((root / relative).read_bytes()).hexdigest()
     lock_path = Path.home() / '.cache/refit/browser.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)

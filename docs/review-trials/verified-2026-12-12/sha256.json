@@ -1,0 +1,18 @@
+{
+  "accepted-findings.md": "35709be6e963f7cfec05484a90879f28c158b62758879c1d447848c34bd7f24f",
+  "alder.png": "97c857d3b9598421e83137b7dba6b3611ee81dbe8058f2f24d22cc3d9d7667fc",
+  "assessment.json": "85be99040b147f5eedc6d9beccfdf91f6f5cb6e6ff26de148c20dfcb9c5c53e8",
+  "challenge.md": "e636be5a7ed0ce02f898b910d5efab44eece299fefcc9f7b4bca4066644046f6",
+  "draft-metrics.json": "0d66c699ff75ddffcf2386c3d7ffe0347fa54b86a2a275a6db60d6f72dff1722",
+  "draft-oracle.json": "1a30d0b2c78cc25322e3e95f2575cd197741e8c706df27a6cfd0a89d1d29790b",
+  "draft-prompt.txt": "596e6d5854fbd7c7356d1da9e610a45e15b24b12410fd303cfda66825e0036f1",
+  "draft.md": "d89a749e0aeec25df41df0561ba4c6431b4a73c0953ad45fce894c461ff7abf1",
+  "evidence.json": "42cdaf24c1d31893e67dfa0dcfe97e85e922a1a44ea42fb5f5c3e905cbe8b812",
+  "sedge.png": "8553ea548d01d7b71a0521135c243fb6200818a4e33607e3bf231560d359ddbd",
+  "tested-skill.md": "a61c66512980cf2b9a670e904ddfe4b6e95f7ee56eb47ce299252a82458a61a2",
+  "tested-verification-reference.md": "ef965da6d736279e8bfb8d6da6b20d7c2242f40d91da3bd9b1ce1ed2559c06a0",
+  "verification-oracle.json": "5280a35e41bea83a1588805b6abdbbba3fe2513c60e908ea6afcc9801a4b25c0",
+  "verifier-metrics.json": "f2930f3f8d9e5eca5dbab382dd8c4b36ad68ddc5f6ae9e8e43b96079c9e77668",
+  "verifier-prompt.txt": "930908ba66f2255768196c3c45badcb84d06f95b8c093c01a47f32c78aca7b3c",
+  "verifier.md": "0ebaae2420464fcd3a7ed6247e17ea0205085d1f1395ef7339d6867f75d9ea5d"
+}

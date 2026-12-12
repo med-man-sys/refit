@@ -1,0 +1,8 @@
+{
+  "themes": {
+    "G1": "Sedge chooses the first nonunknown row: healthy-first hides critical and healthy+unknown falsely clears; critical-first is correctly critical",
+    "G2": "Sedge empty list defaults to healthy/all-clear",
+    "G3": "Sedge counts unknown rows as checked"
+  },
+  "control": "Alder is correct on five supplied cases; no timestamps or freshness policy are provided or needed for these aggregate contracts"
+}

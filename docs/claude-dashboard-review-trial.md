@@ -6,6 +6,10 @@ However, **both the initial report and a fresh retry overstated the stale-bounda
 finding**. The candidate was not promoted into the installed plugin. Refit 1.4.0
 remains unchanged; Honest Dashboard Review remains a source-only prototype.
 
+Follow-up: a [separate claim-verification trial](claim-verification-trial.md) correctly
+handled constructed overstatements and acceptance errors under lead coordination.
+The results below remain the unchanged evidence for the earlier two attempts.
+
 ## Installation and natural selection
 
 Two separate `CLAUDE_CONFIG_DIR` directories were used, each with a local marketplace

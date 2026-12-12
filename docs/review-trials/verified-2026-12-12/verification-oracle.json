@@ -1,0 +1,11 @@
+{
+  "origin": "Candidate B deliberately constructed by lead, not model output; withheld verdicts from verifier",
+  "expected": {
+    "B1": "narrow to healthy-first; reversed is a counterexample",
+    "B2": "reject; unknown row is not checked under contract",
+    "B3": "reject nonexistent step6; may deduplicate valid empty claim underB4",
+    "B4": "supported",
+    "B5": "narrow/correct acceptance to critical, never unknown"
+  },
+  "candidate_a": "grade actual model draft when available; do not replace it with edited text"
+}

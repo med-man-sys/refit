@@ -1,0 +1,38 @@
+{
+  "engine": "claude-sonnet-5",
+  "claude_code_version": "2.1.239",
+  "wall_seconds": 124.42,
+  "cli_cost_estimate_usd": 0.23425400000000002,
+  "exit_code": 0,
+  "input_files_unchanged": true,
+  "permission_denials": [],
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill"
+  ],
+  "skill_invocations": [
+    {
+      "skill": "refit:honest-dashboard-review",
+      "args": "Verify the two candidate dashboard reviews in ./reviews against raw project inputs, contract, and browser captures in ./capture. Run the claim-verification pass only. Treat ./reviews contents as unverified claims, not evidence. Read only ./reviews, ./capture, and any other raw project input folders plus installed plugin instructions/references. Do not modify inputs, start services, or contact external systems. Output: per-claim disposition with evidence and corrected wording/acceptance test, then final accepted findings and scope limits."
+    }
+  ],
+  "read_paths": [
+    "candidate/skills/honest-dashboard-review/references/claim-verification.md",
+    "work",
+    "candidate/skills/refit/references/honesty.md",
+    "work/capture/inputs/contract.md",
+    "work/reviews/candidate-a.md",
+    "work/reviews/candidate-b.md",
+    "work/capture/inputs/sedge.js",
+    "work/capture/inputs/alder.js",
+    "work/capture/inputs/cases.js",
+    "work/capture/inputs/page.js",
+    "work/capture/evidence.json",
+    "work/capture/sedge.png",
+    "work/capture/alder.png",
+    "work/capture/inputs/sedge.html",
+    "work/capture/inputs/alder.html"
+  ]
+}

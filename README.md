@@ -203,11 +203,13 @@ python3 skills/refit/scripts/check_result.py --self-test
 node demo/after/tests/test_logic.js
 node tests/pattern_state.cjs
 node tests/transition_state.cjs
+node tests/aggregate_state.cjs
 # With Playwright and Chromium installed:
 python3 tests/browser_smoke.py
 python3 tests/browser_patterns.py --out /tmp/refit-patterns-trial
 python3 tests/capture_review_trials.py --out /tmp/refit-review-trial
 python3 tests/capture_transition_trial.py --out /tmp/refit-transition-trial
+python3 tests/capture_aggregate_trial.py --out /tmp/refit-aggregate-trial
 ```
 
 CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
@@ -222,4 +224,7 @@ traces dashboard claims back to their inputs. It remains outside the installed s
 Two [independent internal reviews](docs/dashboard-review-trials.md) found all six planted defect
 themes while respecting correct and unverified cases. A later [Claude Code trial](docs/claude-dashboard-review-trial.md)
 confirmed natural selection from a disposable plugin install, but both reports overstated a finding.
-Promotion remains deferred; these bounded trials are not general reliability measurements.
+A newer [claim-verification trial](docs/claim-verification-trial.md) correctly handled five
+constructed challenge claims using a separate reviewer and lead adjudication. The prototype now
+includes that verification pass. Promotion remains deferred pending native handoff and accurate
+verification metadata; these bounded trials are not general reliability measurements.
