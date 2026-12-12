@@ -1,8 +1,15 @@
-# Demo: a small dashboard before and after
+# Synthetic test fixture: greenhouse monitor
 
 `before.html` is a made-up greenhouse monitor with the kinds of defect Refit finds on real dashboards. `after/` is the
 same page after a lite Refit run: three auditors, a sceptic pass, and three upgrades built and installed one at a time
 (U01 to U03, after U00 set up the gate).
+
+This is a small made-up example for testing the checker, **not the real dashboard design**.
+The real project's screenshots remain in the main README.
+
+| Deliberately broken fixture | Corrected fixture |
+| --- | --- |
+| ![Synthetic greenhouse fixture with overlapping labels and a falsely reassuring sensor status](screenshots/before.png) | ![Corrected synthetic fixture with explicit missing data and readable status labels](screenshots/after.png) |
 
 - `after/index.html`: the page. It shows a fixed snapshot of made-up data, and says so.
 - `after/logic.js`: every decision the page draws (states, words, ages), kept out of the page so that it can be tested.

@@ -6,12 +6,23 @@ then builds the upgrades you approve **one at a time**. Each one goes through an
 reviewer, a fixer, and a test gate that Claude runs and checks itself before anything reaches your live copy. Every
 role can also be done by hand. Other-model and local-model execution is experimental (see the limits below).
 
+It was developed on a real project: a dashboard of about 2,000 lines that went through a 57-finding audit and was then
+upgraded one step at a time this way. The pictures below show that dashboard after 16 of its 17 planned upgrades. The
+layout and behaviour are the real ones; the names, places, numbers and links on them have been changed to made-up
+values.
+
+![The dashboard's main deck: a triage plate listing one production container down and one failed nightly job, with a link to the panel for each; system gauges, history traces, weather, local services with their probe results, nightly jobs and a production watch.](docs/dashboard-console.png)
+
+![The operations deck: shell macros that copy on click, top processes by CPU and GPU memory, network link, a journal digest grouped by unit, and the machine's working rules.](docs/dashboard-ops.png)
+
 ## Start with a quick check
 
 Refit includes **Refit Check**, a focused CLI and skill. It takes screenshots, runs visual lint,
 and leaves your source alone. No model calls are made by the CLI.
 
-After downloading or cloning this repository, from its root with Python 3.10 or newer:
+The command below checks the **synthetic greenhouse test fixture**, not the real dashboard pictured above.
+See the [test-demo comparison](demo/README.md) for its deliberately broken and corrected states.
+After downloading or cloning this repository, run it from the root with Python 3.10 or newer:
 
 ```bash
 python3 -m venv .venv
@@ -40,23 +51,6 @@ Then choose the next step:
 
 See [scope and cost boundaries](skills/refit/references/quick-start.md).
 The full workflow below is for changes that justify the review effort.
-
-The bundled synthetic demo shows the difference. The inspection CLI finds problems; implementing
-changes is a separate Refit step. Version 1.3 also improves the after-demo's phone layout.
-
-| Before | After |
-| --- | --- |
-| ![Before: an offline sensor labelled OK, overlapping text and a clipped event log](docs/demo-before.png) | ![After: an explicit unknown sensor state, readable pump status and a wrapped event list](docs/demo-after.png) |
-
-
-It was developed on a real project: a dashboard of about 2,000 lines that went through a 57-finding audit and was then
-upgraded one step at a time this way. The pictures below show that dashboard after 16 of its 17 planned upgrades. The
-layout and behaviour are the real ones; the names, places, numbers and links on them have been changed to made-up
-values.
-
-![The dashboard's main deck: a triage plate listing one production container down and one failed nightly job, with a link to the panel for each; system gauges, history traces, weather, local services with their probe results, nightly jobs and a production watch.](docs/dashboard-console.png)
-
-![The operations deck: shell macros that copy on click, top processes by CPU and GPU memory, network link, a journal digest grouped by unit, and the machine's working rules.](docs/dashboard-ops.png)
 
 ## What you get
 

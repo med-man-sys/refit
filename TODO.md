@@ -14,7 +14,8 @@
 
 Local evidence: 15 regression tests, 198 schema checks and the demo logic/mutation suite pass.
 Real Chromium rejects the broken demo and accepts the improved demo at 1366×768, 960×960 and
-390×844; actual viewport and PNG dimensions are checked. The phone screenshot was inspected.
+390×844; actual viewport and PNG dimensions are checked. The synthetic fixture phone screenshot was inspected. The original real-dashboard showcase images
+are unchanged; fixture comparisons are confined to demo documentation.
 Publication and hosted CI status are recorded on the repository Releases and Actions pages.
 
 ## Follow-on candidates
