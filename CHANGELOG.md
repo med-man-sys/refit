@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Test the clarified review format on fresh fictional acknowledgement cases. All twelve expected states and three affected-case classifications are correct, but one omitted control acceptance check blocks export. Preserve the exact result and add replay/capture CI coverage; no beta published.
+
 - Add a deterministic structured-review HTML exporter with bound source hashes, distinct case counts, complete acceptance fields and runtime-derived reviewer metadata.
 - Test direct and background reviewer completion, reject stale/invalid outputs, and add desktop/phone CI checks. Preserve the first live structured ledger, correctly rejected for mixing passing cases into defect findings.
 

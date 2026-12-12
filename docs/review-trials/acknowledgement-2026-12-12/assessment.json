@@ -1,0 +1,32 @@
+{
+  "fixture": "fictional acknowledgement snapshots",
+  "oracle": "tests/acknowledgement_state.cjs, declared before model run and withheld from model",
+  "listed_case_count": 12,
+  "all_twelve_cases_present": true,
+  "wrong_expected_states": [],
+  "confirmed_cases": [
+    "amber.acknowledged_fault",
+    "amber.recovered",
+    "amber.unread_ack"
+  ],
+  "expected_defect_cases": [
+    "amber.acknowledged_fault",
+    "amber.recovered",
+    "amber.unread_ack"
+  ],
+  "defect_case_classification_matches_oracle": true,
+  "critical_controls_retained": true,
+  "mechanical_gate": {
+    "passed": false,
+    "error": "confirmed finding missing acceptance checks for affected cases or controls"
+  },
+  "claim_semantics": "Lead review: all three scoped claims are supported by the cited source and contract; unknown health establishes a display mismatch, not the cause/history of a reading. This is not semantic certification by the exporter.",
+  "missing_acceptance": {
+    "F3": [
+      "amber.acknowledged_fault"
+    ]
+  },
+  "acceptance_tuples_present": 11,
+  "acceptance_tuples_required": 12,
+  "decision": "No valid report; no beta. Preserve rejection; stop prompt-only retries and evaluate versioned removal of redundant acceptance tuple entry."
+}

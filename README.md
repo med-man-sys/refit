@@ -237,4 +237,7 @@ These bounded trials are not general reliability measurements.
 The [structured report exporter](docs/structured-review-reports.md) now derives counts and reviewer
 metadata from bound evidence and recorded tool events. It requires complete acceptance checks and
 rejects contradictory case classifications. The constructed regression example renders correctly;
-the first live structured ledger was correctly rejected. This remains a source-only experiment.
+the first live structured ledger was correctly rejected. A fresh
+[acknowledgement trial](docs/acknowledgement-review-trial.md) finds every planted defect and
+gets all twelve expected states right, but still omits one control acceptance check;
+the unchanged gate blocks export. This remains a source-only experiment.

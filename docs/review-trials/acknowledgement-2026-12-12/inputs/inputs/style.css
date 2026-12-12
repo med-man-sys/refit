@@ -1,0 +1,7 @@
+:root { color-scheme: dark; font: 17px/1.5 system-ui, sans-serif; color: #edf0ef; background: #15201e; }
+body { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+#cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+section { border: 2px solid; border-radius: 8px; padding: 16px; }
+.healthy { border-color: #8de8ad; } .stale { border-color: #eac66b; }
+.critical { border-color: #f79b9b; } .unknown { border-color: #c2c8cb; }
+h1 { font-size: 1.7rem; } h2 { margin: 0; font-size: 1.2rem; }

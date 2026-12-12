@@ -202,6 +202,23 @@ class VerifiedReportTests(unittest.TestCase):
         self.assertIn('&lt;script&gt;', page)
         self.assertIn("default-src 'none'", page)
 
+    def test_native_acknowledgement_result_requires_each_control_acceptance(self):
+        trial = ROOT / 'docs/review-trials/acknowledgement-2026-12-12'
+        stream = trial / 'runtime-excerpt.jsonl'
+        call_id = 'toolu_013aaRNU91Xp7T9VbiKHseVD'
+        ledger, runtime = recording(stream, call_id)
+        self.assertEqual(runtime['reviewer_id'], 'a17cb6ae0fa7859d1')
+        self.assertEqual(len(ledger['cases']), 12)
+        missing = {finding['id']: sorted(
+            (set(finding['case_ids']) | set(finding['counterexamples'])) -
+            {check['case_id'] for check in finding['acceptance']})
+            for finding in ledger['findings']}
+        self.assertEqual(missing, {'F1': [], 'F2': [], 'F3': ['amber.acknowledged_fault']})
+        self.output.write_text('STALE_SUCCESS')
+        with self.assertRaisesRegex(InvalidReport, 'missing acceptance checks for affected cases or controls'):
+            write_report(stream, call_id, trial / 'inputs', self.output)
+        self.assertFalse(self.output.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

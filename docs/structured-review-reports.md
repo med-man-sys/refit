@@ -105,8 +105,11 @@ This is a successful rejection by the new validation gate, not a successful vali
 native report. The [assessment](review-trials/structured-2026-12-12/assessment.json)
 preserves both the improved acceptance coverage and the remaining classification
 failure. A small format clarification now explicitly separates passing controls and
-positive case matches from affected defects; that clarification has not received a
-new model trial and is not claimed as a behavioral fix.
+positive case matches from affected defects. A subsequent
+[fresh acknowledgement trial](acknowledgement-review-trial.md) uses the clarification
+and gets case classifications right, but omits one per-finding control acceptance
+check. The unchanged gate rejects that result too; the clarification does not
+establish a reliable end-to-end workflow.
 
 The [public runtime excerpt](review-trials/structured-2026-12-12/runtime-excerpt.jsonl)
 contains the actual call, child JSON, matched read/completion events and the original

@@ -1,5 +1,18 @@
 # Refit release work
 
+## 2026-12-12 — fresh acknowledgement review trial
+
+- [x] Add fictional incident/acknowledgement fixtures and declare the oracle before model review.
+- [x] Verify three expected Amber failures and six Birch passes; capture all twelve states in Chromium.
+- [x] Run one isolated native review with the clarified format and unchanged exporter.
+- [x] Confirm all expected states and affected-case classifications; reject one omitted control acceptance check.
+- [x] Preserve the unedited ledger, sanitized replay, private raw evidence and regression for the rejection.
+- [x] Keep stable 1.4.0, the source-only prototype and deferred tester outreach unchanged.
+- [ ] Evaluate a versioned format that derives acceptance displays from validated case references; stop prompt-only retries.
+
+[Evidence and decision](docs/acknowledgement-review-trial.md). No valid native report or beta resulted.
+The model detected the defects correctly; per-finding acceptance completeness still fails.
+
 ## 2026-12-12 — structured report exporter
 
 - [x] Build an HTML exporter from the actual completed reviewer JSON, bound artifact hashes and runtime events.
@@ -9,7 +22,7 @@
 - [x] Run one live structured integration trial; support its observed background completion without rerunning the model.
 - [x] Confirm all twelve expected states and acceptance coverage improved; reject its passing-control/positive-claim classification error.
 - [x] Preserve the unmodified returned ledger and a sanitized runtime replay; do not substitute a lead-edited successful report.
-- [ ] Obtain a valid end-to-end native ledger before beta promotion. The tested gate now rejects the observed invalid ledger.
+- [ ] Obtain a valid end-to-end native ledger before beta promotion. The fresh acknowledgement trial above also fails the unchanged gate.
 
 [Exporter, checks and live result](docs/structured-review-reports.md). The source component is implemented;
 the live model result was correctly rejected. No beta published, stable remains 1.4.0, outreach stays deferred.
