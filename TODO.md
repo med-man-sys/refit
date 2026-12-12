@@ -17,6 +17,8 @@ Real Chromium rejects the broken demo and accepts the improved demo at 1366×768
 390×844; actual viewport and PNG dimensions are checked. The synthetic fixture phone screenshot was inspected. The original real-dashboard showcase images
 are unchanged; fixture comparisons are confined to demo documentation.
 Publication and hosted CI status are recorded on the repository Releases and Actions pages.
+The core CI runner is pinned to Ubuntu 24.04 because Python 3.9 is unavailable on
+Ubuntu 26.04. The owner confirmed that the showcase images contain made-up data.
 
 ## Follow-on candidates
 
