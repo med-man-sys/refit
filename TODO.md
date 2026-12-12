@@ -1,5 +1,9 @@
 # Refit release work
 
+## 2026-12-12 — neutral showcase pictures
+
+- [x] Owner approved replacing both showcase pictures with the neutral mockup: made-up place at 00.000°N 00.000°E, UTC, drawn background scene, demo names; 128 colours, each below 256 KiB.
+
 ## 2026-12-12 — outreach readiness
 
 The owner has lifted the outreach hold. Invitations, posts and directory submissions

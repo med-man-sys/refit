@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Replace the two README showcase pictures with the fully neutral mockup (made-up place, UTC, drawn background) and reduce each below 256 KiB.
+
 ## 1.4.1 — 2026-12-12
 
 - Give a clear installation command when Refit Check is installed without its required sibling skill, rather than a Python traceback. Add isolated single/paired-install regression coverage.

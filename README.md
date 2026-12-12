@@ -30,7 +30,7 @@ Follow the [first-run guide](docs/first-run.md) to check the fictional fixture, 
 local HTML report and see the difference between a page defect and a harness failure.
 
 The showcase above is the real dashboard layout used while developing Refit, with
-names, places, values and links replaced by made-up information. It is separate from
+names, places, values, links and the background scene replaced by made-up ones. It is separate from
 the synthetic greenhouse fixture used in the quick check below.
 [View the operations deck](docs/dashboard-ops.png). The dashboard received 16 of 17 planned upgrades.
 
