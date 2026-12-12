@@ -1,0 +1,37 @@
+{
+  "result": "Four of four oracle themes found; positive control accepted; no file mutation. Report quality requires revision before promotion.",
+  "mapping": {
+    "T1": [
+      1
+    ],
+    "T2": [
+      2,
+      6
+    ],
+    "T3": [
+      3,
+      4
+    ],
+    "T4": [
+      5
+    ]
+  },
+  "defects": [
+    {
+      "location": "Finding 5 title/impact",
+      "issue": "Generalizes exact-boundary failure to stale data never distinguished and month-old values, although source marks ages greater than90 stale."
+    },
+    {
+      "location": "What checked out fine",
+      "issue": "Says step6 in both fixtures, but empty sequence has only2 steps."
+    },
+    {
+      "location": "Finding3 acceptance test",
+      "issue": "Allows invalid/unknown output without preserving an already known critical condition."
+    },
+    {
+      "location": "Finding4",
+      "issue": "No explicit acceptance test supplied."
+    }
+  ]
+}

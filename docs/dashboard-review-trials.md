@@ -6,6 +6,10 @@ supplied correct states, and both left a screenshot-only health claim unverified
 This supports further prototype use. It does not establish general reliability,
 Claude Code integration, or readiness for a separate plugin release.
 
+A later [Claude Code integration trial](claude-dashboard-review-trial.md) confirmed
+natural selection but exposed recurring report overstatements. Promotion remains
+deferred; the results below describe the earlier two internal reviews.
+
 ## Method and evidence
 
 The lead wrote a [six-theme oracle](review-trials/2026-12-12/oracle.json) before

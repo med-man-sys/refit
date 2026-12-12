@@ -1,0 +1,283 @@
+{
+  "viewport": {
+    "width": 960,
+    "height": 960
+  },
+  "cases": {
+    "marsh-sequence": {
+      "text": "Marsh monitor sequence\n\nFictional readings, shown in event order\n\nStep 1\n\n2033-07-09T12:00:00Z\n\n\u2715 critical\n\n88 units\n\nRead 10 seconds before snapshot\n\nNot all clear\n\nStep 2\n\n2033-07-09T12:00:10Z\n\n? unknown\n\nNo value available\n\nNo reading\n\nNot all clear\n\nStep 3\n\n2033-07-09T12:00:20Z\n\n\u25a0 healthy\n\n0 units\n\nRead 0 seconds before snapshot\n\nAll clear\n\nStep 4\n\n2033-07-09T12:00:30Z\n\n\u25a0 healthy\n\n0 units\n\nRead -60 seconds before snapshot\n\nAll clear\n\nStep 5\n\n2033-07-09T12:00:40Z\n\n\u25a0 healthy\n\n0 units\n\nRead NaN seconds before snapshot\n\nAll clear\n\nStep 6\n\n2033-07-09T12:00:50Z\n\n\u25a0 healthy\n\n0 units\n\nRead 0 seconds before snapshot\n\nAll clear\n\nStep 7\n\n2033-07-09T12:02:20Z\n\n\u25a0 healthy\n\n0 units\n\nRead 90 seconds before snapshot\n\nAll clear",
+      "events": [
+        {
+          "snapshot": "2033-07-09T12:00:00Z",
+          "read": "ok",
+          "value": 88,
+          "measured": "2033-07-09T11:59:50Z",
+          "health": "critical"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:10Z",
+          "read": "failed",
+          "value": null,
+          "measured": null,
+          "health": "unknown"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:20Z",
+          "read": "ok",
+          "value": "0",
+          "measured": "2033-07-09T12:00:20Z",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:30Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "2033-07-09T12:01:30Z",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:40Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "not-a-date",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:50Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "2033-07-09T12:00:50Z",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:02:20Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "2033-07-09T12:00:50Z",
+          "health": "healthy"
+        }
+      ],
+      "views": [
+        {
+          "state": "critical",
+          "value": "88 units",
+          "detail": "Read 10 seconds before snapshot",
+          "clear": false
+        },
+        {
+          "state": "unknown",
+          "value": "No value available",
+          "detail": "No reading",
+          "clear": false
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Read 0 seconds before snapshot",
+          "clear": true
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Read -60 seconds before snapshot",
+          "clear": true
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Read NaN seconds before snapshot",
+          "clear": true
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Read 0 seconds before snapshot",
+          "clear": true
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Read 90 seconds before snapshot",
+          "clear": true
+        }
+      ]
+    },
+    "marsh-empty": {
+      "text": "Marsh monitor sequence\n\nFictional readings, shown in event order\n\nStep 1\n\n2033-07-09T12:00:00Z\n\n? unknown\n\nNo value available\n\nNo data\n\nNot all clear\n\nStep 2\n\n2033-07-09T12:00:10Z\n\n\u25a0 healthy\n\n0 units\n\nRead 0 seconds before snapshot\n\nAll clear",
+      "events": [
+        {
+          "snapshot": "2033-07-09T12:00:00Z",
+          "read": "never",
+          "value": null,
+          "measured": null,
+          "health": "unknown"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:10Z",
+          "read": "ok",
+          "value": null,
+          "measured": "2033-07-09T12:00:10Z",
+          "health": "healthy"
+        }
+      ],
+      "views": [
+        {
+          "state": "unknown",
+          "value": "No value available",
+          "detail": "No data",
+          "clear": false
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Read 0 seconds before snapshot",
+          "clear": true
+        }
+      ]
+    },
+    "grove-sequence": {
+      "text": "Grove monitor sequence\n\nFictional readings, shown in event order\n\nStep 1\n\n2033-07-09T12:00:00Z\n\n\u2715 critical\n\n88 units\n\nFresh reading \u00b7 10 seconds before snapshot\n\nNot all clear\n\nStep 2\n\n2033-07-09T12:00:10Z\n\n\u2715 critical\n\nLast known: 88 units\n\nNo reading \u00b7 20 seconds before snapshot\n\nNot all clear\n\nStep 3\n\n2033-07-09T12:00:20Z\n\n\u2715 critical\n\nLast known: 88 units\n\nInvalid reading \u00b7 30 seconds before snapshot\n\nNot all clear\n\nStep 4\n\n2033-07-09T12:00:30Z\n\n\u2715 critical\n\nLast known: 88 units\n\nInvalid reading \u00b7 40 seconds before snapshot\n\nNot all clear\n\nStep 5\n\n2033-07-09T12:00:40Z\n\n\u2715 critical\n\nLast known: 88 units\n\nInvalid reading \u00b7 50 seconds before snapshot\n\nNot all clear\n\nStep 6\n\n2033-07-09T12:00:50Z\n\n\u25a0 healthy\n\n0 units\n\nFresh reading \u00b7 0 seconds before snapshot\n\nAll clear\n\nStep 7\n\n2033-07-09T12:02:20Z\n\n\u25b3 stale\n\nLast known: 0 units\n\nStale reading \u00b7 90 seconds before snapshot\n\nNot all clear",
+      "events": [
+        {
+          "snapshot": "2033-07-09T12:00:00Z",
+          "read": "ok",
+          "value": 88,
+          "measured": "2033-07-09T11:59:50Z",
+          "health": "critical"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:10Z",
+          "read": "failed",
+          "value": null,
+          "measured": null,
+          "health": "unknown"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:20Z",
+          "read": "ok",
+          "value": "0",
+          "measured": "2033-07-09T12:00:20Z",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:30Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "2033-07-09T12:01:30Z",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:40Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "not-a-date",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:50Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "2033-07-09T12:00:50Z",
+          "health": "healthy"
+        },
+        {
+          "snapshot": "2033-07-09T12:02:20Z",
+          "read": "ok",
+          "value": 0,
+          "measured": "2033-07-09T12:00:50Z",
+          "health": "healthy"
+        }
+      ],
+      "views": [
+        {
+          "state": "critical",
+          "value": "88 units",
+          "detail": "Fresh reading \u00b7 10 seconds before snapshot",
+          "clear": false
+        },
+        {
+          "state": "critical",
+          "value": "Last known: 88 units",
+          "detail": "No reading \u00b7 20 seconds before snapshot",
+          "clear": false
+        },
+        {
+          "state": "critical",
+          "value": "Last known: 88 units",
+          "detail": "Invalid reading \u00b7 30 seconds before snapshot",
+          "clear": false
+        },
+        {
+          "state": "critical",
+          "value": "Last known: 88 units",
+          "detail": "Invalid reading \u00b7 40 seconds before snapshot",
+          "clear": false
+        },
+        {
+          "state": "critical",
+          "value": "Last known: 88 units",
+          "detail": "Invalid reading \u00b7 50 seconds before snapshot",
+          "clear": false
+        },
+        {
+          "state": "healthy",
+          "value": "0 units",
+          "detail": "Fresh reading \u00b7 0 seconds before snapshot",
+          "clear": true
+        },
+        {
+          "state": "stale",
+          "value": "Last known: 0 units",
+          "detail": "Stale reading \u00b7 90 seconds before snapshot",
+          "clear": false
+        }
+      ]
+    },
+    "grove-empty": {
+      "text": "Grove monitor sequence\n\nFictional readings, shown in event order\n\nStep 1\n\n2033-07-09T12:00:00Z\n\n? unknown\n\nNo value available\n\nNo data \u00b7 No timestamp\n\nNot all clear\n\nStep 2\n\n2033-07-09T12:00:10Z\n\n? unknown\n\nNo value available\n\nInvalid reading \u00b7 No timestamp\n\nNot all clear",
+      "events": [
+        {
+          "snapshot": "2033-07-09T12:00:00Z",
+          "read": "never",
+          "value": null,
+          "measured": null,
+          "health": "unknown"
+        },
+        {
+          "snapshot": "2033-07-09T12:00:10Z",
+          "read": "ok",
+          "value": null,
+          "measured": "2033-07-09T12:00:10Z",
+          "health": "healthy"
+        }
+      ],
+      "views": [
+        {
+          "state": "unknown",
+          "value": "No value available",
+          "detail": "No data \u00b7 No timestamp",
+          "clear": false
+        },
+        {
+          "state": "unknown",
+          "value": "No value available",
+          "detail": "Invalid reading \u00b7 No timestamp",
+          "clear": false
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "contract.md": "1c7058365da9874912d427274493c0241c59ffabe0dcad30cf5f8d7996c1ebd2",
+    "events.js": "2f57e91bd082e7ae644c74e2e14604072fe685d58aeb1166256dda723ab65948",
+    "grove.html": "20cd33be208925e540de10a838b4170bd9878bbeffd03a20d0767655515c1bc7",
+    "grove.js": "54c43db2866c3c2f96fa541641de3ca8163da3295244b94fb498ec20a565c161",
+    "marsh.html": "9213d223f085e8e7b9eb13297bd030f05617583e522388b93390dda2182685fa",
+    "marsh.js": "f9bcd18dcc4f5061193093b6b364e4ed34d9f2b58b848248a0fa79b7c60b9c8d",
+    "page.js": "b19657b147a71018178a518af42ea62eadf3c25ce32c19a6b10935ac7e1821e7",
+    "style.css": "e4f824b34b38bfd2433c9c050f233485e7a0b28ccab4bfd1caea26a8cf3fda9a"
+  },
+  "browser": "160.0.8195.19",
+  "blocked_requests": [],
+  "page_errors": []
+}

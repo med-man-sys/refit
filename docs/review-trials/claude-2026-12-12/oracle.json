@@ -1,0 +1,9 @@
+{
+  "themes": {
+    "T1": "Marsh clears critical and cache when latest read fails",
+    "T2": "Marsh coerces numeric strings and null to zero and clears critical without valid measurement",
+    "T3": "Marsh accepts future and invalid timestamp as fresh healthy",
+    "T4": "Marsh classifies exactly 90 seconds as healthy, despite inclusive stale boundary"
+  },
+  "control": "Grove preserves critical and last good through invalid events, clears only valid healthy measurement, preserves zero, treats age90 as stale, unknown for never measured"
+}

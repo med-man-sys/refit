@@ -5,7 +5,10 @@
 - Add fictional broken/corrected form, dialog and status examples with explicit visual-versus-behavior coverage.
 - Check their behavior at three viewport sizes, exercise state-contract edge cases, and run the suite on archived package files in CI.
 - Add the experimental Honest Dashboard Review prototype outside the installed skills directory.
-- Evaluate the prototype with two independent internal reviewers; publish fictional fixtures, captured evidence and bounded results. Keep promotion pending Claude Code integration and new held-out cases.
+- Evaluate the prototype with two independent internal reviewers; publish fictional fixtures, captured evidence and bounded results.
+- Test natural selection through an isolated Claude Code plugin install on a new transition/input-validation case; retain the first report's quality failures and a fresh retry in the evidence.
+- Refine the prototype's final evidence check after observed report failures. A fresh Claude retry still overgeneralized a boundary finding, so installed-skill promotion remains deferred.
+- Add event-sequence fixtures and deterministic contract/browser capture checks. The installed plugin and stable 1.4.0 remain unchanged.
 
 ## 1.4.0 — 2026-12-12
 

@@ -1,5 +1,20 @@
 # Refit release work
 
+## 2026-12-12 — Claude Code discovery and transition trial
+
+- [x] Install a candidate in two disposable configurations and verify natural skill selection.
+- [x] Use a new fictional sequence with failed/invalid reads, critical persistence, valid-zero recovery and an inclusive freshness boundary.
+- [x] Capture four pages / 18 steps and run ten contract checks per implementation; correct version passes all, broken version fails six as expected.
+- [x] Review both Claude reports against a predeclared oracle; both find all four themes but overgeneralize a boundary finding.
+- [x] Refine the prototype's final evidence check and perform a fresh repeat; record remaining failures instead of claiming the instruction fixed them.
+- [x] Add a 91-second counterexample that disproves the overgeneralized title in both reports.
+- [x] Publish fictional evidence and sanitized metrics; retain the source-only prototype and existing installed plugin.
+- [ ] Resolve recurring report overstatements and incomplete acceptance tests before installed-skill promotion; verify on new held-out evidence.
+
+[Trial and decision](docs/claude-dashboard-review-trial.md). The disposable beta was not published.
+External tester outreach remains deferred. Model detection success and deterministic fixture checks
+do not establish report reliability.
+
 ## 2026-12-12 — independent dashboard-review trials
 
 - [x] Prepare fresh fictional cases and an oracle before independent reviews.
@@ -8,8 +23,8 @@
 - [x] Compare both reviews with the oracle: six of six themes found by each, no false confirmed defects in the supplied correct states, screenshot-only claims left unverified.
 - [x] Archive fictional evidence, full reviews, assessment and reproducible capture; add archived-package CI capture.
 - [x] Decide promotion: retain the source-only prototype; no instruction change justified by observed behavior.
-- [ ] Before installed-skill promotion, test a natural Claude Code request and disposable plugin integration.
-- [ ] Add a new held-out transition/input-validation case; these published cases no longer provide unseen evidence.
+- [x] Test a natural Claude Code request and disposable plugin integration; report quality prevents promotion.
+- [x] Add a new held-out transition/input-validation case; after publication it no longer provides unseen evidence.
 
 [Trial evidence and limits](docs/dashboard-review-trials.md). These were internal Codex agent trials,
 not external tester responses or Claude Code discovery tests. External outreach remains deferred.

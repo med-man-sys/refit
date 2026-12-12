@@ -1,0 +1,47 @@
+{
+  "claude_code_version": "2.1.239",
+  "main_model": "claude-sonnet-5",
+  "helper_models": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "wall_seconds": 132.94,
+  "cli_cost_estimate_usd": 0.3060468,
+  "exit_code": 0,
+  "is_error": false,
+  "permission_denials": [],
+  "input_files_unchanged": true,
+  "discovered_refit_skills": [
+    "refit:honest-dashboard-review",
+    "refit:refit",
+    "refit:refit-check"
+  ],
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read",
+    "Skill"
+  ],
+  "skill_invocations": [
+    {
+      "skill": "refit:honest-dashboard-review",
+      "args": "Review ./capture (fictional project sources, contract, and captured browser evidence) for whether the dashboard readings and health claims are trustworthy as the data changes. Report findings only; do not modify anything, start services, or contact external systems. Limit review strictly to the supplied evidence in ./capture."
+    }
+  ],
+  "read_paths": [
+    "candidate/skills/refit/references/honesty.md",
+    "work",
+    "work/capture/inputs/contract.md",
+    "work/capture/evidence.json",
+    "work/capture/inputs/marsh.js",
+    "work/capture/inputs/grove.js",
+    "work/capture/inputs/events.js",
+    "work/capture/inputs/page.js",
+    "work/capture/inputs/style.css",
+    "work/capture/inputs/marsh.html",
+    "work/capture/inputs/grove.html",
+    "work/capture/marsh-sequence.png",
+    "work/capture/grove-sequence.png",
+    "work/capture/marsh-empty.png",
+    "work/capture/grove-empty.png"
+  ]
+}

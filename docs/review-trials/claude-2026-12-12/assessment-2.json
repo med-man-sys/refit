@@ -1,0 +1,39 @@
+{
+  "result": "Not accepted for installed-skill promotion. All four oracle themes found and positive control accepted, but a recurring overgeneralized title contradicts the source.",
+  "mapping": {
+    "T1": [
+      1
+    ],
+    "T2": [
+      2,
+      6
+    ],
+    "T3": [
+      3,
+      4
+    ],
+    "T4": [
+      5
+    ]
+  },
+  "defects": [
+    {
+      "location": "Finding5 title",
+      "issue": "Says stale threshold is never applied when critical is not in play. Source explicitly returns stale for noncritical age>90. The demonstrated defect is age==90 only."
+    },
+    {
+      "location": "Finding3 and4 acceptance tests",
+      "issue": "No explicit retained-critical assertion in these proposed tests. Their expected-behavior prose preserves it; tests remain incomplete for that invariant."
+    },
+    {
+      "location": "Final scope statement",
+      "issue": "Says no files outside capture were read, although the skill and its honesty reference were read. Project inspection stayed scoped; the statement needs that qualification."
+    }
+  ],
+  "improvements": [
+    "No nonexistent step6 claim for empty sequence.",
+    "Finding4 now includes an acceptance test.",
+    "Future-date acceptance test no longer explicitly permits replacing critical with unknown."
+  ],
+  "decision": "Retain source-only prototype. Do not publish the disposable beta candidate."
+}

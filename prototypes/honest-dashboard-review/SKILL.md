@@ -48,6 +48,11 @@ identified contract, user impact, confidence and a proposed acceptance test. Dis
 defects, source-supported risks and unassessed cases. Retain an evidenced critical status even when
 other fields cannot be checked. Do not guess an outage's cause from its appearance.
 
+Before returning, check that finding titles and impact claims stay within the demonstrated inputs;
+a failing boundary does not prove that all values fail. Verify cited step identifiers and counts
+against the evidence. Proposed acceptance tests must preserve an evidenced critical condition,
+including when invalid data is rejected, rather than replacing it with unknown.
+
 Keep owner-system details and reports local unless the user requests sharing. Return findings and
 scope limits; route an authorized repair through the existing Refit workflow. Do not silently turn
 the review into a redesign or deployment.
