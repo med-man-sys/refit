@@ -7,6 +7,10 @@ description: Inspect an existing local web UI with screenshots and visual lint, 
 
 Inspect the page the user names. This skill ships with Refit and uses its shared browser scripts;
 keep both skill folders when installing from a download.
+Before starting, confirm the sibling `refit` folder exists with `scripts/refit_shots.py`
+and `references/honesty.md`. If it is missing, stop and ask the user to install both
+skills with `npx skills add med-man-sys/refit` (select both `refit` and `refit-check`).
+Installing only `--skill refit-check` is insufficient. Do not try to read the missing reference.
 
 1. Find the local page or development URL and the views the user cares about. Use recorded or synthetic
    data where available. Opening a page runs its JavaScript; avoid a production target unless the user

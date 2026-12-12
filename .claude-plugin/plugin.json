@@ -1,7 +1,7 @@
 {
   "name": "refit",
-  "version": "1.4.0",
-  "description": "Inspect a web UI with Refit Check, propose improvements, or build approved upgrades with review and a commit-bound test gate.",
+  "version": "1.4.1",
+  "description": "Upgrade a working web UI: audit it, approve changes, and install each upgrade only after a test gate passes on its exact commit.",
   "author": {
     "name": "gogsia"
   },

@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 — 2026-12-12
+
+- Give a clear installation command when Refit Check is installed without its required sibling skill, rather than a Python traceback. Add isolated single/paired-install regression coverage.
+- Put installation and the approved dashboard showcase first in the README; move contributor checks and experimental trial history into development documentation.
+- Add contribution guidance, a feature-request template and an executed fictional gate/install demonstration. Keep the two stable installed skills; dashboard-review prototypes remain experimental source material.
 
 - Add structured-review format 2: derive complete per-finding acceptance checks from validated case references, preserving JSON types and every listed control. Keep format 1 validation and earlier rejected recordings unchanged; exercise both versions in browser CI.
 

@@ -22,6 +22,7 @@ jobs:
       - run: node tests/aggregate_state.cjs
       - run: node tests/membership_state.cjs
       - run: node tests/acknowledgement_state.cjs
+      - run: python demo/gate_demo.py --out "$RUNNER_TEMP/refit-gate-demo"
   browser:
     runs-on: ubuntu-latest
     steps:

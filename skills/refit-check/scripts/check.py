@@ -3,7 +3,11 @@
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "refit/scripts"))
+shared = Path(__file__).resolve().parents[2] / "refit"
+if not all((shared / name).is_file() for name in ("scripts/refit_shots.py", "references/honesty.md")):
+    print("refit-check: missing sibling refit skill; install both with: npx skills add med-man-sys/refit", file=sys.stderr)
+    sys.exit(2)
+sys.path.insert(0, str(shared / "scripts"))
 from refit_shots import main
 
 if __name__ == "__main__":

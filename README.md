@@ -1,19 +1,38 @@
-# Refit: audit a UI, then upgrade it without breaking it
+# Refit
 
-Refit is a Claude Code plugin for improving a web page, dashboard or small web app that already works and must keep
-working. Claude audits it with independent reviewers, proposes upgrades with mockups drawn from your own code, and
-then builds the upgrades you approve **one at a time**. Each one goes through an implementer, an independent
-reviewer, a fixer, and a test gate that Claude runs and checks itself before anything reaches your live copy. Every
-role can also be done by hand. Other-model and local-model execution is experimental (see the limits below).
+Upgrade a working web UI: Claude audits it, you approve changes, and each upgrade is installed only after a test gate passes on its exact commit.
 
-It was developed on a real project: a dashboard of about 2,000 lines that went through a 57-finding audit and was then
-upgraded one step at a time this way. The pictures below show that dashboard after 16 of its 17 planned upgrades. The
-layout and behaviour are the real ones; the names, places, numbers and links on them have been changed to made-up
-values.
+Install in Claude Code:
 
-![The dashboard's main deck: a triage plate listing one production container down and one failed nightly job, with a link to the panel for each; system gauges, history traces, weather, local services with their probe results, nightly jobs and a production watch.](docs/dashboard-console.png)
+```text
+/plugin marketplace add med-man-sys/refit
+/plugin install refit@refit
+```
 
-![The operations deck: shell macros that copy on click, top processes by CPU and GPU memory, network link, a journal digest grouped by unit, and the machine's working rules.](docs/dashboard-ops.png)
+Or install the skills with the [skills CLI](https://www.skills.sh/docs/cli):
+
+```bash
+npx skills add med-man-sys/refit
+```
+
+Select **both `refit` and `refit-check`**. This route was tested with Claude Code only;
+other agents and model engines remain experimental.
+
+![Refit's approved dashboard showcase: triage, system gauges, history, weather, local services and job status, with fictional names and data.](docs/dashboard-console.png)
+
+- **A gate bound to the exact commit**, with a recovery command after installation.
+- **A separate reviewer per upgrade in standard and full modes.** Lite mode uses a smaller review process.
+- **Your own page, locally.** Refit's workflow does not publish or push your project.
+
+## Try it in ten minutes
+
+Follow the [first-run guide](docs/first-run.md) to check the fictional fixture, open the
+local HTML report and see the difference between a page defect and a harness failure.
+
+The showcase above is the real dashboard layout used while developing Refit, with
+names, places, values and links replaced by made-up information. It is separate from
+the synthetic greenhouse fixture used in the quick check below.
+[View the operations deck](docs/dashboard-ops.png). The dashboard received 16 of 17 planned upgrades.
 
 ## Start with a quick check
 
@@ -50,7 +69,7 @@ For a quick demonstration, [watch the recorded walkthrough](https://github.com/m
 or [download the interactive HTML](https://github.com/med-man-sys/refit/releases/download/v1.3.0/refit-walkthrough.html).
 It shows executed checks of the synthetic fixture and its prepared corrections; it is not an automatic-repair demo.
 
-In Claude Code, after installing the plugin below, ask:
+In Claude Code, after installing the plugin, ask:
 
 > Use Refit Check on this local page. Report findings only.
 
@@ -60,10 +79,12 @@ Then choose the next step:
 | --- | --- |
 | Inspect | Screenshots, lint and focused findings; no source changes |
 | Propose | Ranked improvements and acceptance criteria; stop at the proposal |
-| Build | Approved upgrades, independent review and a test gate before each install |
+| Build | Approved upgrades and a test gate before each install; separate review in standard/full modes |
 
 See [scope and cost boundaries](skills/refit/references/quick-start.md).
 The full workflow below is for changes that justify the review effort.
+
+Watch the [gate demonstration](https://github.com/med-man-sys/refit/releases/download/v1.4.1/refit-gate-demo.mp4): a failing change is refused, then a corrected commit passes and is installed in a disposable copy. The clip records executed commands on a fictional fixture, not an autonomous model repair.
 
 ## What you get
 
@@ -124,14 +145,7 @@ two the server's chat template raised an error part-way through. A whole Refit o
 model, so it protects your live copy the same way for every engine. See `references/engines.md` and
 `references/manual.md`.
 
-## Install
-
-In Claude Code, add this repository as a plugin marketplace and install the plugin from it:
-
-```text
-/plugin marketplace add med-man-sys/refit
-/plugin install refit@refit
-```
+## Requirements and download installation
 
 From a download instead (for example GitHub's "Download ZIP"): unzip it, then add the unzipped folder by its path:
 
@@ -195,52 +209,4 @@ Commit source and tests, then run `bash skills/refit/scripts/gate.sh GATE_FILE O
 Keep OUTDIR outside DEV or in a Git-ignored directory. Pre-commit checks use `--check-only` and
 cannot authorize an install. See [the gate guide](skills/refit/references/gate.md).
 
-## Development checks
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 skills/refit/scripts/check_result.py --self-test
-node demo/after/tests/test_logic.js
-node tests/pattern_state.cjs
-node tests/transition_state.cjs
-node tests/aggregate_state.cjs
-# With Playwright and Chromium installed:
-python3 tests/browser_smoke.py
-python3 tests/browser_patterns.py --out /tmp/refit-patterns-trial
-python3 tests/capture_review_trials.py --out /tmp/refit-review-trial
-python3 tests/capture_transition_trial.py --out /tmp/refit-transition-trial
-python3 tests/capture_aggregate_trial.py --out /tmp/refit-aggregate-trial
-node tests/membership_state.cjs
-python3 tests/capture_membership_trial.py --out /tmp/refit-membership-trial
-python3 tests/browser_verified_report.py --out /tmp/refit-verified-report
-```
-
-CI exercises script regressions on Python 3.9 and 3.14, plus real Chromium fixtures at desktop,
-tablet and phone widths. Browser checks follow the [Playwright CI setup](https://playwright.dev/python/docs/ci).
-
-The [form, dialog and status pairs](demo/patterns/README.md) show which defects visual lint catches
-and which need separate behavior or data-truth checks. They use only fictional data. These additions
-are in the current checkout and were added after the 1.4.0 release ZIP.
-
-An experimental [Honest Dashboard Review prototype](prototypes/honest-dashboard-review/SKILL.md)
-traces dashboard claims back to their inputs. It remains outside the installed skills directory.
-Two [independent internal reviews](docs/dashboard-review-trials.md) found all six planted defect
-themes while respecting correct and unverified cases. A later [Claude Code trial](docs/claude-dashboard-review-trial.md)
-confirmed natural selection from a disposable plugin install, but both reports overstated a finding.
-A newer [claim-verification trial](docs/claim-verification-trial.md) correctly handled five
-constructed challenge claims using a separate reviewer and lead adjudication. The prototype now
-includes that verification pass. A subsequent [native handoff trial](docs/native-reviewer-trial.md)
-confirms Claude can launch a fresh read-only verifier itself, but final summaries still omit acceptance
-checks and can misstate what the verifier saw. Promotion remains deferred; no beta was published.
-These bounded trials are not general reliability measurements.
-
-The [structured report exporter](docs/structured-review-reports.md) now derives counts and reviewer
-metadata from bound evidence and recorded tool events. It requires complete acceptance checks and
-rejects contradictory case classifications. The constructed regression example renders correctly;
-the first live structured ledger was correctly rejected. A fresh
-[acknowledgement trial](docs/acknowledgement-review-trial.md) finds every planted defect and
-gets all twelve expected states right, but still omits one control acceptance check;
-the unchanged gate blocks that version 1 export. Format 2 now derives acceptance checks
-from case references. Its [native regression](docs/structured-review-reports.md#native-version-2-regression--2026-12-12)
-produces a valid report for nine listed cases, including all three faulty snapshots.
-The historical rejections remain unchanged. This remains a source-only experiment.
+For checks, contribution guidance and experimental review trials, see [development](docs/development.md).

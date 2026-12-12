@@ -1,6 +1,6 @@
 # First external tester round
 
-Target: 3–5 people trying **Refit 1.4.0** for the first time. Start with the CLI and the bundled
+Target: 3–5 people trying **Refit 1.4.1** for the first time. Start with the CLI and the bundled
 fictional fixtures; Claude Code and a model subscription are optional. Allow about ten minutes after
 setup; downloading and installing the browser may take longer.
 
@@ -13,7 +13,7 @@ setup; downloading and installing the browser may take longer.
 > your own application.
 >
 > Follow the [first-run guide](https://github.com/med-man-sys/refit/blob/main/docs/first-run.md)
-> using [version 1.4.0](https://github.com/med-man-sys/refit/releases/tag/v1.4.0).
+> using [version 1.4.1](https://github.com/med-man-sys/refit/releases/tag/v1.4.1).
 > It takes roughly ten minutes after setup. If something fails, stopping there and telling us where
 > is useful feedback too.
 >

@@ -5,19 +5,19 @@ The optional plugin adds instructions for Claude Code; using those instructions 
 
 ## 1. Download and set up
 
-Download `refit-1.4.0.zip` and `refit-1.4.0.sha256` from the
-[release](https://github.com/med-man-sys/refit/releases/tag/v1.4.0). On Linux, from the download folder:
+Download `refit-1.4.1.zip` and `refit-1.4.1.sha256` from the
+[release](https://github.com/med-man-sys/refit/releases/tag/v1.4.1). On Linux, from the download folder:
 
 ```bash
-sha256sum -c refit-1.4.0.sha256
-unzip refit-1.4.0.zip
-cd refit-1.4.0
+sha256sum -c refit-1.4.1.sha256
+unzip refit-1.4.1.zip
+cd refit-1.4.1
 python3 -m venv .venv
 .venv/bin/python -m pip install playwright==1.66.0
 .venv/bin/python -m playwright install chromium
 ```
 
-Use Python 3.10 or newer. On macOS, the checksum command is `shasum -a 256 -c refit-1.4.0.sha256`;
+Use Python 3.10 or newer. On macOS, the checksum command is `shasum -a 256 -c refit-1.4.1.sha256`;
 macOS has not been verified here. On Windows use WSL; native Windows is unsupported by the browser lock.
 If `venv` is unavailable, install your operating system's Python venv package. If Chromium reports missing
 system libraries on Linux, Playwright's `install --with-deps chromium` installs them and may need administrator
@@ -87,5 +87,6 @@ The initial target is feedback from 3–5 people; no external tester results are
 
 ## Recorded verification
 
-See [the first-run record](first-run-validation.md) for the tested version, environment and limits.
+See [the 1.4.1 release checks](release-1.4.1.md) for current install validation and
+the [earlier first-run record](first-run-validation.md) for the initial environment and limits.
 The [walkthrough](../demo/README.md#replay-the-check) can be regenerated from executed checks.

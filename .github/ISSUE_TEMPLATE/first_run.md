@@ -9,7 +9,7 @@ labels: ""
 - Refit version:
 - Operating system and Python version:
 - Claude Code version (only if you used the plugin):
-- Install route: release ZIP / GitHub marketplace / local marketplace
+- Install route: release ZIP / GitHub marketplace / local marketplace / skills CLI (which skills selected?)
 - First attempt: independent / with help (where was help needed?)
 - Approximate time to first report, separating download/setup time if possible:
 

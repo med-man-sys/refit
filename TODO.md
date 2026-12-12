@@ -1,5 +1,18 @@
 # Refit release work
 
+## 2026-12-12 — outreach readiness
+
+The owner has lifted the outreach hold. Invitations, posts and directory submissions
+are owner-managed; no messages or submissions have been sent by this repository workflow.
+Earlier dated entries below describe the hold that applied during those trials.
+
+- [x] Fix standalone Refit Check installation diagnostics and verify both install routes.
+- [x] Put installation and the approved showcase first; move experimental detail into development docs.
+- [x] Update metadata, contribution guidance and feature-request intake.
+- [x] Record a 48-second fictional failed-gate / corrected-install demonstration with actual command results.
+- [x] Validate the 1.4.1 candidate archive with a fresh plugin install, both fixture outcomes and 38 regressions.
+- [ ] Publish 1.4.1 with a matching archive, checksum and gate clip after hosted CI passes.
+
 ## 2026-12-12 — structured format 2
 
 - [x] Store expected states once; generate each finding's acceptance checks from all affected cases and controls.
@@ -168,7 +181,7 @@ Detailed evidence and limits: [first-run validation](docs/first-run-validation.m
 - [x] Prepare a ready-to-send invitation and consistent fixture/report tasks.
 - [x] Extend the feedback form with time, assistance, report comprehension and stopping point.
 - [x] Define an empty response log and follow-up decisions without inventing tester results.
-- [ ] Deferred by owner: identify 3–5 recipients and their contact channel, or have the owner share the invitation.
+- [ ] Owner-managed outreach: invite 3–5 testers using the prepared invitation and collect feedback. The earlier hold was lifted on 12 Dec 2026.
 - [ ] Collect and triage actual responses; external evidence remains pending.
 
 [Tester handoff and response log](docs/tester-round.md). No invitations sent.
