@@ -49,6 +49,17 @@ Ubuntu 26.04. The owner confirmed that the showcase images contain made-up data.
 
 Detailed evidence and limits: [first-run validation](docs/first-run-validation.md).
 
+### External tester handoff — 2026-12-12
+
+- [x] Check existing GitHub issues for feedback; search returned no issues.
+- [x] Prepare a ready-to-send invitation and consistent fixture/report tasks.
+- [x] Extend the feedback form with time, assistance, report comprehension and stopping point.
+- [x] Define an empty response log and follow-up decisions without inventing tester results.
+- [ ] Identify 3–5 recipients and their contact channel, or have the owner share the invitation.
+- [ ] Collect and triage actual responses; external evidence remains pending.
+
+[Tester handoff and response log](docs/tester-round.md). No invitations sent.
+
 ### Later candidates
 
 - [ ] Gather feedback on Refit Check before splitting it into a separate repository/package.

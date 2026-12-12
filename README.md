@@ -45,6 +45,7 @@ when lint passes: this is a heuristic, not an accessibility certification or a b
 
 First time here? Follow the [ten-minute trial](docs/first-run.md), including expected output,
 where to find the screenshots, and a short feedback checklist.
+Helping with the first external trial? See the [tester handoff](docs/tester-round.md).
 For a quick demonstration, [watch the recorded walkthrough](https://github.com/med-man-sys/refit/releases/download/v1.3.0/refit-walkthrough.mp4)
 or [download the interactive HTML](https://github.com/med-man-sys/refit/releases/download/v1.3.0/refit-walkthrough.html).
 It shows executed checks of the synthetic fixture and its prepared corrections; it is not an automatic-repair demo.

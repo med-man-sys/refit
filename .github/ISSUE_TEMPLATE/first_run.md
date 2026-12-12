@@ -10,11 +10,18 @@ labels: ""
 - Operating system and Python version:
 - Claude Code version (only if you used the plugin):
 - Install route: release ZIP / GitHub marketplace / local marketplace
+- First attempt: independent / with help (where was help needed?)
+- Approximate time to first report, separating download/setup time if possible:
 
 **What worked or failed?**
 - Corrected fixture: exit code
 - Broken fixture: exit code
+- Both HTML reports opened: yes / no / not reached
+- Finding evidence and phone-width screenshot found: yes / no / not reached
+- If stopped early, the last step and error (remove private details):
 - Plugin installation, if tried:
+
+**What does the corrected fixture's result tell you, and what still needs checking?**
 
 **Most useful finding or apparent false positive**
 
